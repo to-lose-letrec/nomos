@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "f63bd11581e57180382b218d25d719f4502e297a8f840740a434606a6a2f693a",
+ "start_line": 46,
+ "end_line": 51,
+ "text": "   Bearer Token\n      A security token with the property that any party in possession of\n      the token (a \"bearer\") can use the token in any way that any other\n      party in possession of it can.  Using a bearer token does not\n      require a bearer to prove possession of cryptographic key material\n      (proof-of-possession).",
+ "constraints": []
+}

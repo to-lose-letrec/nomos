@@ -1,0 +1,24 @@
+{
+  "source": "RFC 9000 (QUIC: A UDP-Based Multiplexed and Secure Transport) \u00a712.3 \u2014 https://www.rfc-editor.org/rfc/rfc9000.txt (verbatim normative base sentence; second sentence injected)",
+  "provenance": "mutant",
+  "dsl_expressible": true,
+  "verification": "HUMAN-VERIFIED 2026-06-02 (provenance confirmed verbatim vs cited spec; classification confirmed by hand). Line 1 is verbatim from RFC 9000 \u00a712.3. The injected line 2 is identical to line 1 except 'MUST NOT' is replaced with 'MUST', flipping the deontic modality on the same subject/action/condition. The injected sentence does not appear anywhere in the spec (the spec only ever forbids packet-number reuse, never mandates it). Genuine, minimal contradiction.",
+  "defects": [
+    {
+      "kind": "contradiction",
+      "source_spans": [
+        {
+          "file": "quic-packet-number-reuse-mutant.md",
+          "start_line": 3,
+          "end_line": 3
+        },
+        {
+          "file": "quic-packet-number-reuse-mutant.md",
+          "start_line": 5,
+          "end_line": 5
+        }
+      ],
+      "note": "Direct MUST NOT vs. MUST on the identical action ('reuse a packet number') under the identical condition ('within the same packet number space in one connection') for the identical subject ('A QUIC endpoint'). Line 1 forbids the action; line 2 mandates the same action under the same scope. Clean UNSAT \u2014 no qualifier, object, or scope distinguishes them."
+    }
+  ]
+}

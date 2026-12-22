@@ -1,0 +1,26 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "b5def1fdfd59b163bb3265943fb1df6851c7cc5b2fb1495d4b831cb33cb33850",
+ "start_line": 495,
+ "end_line": 499,
+ "text": "   Don't store bearer tokens in cookies:  Implementations MUST NOT store\n      bearer tokens within cookies that can be sent in the clear (which\n      is the default transmission mode for cookies).  Implementations\n      that do store bearer tokens in cookies MUST take precautions\n      against cross-site request forgery.",
+ "constraints": [
+  {
+   "kind": "prohibition",
+   "actor": "implementations",
+   "action": "store bearer tokens within cookies that can be sent in the clear",
+   "id": "b5def1fdfd59b163bb3265943fb1df6851c7cc5b2fb1495d4b831cb33cb33850:0"
+  },
+  {
+   "kind": "obligation",
+   "actor": "implementations",
+   "action": "take precautions against cross-site request forgery",
+   "when": {
+    "variable": "stores_bearer_tokens_in_cookies",
+    "op": "==",
+    "value": "true"
+   },
+   "id": "b5def1fdfd59b163bb3265943fb1df6851c7cc5b2fb1495d4b831cb33cb33850:1"
+  }
+ ]
+}

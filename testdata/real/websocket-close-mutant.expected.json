@@ -1,0 +1,24 @@
+{
+  "source": "RFC 6455 \u00a75.1 (real base, line 3 verbatim) \u2014 https://www.rfc-editor.org/rfc/rfc6455.txt. Line 5 is an INJECTED mutant, NOT in the RFC.",
+  "provenance": "mutant",
+  "dsl_expressible": true,
+  "verification": "HUMAN-VERIFIED 2026-06-02 (provenance confirmed verbatim vs cited RFC; classification confirmed by hand). Real WebSocket base sentence (line 3) plus ONE injected conflicting requirement (line 5): obligation(close connection | unmasked frame received) vs prohibition(close connection | unmasked frame received) on the same action and condition \u2014 a genuine UNSAT. Expectation: nomos SHOULD detect a contradiction citing lines 3 and 5, IF the lift faithfully formalizes both.",
+  "defects": [
+    {
+      "kind": "contradiction",
+      "source_spans": [
+        {
+          "file": "websocket-close-mutant.md",
+          "start_line": 3,
+          "end_line": 3
+        },
+        {
+          "file": "websocket-close-mutant.md",
+          "start_line": 5,
+          "end_line": 5
+        }
+      ],
+      "note": "MUST close vs MUST NOT close the connection on receiving an unmasked frame."
+    }
+  ]
+}

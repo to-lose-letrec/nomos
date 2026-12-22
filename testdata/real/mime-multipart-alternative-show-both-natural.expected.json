@@ -1,0 +1,24 @@
+{
+  "source": "RFC 2046 \u00a75.1.4 (Alternative Subtype) \u2014 both conflicting sentences are within \u00a75.1.4 \u2014 https://www.rfc-editor.org/rfc/rfc2046.txt ; corroborated by Errata ID 6800 (Verified; verified by Orie Steele 2024-05-03), which explicitly states the \"may ... show ... both\" sentence conflicts with the later \"user not automatically be shown multiple versions\" sentence in the same section.",
+  "provenance": "natural",
+  "dsl_expressible": false,
+  "verification": "HUMAN-VERIFIED 2026-06-02 (both sentences confirmed verbatim vs the cited spec; conflict confirmed, errata-corroborated). ",
+  "defects": [
+    {
+      "kind": "contradiction",
+      "source_spans": [
+        {
+          "file": "mime-multipart-alternative-show-both-natural.md",
+          "start_line": 1,
+          "end_line": 1
+        },
+        {
+          "file": "mime-multipart-alternative-show-both-natural.md",
+          "start_line": 3,
+          "end_line": 3
+        }
+      ],
+      "note": "On the same action (presenting the recognized alternatives to the user) under a reachable shared condition (one of the alternatives is itself multipart with unrecognized sub-parts), sentence 0 permits the user agent to show BOTH that alternative and an earlier one \u2014 i.e. automatically show two versions of the same data \u2014 while sentence 1 forbids exactly that, stating the user must not automatically be shown multiple versions of the same data. The 'or both' permission directly enables the prohibited outcome. RFC 2046 Errata 6800 (Verified) flags this same conflict and removes 'or both' to resolve it."
+    }
+  ]
+}

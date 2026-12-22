@@ -1,0 +1,20 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "c3a7563b75bedecc4aac45dc15e05c6483fce65ddae4854d28524d47474da370",
+ "start_line": 201,
+ "end_line": 204,
+ "text": "   The HTTP request URI query can include other request-specific\n   parameters, in which case the \"access_token\" parameter MUST be\n   properly separated from the request-specific parameters using \"&\"\n   character(s) (ASCII code 38).",
+ "constraints": [
+  {
+   "kind": "obligation",
+   "actor": "\"access_token\" parameter",
+   "action": "be properly separated from the request-specific parameters using \"&\" characters",
+   "when": {
+    "variable": "other_parameters_included",
+    "op": "==",
+    "value": "true"
+   },
+   "id": "c3a7563b75bedecc4aac45dc15e05c6483fce65ddae4854d28524d47474da370:0"
+  }
+ ]
+}

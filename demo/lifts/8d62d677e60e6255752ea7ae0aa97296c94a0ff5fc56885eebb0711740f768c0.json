@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "8d62d677e60e6255752ea7ae0aa97296c94a0ff5fc56885eebb0711740f768c0",
+ "start_line": 386,
+ "end_line": 388,
+ "text": "   Token redirect:  An attacker uses a token generated for consumption\n      by one resource server to gain access to a different resource\n      server that mistakenly believes the token to be for it.",
+ "constraints": []
+}

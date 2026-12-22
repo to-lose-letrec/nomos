@@ -1,0 +1,15 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "8b5f8c27725cf43845a384f6ee1ce1277cac4fb9263b529d09955aa5502626c2",
+ "start_line": 501,
+ "end_line": 506,
+ "text": "   Issue short-lived bearer tokens:  Token servers SHOULD issue\n      short-lived (one hour or less) bearer tokens, particularly when\n      issuing tokens to clients that run within a web browser or other\n      environments where information leakage may occur.  Using\n      short-lived bearer tokens can reduce the impact of them being\n      leaked.",
+ "constraints": [
+  {
+   "kind": "obligation",
+   "actor": "token servers",
+   "action": "issue short-lived (one hour or less) bearer tokens",
+   "id": "8b5f8c27725cf43845a384f6ee1ce1277cac4fb9263b529d09955aa5502626c2:0"
+  }
+ ]
+}

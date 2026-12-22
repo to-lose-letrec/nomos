@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "b45228f1ecb6427bfff3ae947c8422b2d2397bb9cf1b666ac80c4bc30ebd19a8",
+ "start_line": 208,
+ "end_line": 208,
+ "text": "    https://server.example.com/resource?access_token=mF_9.B5f-4.1JqM&p=q",
+ "constraints": []
+}

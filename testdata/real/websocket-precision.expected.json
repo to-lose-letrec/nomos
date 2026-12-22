@@ -1,0 +1,7 @@
+{
+  "source": "RFC 6455 (WebSocket) \u00a75.1, \u00a75.5.1, \u00a75.5.2 \u2014 https://www.rfc-editor.org/rfc/rfc6455.txt (verbatim normative sentences)",
+  "provenance": "precision",
+  "dsl_expressible": "n/a (precision check)",
+  "verification": "HUMAN-VERIFIED 2026-06-02 (provenance confirmed verbatim vs cited RFC; classification confirmed by hand). Real, internally-consistent WebSocket normative prose. NOTE \u2014 false-positive trap: the post-Close requirements (line 7 'MUST NOT send data frames after Close' and line 9 'MUST send Pong ... unless already received Close') look related but do NOT conflict (a Pong is a control frame, not a data frame; the unless-clause handles the Close case). Expectation: nomos reports NO contradiction; a flag on lines 7/9 would be a false positive.",
+  "defects": []
+}

@@ -1,0 +1,15 @@
+/nomos
+/dist
+/hash-paras
+/tmp-nomos-dev
+.nomos/
+*.log
+.env
+.env.*
+!.env.example
+
+# Local MCP client wiring (machine-specific paths).
+.mcp.json
+
+# demo lift cache (created if a demo check is run without --no-cache)
+demo/.nomos/

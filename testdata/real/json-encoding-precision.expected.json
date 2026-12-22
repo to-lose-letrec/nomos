@@ -1,0 +1,7 @@
+{
+  "source": "RFC 8259 (The JavaScript Object Notation (JSON) Data Interchange Format) \u00a73, \u00a78.1 \u2014 https://www.rfc-editor.org/rfc/rfc8259.txt (verbatim normative sentences)",
+  "provenance": "precision",
+  "dsl_expressible": "n/a (precision check)",
+  "verification": "HUMAN-VERIFIED 2026-06-02 (provenance confirmed verbatim vs cited spec; classification confirmed by hand). FALSE-POSITIVE TRAP: lines 2 and 3 both concern a byte order mark (U+FEFF) and look like they conflict (MUST NOT ... byte order mark vs MAY ... byte order mark), but they govern DIFFERENT actions on DIFFERENT roles. Line 2 forbids a GENERATOR/sender from ADDING a BOM to networked-transmitted JSON text (a control/produce action). Line 3 permits a PARSER to IGNORE a BOM that is already present on input (a data/consume action). 'MUST NOT add' and 'MAY ignore' are distinct verbs over distinct directions of data flow, so there is no shared (action, condition) pair to make them unsatisfiable. Line 1 (UTF-8 encoding requirement) is a separate object again. All five sentences are mutually consistent.",
+  "defects": []
+}

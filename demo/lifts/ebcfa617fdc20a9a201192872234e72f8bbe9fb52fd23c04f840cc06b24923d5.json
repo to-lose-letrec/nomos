@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "ebcfa617fdc20a9a201192872234e72f8bbe9fb52fd23c04f840cc06b24923d5",
+ "start_line": 58,
+ "end_line": 68,
+ "text": "   OAuth provides a method for clients to access a protected resource on\n   behalf of a resource owner.  In the general case, before a client can\n   access a protected resource, it must first obtain an authorization\n   grant from the resource owner and then exchange the authorization\n   grant for an access token.  The access token represents the grant's\n   scope, duration, and other attributes granted by the authorization\n   grant.  The client accesses the protected resource by presenting the\n   access token to the resource server.  In some cases, a client can\n   directly present its own credentials to an authorization server to\n   obtain an access token without having to first obtain an\n   authorization grant from a resource owner.",
+ "constraints": []
+}

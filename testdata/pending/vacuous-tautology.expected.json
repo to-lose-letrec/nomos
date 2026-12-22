@@ -1,0 +1,12 @@
+{
+  "defects": [
+    {
+      "kind": "vacuous",
+      "source_spans": [
+        {"file": "vacuous-tautology.md", "start_line": 3, "end_line": 3},
+        {"file": "vacuous-tautology.md", "start_line": 5, "end_line": 5}
+      ],
+      "note": "Both schedule and defer are permitted under the same antecedent without further constraint; the maintenance-active state imposes no actual obligation on the system."
+    }
+  ]
+}

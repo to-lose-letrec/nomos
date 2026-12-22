@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "a79623744e5cc95235e339c056dfccd25df582ffbc152ea19b2e4eb7a1e38276",
+ "start_line": 195,
+ "end_line": 196,
+ "text": "   For example, the client makes the following HTTP request using\n   transport-layer security:",
+ "constraints": []
+}

@@ -1,0 +1,27 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "be6cbcd9c1479b916b0e324387b46f0b60267d6ddfba000252696085857ffde2",
+ "start_line": 237,
+ "end_line": 241,
+ "text": "   All challenges defined by this specification MUST use the auth-scheme\n   value \"Bearer\".  This scheme MUST be followed by one or more\n   auth-param values.  The auth-param attributes used or defined by this\n   specification are as follows.  Other auth-param attributes MAY be\n   used as well.",
+ "constraints": [
+  {
+   "kind": "obligation",
+   "actor": "challenges",
+   "action": "use the auth-scheme value \"Bearer\"",
+   "id": "be6cbcd9c1479b916b0e324387b46f0b60267d6ddfba000252696085857ffde2:0"
+  },
+  {
+   "kind": "obligation",
+   "actor": "scheme",
+   "action": "be followed by one or more auth-param values",
+   "id": "be6cbcd9c1479b916b0e324387b46f0b60267d6ddfba000252696085857ffde2:1"
+  },
+  {
+   "kind": "permission",
+   "actor": "other auth-param attributes",
+   "action": "be used",
+   "id": "be6cbcd9c1479b916b0e324387b46f0b60267d6ddfba000252696085857ffde2:2"
+  }
+ ]
+}

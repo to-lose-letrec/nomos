@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "ffb06691a1a907059adf8f7de1352f51fb7936ff287a07b1c28e210881c56528",
+ "start_line": 261,
+ "end_line": 264,
+ "text": "   Two example scope values follow; these are taken from the OpenID\n   Connect [OpenID.Messages] and the Open Authentication Technology\n   Committee (OATC) Online Multimedia Authorization Protocol [OMAP]\n   OAuth 2.0 use cases, respectively:",
+ "constraints": []
+}

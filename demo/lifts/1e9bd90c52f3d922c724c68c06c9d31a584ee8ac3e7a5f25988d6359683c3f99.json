@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "1e9bd90c52f3d922c724c68c06c9d31a584ee8ac3e7a5f25988d6359683c3f99",
+ "start_line": 348,
+ "end_line": 351,
+ "text": "     HTTP/1.1 200 OK\n     Content-Type: application/json;charset=UTF-8\n     Cache-Control: no-store\n     Pragma: no-cache",
+ "constraints": []
+}

@@ -1,0 +1,27 @@
+{
+ "source_file": "demo/rfc6265-setcookie-fixed.md",
+ "hash": "346016da696092bd085d42ebdd29bf49638802069842fe84ffd1ffe7117b65f6",
+ "start_line": 3,
+ "end_line": 3,
+ "text": "Unless cookies are disabled, user agents MAY ignore Set-Cookie headers contained in responses with 100-level status codes but MUST process Set-Cookie headers contained in other responses (including responses with 400- and 500-level status codes).",
+ "constraints": [
+  {
+   "kind": "obligation",
+   "actor": "user agent",
+   "action": "process Set-Cookie headers in inbound HTTP responses",
+   "when_all": [
+    {
+     "variable": "response_status_class",
+     "op": "!=",
+     "value": "100_level"
+    },
+    {
+     "variable": "cookies_disabled",
+     "op": "==",
+     "value": "false"
+    }
+   ],
+   "id": "346016da696092bd085d42ebdd29bf49638802069842fe84ffd1ffe7117b65f6:0"
+  }
+ ]
+}

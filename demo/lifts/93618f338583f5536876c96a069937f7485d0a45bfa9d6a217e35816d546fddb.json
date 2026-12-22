@@ -1,0 +1,38 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "93618f338583f5536876c96a069937f7485d0a45bfa9d6a217e35816d546fddb",
+ "start_line": 269,
+ "end_line": 279,
+ "text": "   If the protected resource request included an access token and failed\n   authentication, the resource server SHOULD include the \"error\"\n   attribute to provide the client with the reason why the access\n   request was declined.  The parameter value is described in\n   Section 3.1.  In addition, the resource server MAY include the\n   \"error_description\" attribute to provide developers a human-readable\n   explanation that is not meant to be displayed to end-users.  It also\n   MAY include the \"error_uri\" attribute with an absolute URI\n   identifying a human-readable web page explaining the error.  The\n   \"error\", \"error_description\", and \"error_uri\" attributes MUST NOT\n   appear more than once.",
+ "constraints": [
+  {
+   "kind": "obligation",
+   "actor": "resource server",
+   "action": "include the \"error\" attribute",
+   "when": {
+    "variable": "authentication",
+    "op": "==",
+    "value": "failed"
+   },
+   "id": "93618f338583f5536876c96a069937f7485d0a45bfa9d6a217e35816d546fddb:0"
+  },
+  {
+   "kind": "permission",
+   "actor": "resource server",
+   "action": "include the \"error_description\" attribute",
+   "id": "93618f338583f5536876c96a069937f7485d0a45bfa9d6a217e35816d546fddb:1"
+  },
+  {
+   "kind": "permission",
+   "actor": "resource server",
+   "action": "include the \"error_uri\" attribute",
+   "id": "93618f338583f5536876c96a069937f7485d0a45bfa9d6a217e35816d546fddb:2"
+  },
+  {
+   "kind": "prohibition",
+   "actor": "\"error\", \"error_description\", and \"error_uri\" attributes",
+   "action": "appear more than once",
+   "id": "93618f338583f5536876c96a069937f7485d0a45bfa9d6a217e35816d546fddb:3"
+  }
+ ]
+}

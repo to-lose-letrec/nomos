@@ -1,0 +1,36 @@
+{
+ "schema_version": "v1",
+ "source_file": "jwt-jose-header-unknown-param-natural.md",
+ "paragraphs": [
+  {
+   "hash": "dc34ea44bbfd7dcfcd8e7d89c20b4d731425ceb71c989e7d753ffc77d5fd6108",
+   "source_file": "jwt-jose-header-unknown-param-natural.md",
+   "start_line": 3,
+   "end_line": 3,
+   "text": "Verify that the resulting JOSE Header includes only parameters and values whose syntax and semantics are both understood and supported or that are specified as being ignored when not understood.",
+   "constraints": [
+    {
+     "kind": "prohibition",
+     "actor": "JWT processor",
+     "action": "ignore the unrecognized JOSE Header Parameter",
+     "id": "dc34ea44bbfd7dcfcd8e7d89c20b4d731425ceb71c989e7d753ffc77d5fd6108:0"
+    }
+   ]
+  },
+  {
+   "hash": "70b4b4473a6d99d57097245db34d99f9acda9b48d7493e12918b5075c8bb1766",
+   "source_file": "jwt-jose-header-unknown-param-natural.md",
+   "start_line": 5,
+   "end_line": 5,
+   "text": "Unless listed as a critical Header Parameter, per Section 4.1.11, all Header Parameters not defined by this specification MUST be ignored when not understood.",
+   "constraints": [
+    {
+     "kind": "obligation",
+     "actor": "JWT processor",
+     "action": "ignore the unrecognized JOSE Header Parameter",
+     "id": "70b4b4473a6d99d57097245db34d99f9acda9b48d7493e12918b5075c8bb1766:0"
+    }
+   ]
+  }
+ ]
+}

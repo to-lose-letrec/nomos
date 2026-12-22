@@ -1,0 +1,15 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "0c9ba5bfb45e423eb25ba3c1252acf634b15d60f341df7dc169a445f4cab693d",
+ "start_line": 162,
+ "end_line": 163,
+ "text": "   o  The content to be encoded in the entity-body MUST consist entirely\n      of ASCII [USASCII] characters.",
+ "constraints": [
+  {
+   "kind": "obligation",
+   "actor": "content to be encoded in the entity-body",
+   "action": "consist entirely of ASCII characters",
+   "id": "0c9ba5bfb45e423eb25ba3c1252acf634b15d60f341df7dc169a445f4cab693d:0"
+  }
+ ]
+}

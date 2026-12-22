@@ -1,0 +1,7 @@
+{
+  "source": "RFC 8200 (Internet Protocol, Version 6 (IPv6) Specification) \u00a74, \u00a75 \u2014 https://www.rfc-editor.org/rfc/rfc8200.txt (verbatim normative sentences)",
+  "provenance": "precision",
+  "dsl_expressible": "n/a (precision check)",
+  "verification": "HUMAN-VERIFIED 2026-06-02 (provenance confirmed verbatim vs cited spec; classification confirmed by hand). FALSE-POSITIVE TRAP: line 1 (\"Hop-by-Hop Options header ... must immediately follow the IPv6 header\") and line 2 (\"must accept and attempt to process extension headers in any order\") look like they conflict \u2014 one fixes a position, the other says any order. They do NOT conflict: line 2 contains an explicit carve-out, \"except for the Hop-by-Hop Options header, which is restricted to appear immediately after an IPv6 header only,\" so the general any-order rule and the specific Hop-by-Hop position rule govern disjoint cases and reinforce each other. Likewise the two MTU/size sentences (1280-octet minimum link MTU vs. 1500-octet reassembly acceptance) concern different objects (per-link MTU floor vs. node reassembly-buffer capacity) and do not contradict. All five sentences are mutually consistent.",
+  "defects": []
+}

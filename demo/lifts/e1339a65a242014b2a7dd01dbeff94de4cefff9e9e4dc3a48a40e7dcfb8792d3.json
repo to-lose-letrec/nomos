@@ -1,0 +1,26 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "e1339a65a242014b2a7dd01dbeff94de4cefff9e9e4dc3a48a40e7dcfb8792d3",
+ "start_line": 169,
+ "end_line": 172,
+ "text": "   The entity-body MAY include other request-specific parameters, in\n   which case the \"access_token\" parameter MUST be properly separated\n   from the request-specific parameters using \"&\" character(s) (ASCII\n   code 38).",
+ "constraints": [
+  {
+   "kind": "permission",
+   "actor": "entity-body",
+   "action": "include other request-specific parameters",
+   "id": "e1339a65a242014b2a7dd01dbeff94de4cefff9e9e4dc3a48a40e7dcfb8792d3:0"
+  },
+  {
+   "kind": "obligation",
+   "actor": "\"access_token\" parameter",
+   "action": "be properly separated from the request-specific parameters using \"&\" characters",
+   "when": {
+    "variable": "other_parameters_included",
+    "op": "==",
+    "value": "true"
+   },
+   "id": "e1339a65a242014b2a7dd01dbeff94de4cefff9e9e4dc3a48a40e7dcfb8792d3:1"
+  }
+ ]
+}

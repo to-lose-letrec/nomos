@@ -1,0 +1,15 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "24516165207375cb5154330887743f68c03a81defc3e6a5fc556c5e15081594d",
+ "start_line": 490,
+ "end_line": 493,
+ "text": "   Always use TLS (https):  Clients MUST always use TLS [RFC5246]\n      (https) or equivalent transport security when making requests with\n      bearer tokens.  Failing to do so exposes the token to numerous\n      attacks that could give attackers unintended access.",
+ "constraints": [
+  {
+   "kind": "obligation",
+   "actor": "clients",
+   "action": "always use TLS (https) or equivalent transport security when making requests with bearer tokens",
+   "id": "24516165207375cb5154330887743f68c03a81defc3e6a5fc556c5e15081594d:0"
+  }
+ ]
+}

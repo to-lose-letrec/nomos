@@ -1,0 +1,24 @@
+{
+  "source": "RFC 8949 (Concise Binary Object Representation) \u00a74.2.1 (Core Deterministic Encoding Requirements) \u2014 https://www.rfc-editor.org/rfc/rfc8949.txt (verbatim normative sentence; one injected contradiction)",
+  "provenance": "mutant",
+  "dsl_expressible": true,
+  "verification": "HUMAN-VERIFIED 2026-06-02 (provenance confirmed verbatim vs cited spec; classification confirmed by hand). The injected line 4 ('Under the core deterministic encoding requirements, indefinite-length items MUST appear.') does not appear anywhere in RFC 8949; it directly negates the verbatim \u00a74.2.1 requirement on line 2. Lines 1 and 3 are real verbatim \u00a74.2.1 requirements included as consistent context and do not participate in the contradiction.",
+  "defects": [
+    {
+      "kind": "contradiction",
+      "source_spans": [
+        {
+          "file": "cbor-indefinite-length-mutant.md",
+          "start_line": 5,
+          "end_line": 5
+        },
+        {
+          "file": "cbor-indefinite-length-mutant.md",
+          "start_line": 9,
+          "end_line": 9
+        }
+      ],
+      "note": "Line 2 (verbatim, RFC 8949 \u00a74.2.1) states indefinite-length items MUST NOT appear under the core deterministic encoding requirements; the injected line 4 states that under those same requirements indefinite-length items MUST appear. Same action (an indefinite-length item appearing), same condition (core deterministic encoding), opposite deontic polarity (MUST NOT vs. MUST) \u2014 a clean UNSAT."
+    }
+  ]
+}

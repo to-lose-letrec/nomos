@@ -1,0 +1,20 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "ffd3afaa837ed35fe79f35cd3caac77a5c4eb4daa62766e24ae66988b42384a4",
+ "start_line": 311,
+ "end_line": 316,
+ "text": "   invalid_request\n         The request is missing a required parameter, includes an\n         unsupported parameter or parameter value, repeats the same\n         parameter, uses more than one method for including an access\n         token, or is otherwise malformed.  The resource server SHOULD\n         respond with the HTTP 400 (Bad Request) status code.",
+ "constraints": [
+  {
+   "kind": "obligation",
+   "actor": "resource server",
+   "action": "respond with the HTTP 400 (Bad Request) status code",
+   "when": {
+    "variable": "error_code",
+    "op": "==",
+    "value": "invalid_request"
+   },
+   "id": "ffd3afaa837ed35fe79f35cd3caac77a5c4eb4daa62766e24ae66988b42384a4:0"
+  }
+ ]
+}

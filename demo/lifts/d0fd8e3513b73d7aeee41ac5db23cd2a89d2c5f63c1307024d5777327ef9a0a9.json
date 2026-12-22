@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "d0fd8e3513b73d7aeee41ac5db23cd2a89d2c5f63c1307024d5777327ef9a0a9",
+ "start_line": 390,
+ "end_line": 391,
+ "text": "   Token replay:  An attacker attempts to use a token that has already\n      been used with that resource server in the past.",
+ "constraints": []
+}

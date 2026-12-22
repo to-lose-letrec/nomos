@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "292d1d9efaf06f1fbec41cb2effadece09dd41b2425d0945939e2f1f1444690b",
+ "start_line": 585,
+ "end_line": 585,
+ "text": "6.2.3.  The \"insufficient_scope\" Error Value",
+ "constraints": []
+}

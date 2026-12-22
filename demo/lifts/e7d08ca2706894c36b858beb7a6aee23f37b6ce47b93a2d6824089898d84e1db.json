@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "e7d08ca2706894c36b858beb7a6aee23f37b6ce47b93a2d6824089898d84e1db",
+ "start_line": 95,
+ "end_line": 95,
+ "text": "                     Figure 1: Abstract Protocol Flow",
+ "constraints": []
+}

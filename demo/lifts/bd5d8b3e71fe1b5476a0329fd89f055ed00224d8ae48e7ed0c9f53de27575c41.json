@@ -1,0 +1,15 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "bd5d8b3e71fe1b5476a0329fd89f055ed00224d8ae48e7ed0c9f53de27575c41",
+ "start_line": 479,
+ "end_line": 483,
+ "text": "   Safeguard bearer tokens:  Client implementations MUST ensure that\n      bearer tokens are not leaked to unintended parties, as they will\n      be able to use them to gain access to protected resources.  This\n      is the primary security consideration when using bearer tokens and\n      underlies all the more specific recommendations that follow.",
+ "constraints": [
+  {
+   "kind": "obligation",
+   "actor": "client implementations",
+   "action": "ensure that bearer tokens are not leaked to unintended parties",
+   "id": "bd5d8b3e71fe1b5476a0329fd89f055ed00224d8ae48e7ed0c9f53de27575c41:0"
+  }
+ ]
+}

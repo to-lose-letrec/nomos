@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "c84c993399e2fb23793201a89a811979907a7ceaa3e90403335c2b71b57bbb35",
+ "start_line": 153,
+ "end_line": 154,
+ "text": "   o  The HTTP request entity-header includes the \"Content-Type\" header\n      field set to \"application/x-www-form-urlencoded\".",
+ "constraints": []
+}

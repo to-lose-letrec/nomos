@@ -1,0 +1,927 @@
+{
+ "schema_version": "v1",
+ "source_file": "rfc7233-range-requests.md",
+ "paragraphs": [
+  {
+   "hash": "349c6eaaae04df369971029b4165dd87c3b965dbae9bd4250ac0395c025cbd03",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 3,
+   "end_line": 3,
+   "text": "3.2.  If-Range",
+   "constraints": []
+  },
+  {
+   "hash": "5c107bb4410912a15d250c0713329863f815bd49cdf65a8fba87f27a12ddc51c",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 5,
+   "end_line": 11,
+   "text": "If a client has a partial copy of a representation and wishes to have\nan up-to-date copy of the entire representation, it could use the\nRange header field with a conditional GET (using either or both of\nIf-Unmodified-Since and If-Match.)  However, if the precondition\nfails because the representation has been modified, the client would\nthen have to make a second request to obtain the entire current\nrepresentation.",
+   "constraints": []
+  },
+  {
+   "hash": "7f7b2f2d09ed9123e2788c4498976ff03b3f9a134c35e3c919bb7ad43c2754ef",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 13,
+   "end_line": 16,
+   "text": "The \"If-Range\" header field allows a client to \"short-circuit\" the\nsecond request.  Informally, its meaning is as follows: if the\nrepresentation is unchanged, send me the part(s) that I am requesting\nin Range; otherwise, send me the entire representation.",
+   "constraints": []
+  },
+  {
+   "hash": "dc55be6b643b7e8aab10b11137958818ae77bce512cb5a8904cbac057e3821f9",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 18,
+   "end_line": 18,
+   "text": "  If-Range = entity-tag / HTTP-date",
+   "constraints": []
+  },
+  {
+   "hash": "e163328842e4da46cf03b8feff355653cade9234a667ea172bf5de3e83ee474e",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 20,
+   "end_line": 25,
+   "text": "A client MUST NOT generate an If-Range header field in a request that\ndoes not contain a Range header field.  A server MUST ignore an\nIf-Range header field received in a request that does not contain a\nRange header field.  An origin server MUST ignore an If-Range header\nfield received in a request for a target resource that does not\nsupport Range requests.",
+   "constraints": [
+    {
+     "id": "e163328842e4df:0",
+     "kind": "prohibition",
+     "actor": "client",
+     "action": "generate If-Range header field",
+     "when": {
+      "variable": "request_contains_range_header",
+      "op": "==",
+      "value": "false"
+     }
+    },
+    {
+     "id": "e163328842e4df:1",
+     "kind": "obligation",
+     "actor": "server",
+     "action": "ignore If-Range header field",
+     "when": {
+      "variable": "request_contains_range_header",
+      "op": "==",
+      "value": "false"
+     }
+    },
+    {
+     "id": "e163328842e4df:2",
+     "kind": "obligation",
+     "actor": "origin server",
+     "action": "ignore If-Range header field",
+     "when": {
+      "variable": "target_resource_supports_range_requests",
+      "op": "==",
+      "value": "false"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "61a0b63c17f8ae587c464d342fff454329b633835cd733f30ae37b8478960bd9",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 27,
+   "end_line": 31,
+   "text": "A client MUST NOT generate an If-Range header field containing an\nentity-tag that is marked as weak.  A client MUST NOT generate an\nIf-Range header field containing an HTTP-date unless the client has\nno entity-tag for the corresponding representation and the date is a\nstrong validator in the sense defined by Section 2.2.2 of [RFC7232].",
+   "constraints": [
+    {
+     "id": "61a0b63c17f8ae:0",
+     "kind": "prohibition",
+     "actor": "client",
+     "action": "generate If-Range header field containing a weak entity-tag"
+    },
+    {
+     "id": "61a0b63c17f8ae:1",
+     "kind": "prohibition",
+     "actor": "client",
+     "action": "generate If-Range header field containing an HTTP-date",
+     "when_all": [
+      {
+       "variable": "client_has_entity_tag",
+       "op": "==",
+       "value": "true"
+      },
+      {
+       "variable": "date_is_strong_validator",
+       "op": "==",
+       "value": "false"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hash": "04b54b4c23664f1bc739a19dfd6d5b7e3c26085b301b955a9e1ff1eb99bc8a74",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 33,
+   "end_line": 35,
+   "text": "A server that evaluates an If-Range precondition MUST use the strong\ncomparison function when comparing entity-tags (Section 2.3.2 of\n[RFC7232]) and MUST evaluate the condition as false if an HTTP-date",
+   "constraints": [
+    {
+     "id": "04b54b4c23664f:0",
+     "kind": "obligation",
+     "actor": "server",
+     "action": "use the strong comparison function when comparing entity-tags"
+    },
+    {
+     "id": "04b54b4c23664f:1",
+     "kind": "obligation",
+     "actor": "server",
+     "action": "evaluate the If-Range condition as false",
+     "when": {
+      "variable": "http_date_validator_is_strong",
+      "op": "==",
+      "value": "false"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "cc7407e39a7950a992fd85a18a7899aa0e6c4f0b19f31b93867373a0bdbd6945",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 37,
+   "end_line": 40,
+   "text": "validator is provided that is not a strong validator in the sense\ndefined by Section 2.2.2 of [RFC7232].  A valid entity-tag can be\ndistinguished from a valid HTTP-date by examining the first two\ncharacters for a DQUOTE.",
+   "constraints": []
+  },
+  {
+   "hash": "823486286eab8eb3b7d75dc854f872e6c37bc83549d65eb45cde65a27a774a8c",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 42,
+   "end_line": 49,
+   "text": "If the validator given in the If-Range header field matches the\ncurrent validator for the selected representation of the target\nresource, then the server SHOULD process the Range header field as\nrequested.  If the validator does not match, the server MUST ignore\nthe Range header field.  Note that this comparison by exact match,\nincluding when the validator is an HTTP-date, differs from the\n\"earlier than or equal to\" comparison used when evaluating an\nIf-Unmodified-Since conditional.",
+   "constraints": [
+    {
+     "id": "823486286eab8e:0",
+     "kind": "obligation",
+     "actor": "server",
+     "action": "process the Range header field as requested",
+     "when": {
+      "variable": "validator_matches",
+      "op": "==",
+      "value": "true"
+     }
+    },
+    {
+     "id": "823486286eab8e:1",
+     "kind": "obligation",
+     "actor": "server",
+     "action": "ignore the Range header field",
+     "when": {
+      "variable": "validator_matches",
+      "op": "==",
+      "value": "false"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "7abf4e3a2135f5acfedf03ca591c21d0a55cf738f59574dab9da6e9c9b1f05fd",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 51,
+   "end_line": 51,
+   "text": "4.  Responses to a Range Request",
+   "constraints": []
+  },
+  {
+   "hash": "d551f3681101331882d7ba3327adde12fcc6075b36db878cd03fb34299ee7027",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 53,
+   "end_line": 53,
+   "text": "4.1.  206 Partial Content",
+   "constraints": []
+  },
+  {
+   "hash": "c6db4e2d97612ec5a151debce1f323563a9c50c6a2758ffa32cb7d76fd0eb2b4",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 55,
+   "end_line": 59,
+   "text": "The 206 (Partial Content) status code indicates that the server is\nsuccessfully fulfilling a range request for the target resource by\ntransferring one or more parts of the selected representation that\ncorrespond to the satisfiable ranges found in the request's Range\nheader field (Section 3.1).",
+   "constraints": []
+  },
+  {
+   "hash": "a5ebd4165ca65eb2450efcbbbf37089829e249030ce0e97df4282b661cf4b233",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 61,
+   "end_line": 64,
+   "text": "If a single part is being transferred, the server generating the 206\nresponse MUST generate a Content-Range header field, describing what\nrange of the selected representation is enclosed, and a payload\nconsisting of the range.  For example:",
+   "constraints": [
+    {
+     "id": "a5ebd4165ca65e:0",
+     "kind": "obligation",
+     "actor": "server",
+     "action": "generate a Content-Range header field",
+     "when": {
+      "variable": "single_part_transferred",
+      "op": "==",
+      "value": "true"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "b5592c59820a8546baec7ad7dbeb08f9becee9a293a451f1f85e50380bba7501",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 66,
+   "end_line": 71,
+   "text": "  HTTP/1.1 206 Partial Content\n  Date: Wed, 15 Nov 1995 06:25:24 GMT\n  Last-Modified: Wed, 15 Nov 1995 04:58:08 GMT\n  Content-Range: bytes 21010-47021/47022\n  Content-Length: 26012\n  Content-Type: image/gif",
+   "constraints": []
+  },
+  {
+   "hash": "63977aa6990351bfd4c05654b104019237a003bc42f3e05e7f66b409ed71385a",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 73,
+   "end_line": 73,
+   "text": "  ... 26012 bytes of partial image data ...",
+   "constraints": []
+  },
+  {
+   "hash": "eac60a5fd9807261448a5cbe0f2a464f7be0cdd4bdad93054f59c0e49e3dadcb",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 75,
+   "end_line": 82,
+   "text": "If multiple parts are being transferred, the server generating the\n206 response MUST generate a \"multipart/byteranges\" payload, as\ndefined in Appendix A, and a Content-Type header field containing the\nmultipart/byteranges media type and its required boundary parameter.\nTo avoid confusion with single-part responses, a server MUST NOT\ngenerate a Content-Range header field in the HTTP header section of a\nmultiple part response (this field will be sent in each part\ninstead).",
+   "constraints": [
+    {
+     "id": "eac60a5fd98072:0",
+     "kind": "obligation",
+     "actor": "server",
+     "action": "generate a multipart/byteranges payload and a Content-Type header field with the multipart/byteranges media type and boundary parameter",
+     "when": {
+      "variable": "multiple_parts_transferred",
+      "op": "==",
+      "value": "true"
+     }
+    },
+    {
+     "id": "eac60a5fd98072:1",
+     "kind": "prohibition",
+     "actor": "server",
+     "action": "generate a Content-Range header field in the HTTP header section of a multiple part response",
+     "when": {
+      "variable": "multiple_parts_transferred",
+      "op": "==",
+      "value": "true"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "b94c15d95d81fd0c96af9f07d769aa43940aeb4956ae300d5a82ab909c04255d",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 84,
+   "end_line": 89,
+   "text": "Within the header area of each body part in the multipart payload,\nthe server MUST generate a Content-Range header field corresponding\nto the range being enclosed in that body part.  If the selected\nrepresentation would have had a Content-Type header field in a 200\n(OK) response, the server SHOULD generate that same Content-Type\nfield in the header area of each body part.  For example:",
+   "constraints": [
+    {
+     "id": "b94c15d95d81fd:0",
+     "kind": "obligation",
+     "actor": "server",
+     "action": "generate a Content-Range header field within the header area of each body part"
+    },
+    {
+     "id": "b94c15d95d81fd:1",
+     "kind": "obligation",
+     "actor": "server",
+     "action": "generate that same Content-Type field in the header area of each body part",
+     "when": {
+      "variable": "representation_would_have_content_type_in_200",
+      "op": "==",
+      "value": "true"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "6f55cd12aed43db6695dd89b1179a0c95f3e963ccd5965cd10f95bbc3f885ee7",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 91,
+   "end_line": 95,
+   "text": "  HTTP/1.1 206 Partial Content\n  Date: Wed, 15 Nov 1995 06:25:24 GMT\n  Last-Modified: Wed, 15 Nov 1995 04:58:08 GMT\n  Content-Length: 1741\n  Content-Type: multipart/byteranges; boundary=THIS_STRING_SEPARATES",
+   "constraints": []
+  },
+  {
+   "hash": "09c900570c951931c9e80d7fd864a8c28fdf0f4b22514f9137eadb6d87d918f1",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 97,
+   "end_line": 99,
+   "text": "  --THIS_STRING_SEPARATES\n  Content-Type: application/pdf\n  Content-Range: bytes 500-999/8000",
+   "constraints": []
+  },
+  {
+   "hash": "08e390090ee1b63d170a3cc37636c977093e8614a8699e875a188dc428353752",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 101,
+   "end_line": 104,
+   "text": "  ...the first range...\n  --THIS_STRING_SEPARATES\n  Content-Type: application/pdf\n  Content-Range: bytes 7000-7999/8000",
+   "constraints": []
+  },
+  {
+   "hash": "e4ec6c517f28449a32658de7e718f86d401d64226e2e0f5f2cd5a72584cac663",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 106,
+   "end_line": 107,
+   "text": "  ...the second range\n  --THIS_STRING_SEPARATES--",
+   "constraints": []
+  },
+  {
+   "hash": "309449eb52377c4e4e8e0d61e76ec2ccda283eb613cac144ffa86418d2da0f4f",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 109,
+   "end_line": 118,
+   "text": "When multiple ranges are requested, a server MAY coalesce any of the\nranges that overlap, or that are separated by a gap that is smaller\nthan the overhead of sending multiple parts, regardless of the order\nin which the corresponding byte-range-spec appeared in the received\nRange header field.  Since the typical overhead between parts of a\nmultipart/byteranges payload is around 80 bytes, depending on the\nselected representation's media type and the chosen boundary\nparameter length, it can be less efficient to transfer many small\ndisjoint parts than it is to transfer the entire selected\nrepresentation.",
+   "constraints": [
+    {
+     "id": "309449eb52377c:0",
+     "kind": "permission",
+     "actor": "server",
+     "action": "coalesce ranges that overlap or are separated by a gap smaller than the overhead of sending multiple parts",
+     "when": {
+      "variable": "multiple_ranges_requested",
+      "op": "==",
+      "value": "true"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "424c729df8e474c915ba111f2fa6cd7675de01052ccebfe8386ceb8c96ee759c",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 120,
+   "end_line": 127,
+   "text": "A server MUST NOT generate a multipart response to a request for a\nsingle range, since a client that does not request multiple parts\nmight not support multipart responses.  However, a server MAY\ngenerate a multipart/byteranges payload with only a single body part\nif multiple ranges were requested and only one range was found to be\nsatisfiable or only one range remained after coalescing.  A client\nthat cannot process a multipart/byteranges response MUST NOT generate\na request that asks for multiple ranges.",
+   "constraints": [
+    {
+     "id": "424c729df8e474:0",
+     "kind": "prohibition",
+     "actor": "server",
+     "action": "generate a multipart response to a request for a single range",
+     "when": {
+      "variable": "request_for_single_range",
+      "op": "==",
+      "value": "true"
+     }
+    },
+    {
+     "id": "424c729df8e474:1",
+     "kind": "permission",
+     "actor": "server",
+     "action": "generate a multipart/byteranges payload with only a single body part",
+     "when": {
+      "variable": "multiple_ranges_requested",
+      "op": "==",
+      "value": "true"
+     },
+     "only_if": true
+    },
+    {
+     "id": "424c729df8e474:2",
+     "kind": "prohibition",
+     "actor": "client",
+     "action": "generate a request that asks for multiple ranges",
+     "when": {
+      "variable": "client_can_process_multipart_byteranges",
+      "op": "==",
+      "value": "false"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "93d4254b610b6062e5dba9b97d239174f2e18e4a1648caefc5953079c42a8a23",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 129,
+   "end_line": 131,
+   "text": "When a multipart response payload is generated, the server SHOULD\nsend the parts in the same order that the corresponding\nbyte-range-spec appeared in the received Range header field,",
+   "constraints": [
+    {
+     "id": "93d4254b610b6062e5dba9b97d239174f2e18e4a1648caefc5953079c42a8a23:0",
+     "kind": "obligation",
+     "actor": "server",
+     "action": "send the parts in the same order as the received byte-range-spec",
+     "when": {
+      "variable": "multipart_response_payload_generated",
+      "op": "==",
+      "value": "true"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "3e3b6738ed8b840bc7d44dde0ed8acf1d65487a5a34554893ff340d4dfe1043d",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 133,
+   "end_line": 138,
+   "text": "excluding those ranges that were deemed unsatisfiable or that were\ncoalesced into other ranges.  A client that receives a multipart\nresponse MUST inspect the Content-Range header field present in each\nbody part in order to determine which range is contained in that body\npart; a client cannot rely on receiving the same ranges that it\nrequested, nor the same order that it requested.",
+   "constraints": [
+    {
+     "id": "3e3b6738ed8b840bc7d44dde0ed8acf1d65487a5a34554893ff340d4dfe1043d:0",
+     "kind": "obligation",
+     "actor": "client",
+     "action": "inspect the Content-Range header field in each body part",
+     "when": {
+      "variable": "receives_multipart_response",
+      "op": "==",
+      "value": "true"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "d85eae94de9d375b6ec1ec2e9a944e739a93fef3e8ce53eec7cd70ddf29322c6",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 140,
+   "end_line": 144,
+   "text": "When a 206 response is generated, the server MUST generate the\nfollowing header fields, in addition to those required above, if the\nfield would have been sent in a 200 (OK) response to the same\nrequest: Date, Cache-Control, ETag, Expires, Content-Location, and\nVary.",
+   "constraints": [
+    {
+     "id": "d85eae94de9d375b6ec1ec2e9a944e739a93fef3e8ce53eec7cd70ddf29322c6:0",
+     "kind": "obligation",
+     "actor": "server",
+     "action": "generate the Date, Cache-Control, ETag, Expires, Content-Location, and Vary header fields",
+     "when_all": [
+      {
+       "variable": "206_response_generated",
+       "op": "==",
+       "value": "true"
+      },
+      {
+       "variable": "field_would_be_sent_in_200_response",
+       "op": "==",
+       "value": "true"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hash": "4c400b36b4161b9b9d96b4ce1d47c5881f3fb42bec37ee834e046a974141d9be",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 146,
+   "end_line": 152,
+   "text": "If a 206 is generated in response to a request with an If-Range\nheader field, the sender SHOULD NOT generate other representation\nheader fields beyond those required above, because the client is\nunderstood to already have a prior response containing those header\nfields.  Otherwise, the sender MUST generate all of the\nrepresentation header fields that would have been sent in a 200 (OK)\nresponse to the same request.",
+   "constraints": [
+    {
+     "id": "4c400b36b4161b9b9d96b4ce1d47c5881f3fb42bec37ee834e046a974141d9be:0",
+     "kind": "prohibition",
+     "actor": "sender",
+     "action": "generate other representation header fields beyond those required above",
+     "when": {
+      "variable": "206_generated_for_request_with_If-Range",
+      "op": "==",
+      "value": "true"
+     }
+    },
+    {
+     "id": "4c400b36b4161b9b9d96b4ce1d47c5881f3fb42bec37ee834e046a974141d9be:1",
+     "kind": "obligation",
+     "actor": "sender",
+     "action": "generate all representation header fields that would be sent in a 200 response",
+     "when": {
+      "variable": "206_generated_for_request_with_If-Range",
+      "op": "==",
+      "value": "false"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "2a12965162f43b543de6f9a8714be128b9489bd041ffe90016d59e67b3a39566",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 154,
+   "end_line": 156,
+   "text": "A 206 response is cacheable by default; i.e., unless otherwise\nindicated by explicit cache controls (see Section 4.2.2 of\n[RFC7234]).",
+   "constraints": []
+  },
+  {
+   "hash": "3f728395a57b09e8a85cad1965fd5468f3a5f09ca90f8340abd16e619b947b27",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 158,
+   "end_line": 158,
+   "text": "4.2.  Content-Range",
+   "constraints": []
+  },
+  {
+   "hash": "c25cb07aca66da7aebb3c5eba2f4aeadad3b6e90d58e046fdaab9784d675515f",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 160,
+   "end_line": 165,
+   "text": "The \"Content-Range\" header field is sent in a single part 206\n(Partial Content) response to indicate the partial range of the\nselected representation enclosed as the message payload, sent in each\npart of a multipart 206 response to indicate the range enclosed\nwithin each body part, and sent in 416 (Range Not Satisfiable)\nresponses to provide information about the selected representation.",
+   "constraints": []
+  },
+  {
+   "hash": "8c3703e565b03267e9595b2d7e5169ac3bc33e9cac7c00dfe3adb90f7e0f650d",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 167,
+   "end_line": 168,
+   "text": "  Content-Range       = byte-content-range\n                      / other-content-range",
+   "constraints": []
+  },
+  {
+   "hash": "76e438598e4949655d9e10928b35165ca9ac41ad94fcb8ad78935f687c65a61a",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 170,
+   "end_line": 171,
+   "text": "  byte-content-range  = bytes-unit SP\n                        ( byte-range-resp / unsatisfied-range )",
+   "constraints": []
+  },
+  {
+   "hash": "d6b8895a5f9e81fb29e538fbd85c7b5cba5de9d569853328e31bc5127087b0a2",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 173,
+   "end_line": 175,
+   "text": "  byte-range-resp     = byte-range \"/\" ( complete-length / \"*\" )\n  byte-range          = first-byte-pos \"-\" last-byte-pos\n  unsatisfied-range   = \"*/\" complete-length",
+   "constraints": []
+  },
+  {
+   "hash": "6588d2fb31cf7e11408a25d026b288d64a7b710e8ce106fca8adf4f8355d729e",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 177,
+   "end_line": 177,
+   "text": "  complete-length     = 1*DIGIT",
+   "constraints": []
+  },
+  {
+   "hash": "a8108f5013e38ae8e5ccdf086d155af0bbb8a7a439ff3aadc15631e2ca9f692a",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 179,
+   "end_line": 180,
+   "text": "  other-content-range = other-range-unit SP other-range-resp\n  other-range-resp    = *CHAR",
+   "constraints": []
+  },
+  {
+   "hash": "9a2d68c63db45b27e31c60fc49bff1fa79f842f2f0e7f51536af360847216dcf",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 182,
+   "end_line": 186,
+   "text": "If a 206 (Partial Content) response contains a Content-Range header\nfield with a range unit (Section 2) that the recipient does not\nunderstand, the recipient MUST NOT attempt to recombine it with a\nstored representation.  A proxy that receives such a message SHOULD\nforward it downstream.",
+   "constraints": [
+    {
+     "id": "9a2d68c63db45b27e31c60fc49bff1fa79f842f2f0e7f51536af360847216dcf:0",
+     "kind": "prohibition",
+     "actor": "recipient",
+     "action": "attempt to recombine it with a stored representation",
+     "when": {
+      "variable": "range_unit_understood",
+      "op": "==",
+      "value": "false"
+     }
+    },
+    {
+     "id": "9a2d68c63db45b27e31c60fc49bff1fa79f842f2f0e7f51536af360847216dcf:1",
+     "kind": "obligation",
+     "actor": "proxy",
+     "action": "forward it downstream",
+     "when": {
+      "variable": "range_unit_understood",
+      "op": "==",
+      "value": "false"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "006a041e067b17997677264162e4f8d3ef42048120dacd6cf794fea1e1c345bb",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 188,
+   "end_line": 193,
+   "text": "For byte ranges, a sender SHOULD indicate the complete length of the\nrepresentation from which the range has been extracted, unless the\ncomplete length is unknown or difficult to determine.  An asterisk\ncharacter (\"*\") in place of the complete-length indicates that the\nrepresentation length was unknown when the header field was\ngenerated.",
+   "constraints": [
+    {
+     "id": "006a041e067b17997677264162e4f8d3ef42048120dacd6cf794fea1e1c345bb:0",
+     "kind": "obligation",
+     "actor": "sender",
+     "action": "indicate the complete length of the representation",
+     "when": {
+      "variable": "complete_length_known",
+      "op": "==",
+      "value": "true"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "25f5376c9a64d1738e0e3cdcfb1a2d0512fe3fbbbc24c4f10f0da772f521b56f",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 195,
+   "end_line": 196,
+   "text": "The following example illustrates when the complete length of the\nselected representation is known by the sender to be 1234 bytes:",
+   "constraints": []
+  },
+  {
+   "hash": "217a11e7425e4d9d39038f88dc327f3656356e1782383ab72d93698a7bdd84e7",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 198,
+   "end_line": 198,
+   "text": "  Content-Range: bytes 42-1233/1234",
+   "constraints": []
+  },
+  {
+   "hash": "dd0f2161699fb0a71d4bd074a2b68b1d87f07a2948fba2d8c640d047e38a7fc3",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 200,
+   "end_line": 201,
+   "text": "and this second example illustrates when the complete length is\nunknown:",
+   "constraints": []
+  },
+  {
+   "hash": "4531ca5cec55966a83c32a0ad0476afa64a001b1be729949ff8fbddcbdb25823",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 203,
+   "end_line": 203,
+   "text": "  Content-Range: bytes 42-1233/*",
+   "constraints": []
+  },
+  {
+   "hash": "717af5220de8caf49d4f0e3e2e4062859958664735a766994b691b963f6db492",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 205,
+   "end_line": 210,
+   "text": "A Content-Range field value is invalid if it contains a\nbyte-range-resp that has a last-byte-pos value less than its\nfirst-byte-pos value, or a complete-length value less than or equal\nto its last-byte-pos value.  The recipient of an invalid\nContent-Range MUST NOT attempt to recombine the received content with\na stored representation.",
+   "constraints": [
+    {
+     "id": "717af5220de8caf49d4f0e3e2e4062859958664735a766994b691b963f6db492:0",
+     "kind": "prohibition",
+     "actor": "recipient",
+     "action": "attempt to recombine the received content with a stored representation",
+     "when": {
+      "variable": "content_range_valid",
+      "op": "==",
+      "value": "false"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "7be17785b98a941ee36627da0073ff4f974526b88dc60d4abf6e19b217854857",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 212,
+   "end_line": 214,
+   "text": "A server generating a 416 (Range Not Satisfiable) response to a\nbyte-range request SHOULD send a Content-Range header field with an\nunsatisfied-range value, as in the following example:",
+   "constraints": [
+    {
+     "id": "7be17785b98a941ee36627da0073ff4f974526b88dc60d4abf6e19b217854857:0",
+     "kind": "obligation",
+     "actor": "server",
+     "action": "send a Content-Range header field with an unsatisfied-range value",
+     "when": {
+      "variable": "generating_416_for_byte_range_request",
+      "op": "==",
+      "value": "true"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "fa086088295de9d7ae5949f1f5325d1caefb3a08644ee0cbec4939e7021603d8",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 216,
+   "end_line": 216,
+   "text": "  Content-Range: bytes */1234",
+   "constraints": []
+  },
+  {
+   "hash": "c4416fc49b998a8d05fcb404094490df89214454aa2d4106a27e1ac96f79e318",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 218,
+   "end_line": 219,
+   "text": "The complete-length in a 416 response indicates the current length of\nthe selected representation.",
+   "constraints": []
+  },
+  {
+   "hash": "e14e3faec9ee534f769170606aef8b5d1e077a978c57dff4aa1feb27d145c7da",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 221,
+   "end_line": 224,
+   "text": "The Content-Range header field has no meaning for status codes that\ndo not explicitly describe its semantic.  For this specification,\nonly the 206 (Partial Content) and 416 (Range Not Satisfiable) status\ncodes describe a meaning for Content-Range.",
+   "constraints": []
+  },
+  {
+   "hash": "4386b2f9cc98e1b860e3c38a8df97e8ec2ca0b204782e7346deae4886af76620",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 226,
+   "end_line": 227,
+   "text": "The following are examples of Content-Range values in which the\nselected representation contains a total of 1234 bytes:",
+   "constraints": []
+  },
+  {
+   "hash": "869500ede730cd4b5f36895b12482df4620be269a40e88f06c49683a5cd900de",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 229,
+   "end_line": 229,
+   "text": "o  The first 500 bytes:",
+   "constraints": []
+  },
+  {
+   "hash": "0ec6672bf95d3ed2c150c631459b225eb79ec02d34a23abe7f42ec599ac845e7",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 231,
+   "end_line": 231,
+   "text": "     Content-Range: bytes 0-499/1234",
+   "constraints": []
+  },
+  {
+   "hash": "c3ba0d65b71250f7b8ed83ab2ac6d477ce88a34b5263bd9f2a4145a2f89f7c5c",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 233,
+   "end_line": 233,
+   "text": "o  The second 500 bytes:",
+   "constraints": []
+  },
+  {
+   "hash": "c66696f41a285773cbc7efb2454e89313acc378e7eae1e7453faa124105d4170",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 235,
+   "end_line": 235,
+   "text": "     Content-Range: bytes 500-999/1234",
+   "constraints": []
+  },
+  {
+   "hash": "9f2cca640ea2aa78da7a832611b57a6589c58dfe37f22559d8c8d958a9f55232",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 237,
+   "end_line": 237,
+   "text": "o  All except for the first 500 bytes:",
+   "constraints": []
+  },
+  {
+   "hash": "54506b7833a79dc23dc4c08d0a6ad2c96d5c6b453c8dbbf3b5dfa049cbd4ba42",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 239,
+   "end_line": 239,
+   "text": "     Content-Range: bytes 500-1233/1234",
+   "constraints": []
+  },
+  {
+   "hash": "991e2e66856d9e66ecc4586c5af3e66faef18719970ae4aa9ddbc61c5a34fc42",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 241,
+   "end_line": 241,
+   "text": "o  The last 500 bytes:",
+   "constraints": []
+  },
+  {
+   "hash": "56a57aebb4e26ea15bc72f8fd8d16c842f80f7546710b9499d1a9cb885a7dd72",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 243,
+   "end_line": 243,
+   "text": "     Content-Range: bytes 734-1233/1234",
+   "constraints": []
+  },
+  {
+   "hash": "001caa8bb74c9389fa0df6628c896a7af3e044e84d5f7ad99747b0487e0abcf6",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 245,
+   "end_line": 245,
+   "text": "4.3.  Combining Ranges",
+   "constraints": []
+  },
+  {
+   "hash": "2571e79fdf3eeb7994c3af0ec8effde54087df5679ce075e7217f5dc111a901b",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 247,
+   "end_line": 252,
+   "text": "A response might transfer only a subrange of a representation if the\nconnection closed prematurely or if the request used one or more\nRange specifications.  After several such transfers, a client might\nhave received several ranges of the same representation.  These\nranges can only be safely combined if they all have in common the\nsame strong validator (Section 2.1 of [RFC7232]).",
+   "constraints": []
+  },
+  {
+   "hash": "ccdb20d59bd5624de44ed8e12d65d4dcc7e258d4f9c209440d3d8c39852ffac9",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 254,
+   "end_line": 256,
+   "text": "A client that has received multiple partial responses to GET requests\non a target resource MAY combine those responses into a larger\ncontinuous range if they share the same strong validator.",
+   "constraints": [
+    {
+     "id": "ccdb20d59bd5624de44ed8e12d65d4dcc7e258d4f9c209440d3d8c39852ffac9:0",
+     "kind": "permission",
+     "actor": "client",
+     "action": "combine partial responses into a larger continuous range",
+     "when": {
+      "variable": "strong_validator_shared",
+      "op": "==",
+      "value": "true"
+     },
+     "only_if": true
+    }
+   ]
+  },
+  {
+   "hash": "10734a432fda3fac061f43c7ae526b97e13f141a96c757715499c3932c91be7e",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 258,
+   "end_line": 260,
+   "text": "If the most recent response is an incomplete 200 (OK) response, then\nthe header fields of that response are used for any combined response\nand replace those of the matching stored responses.",
+   "constraints": []
+  },
+  {
+   "hash": "f184642bc97eeb95a673183b44a78dca4f3f26e30b747cc2334e72ebec3a61b2",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 262,
+   "end_line": 271,
+   "text": "If the most recent response is a 206 (Partial Content) response and\nat least one of the matching stored responses is a 200 (OK), then the\ncombined response header fields consist of the most recent 200\nresponse's header fields.  If all of the matching stored responses\nare 206 responses, then the stored response with the most recent\nheader fields is used as the source of header fields for the combined\nresponse, except that the client MUST use other header fields\nprovided in the new response, aside from Content-Range, to replace\nall instances of the corresponding header fields in the stored\nresponse.",
+   "constraints": [
+    {
+     "id": "f184642bc97eeb95a673183b44a78dca4f3f26e30b747cc2334e72ebec3a61b2:0",
+     "kind": "obligation",
+     "actor": "client",
+     "action": "use other header fields from the new response (aside from Content-Range) to replace corresponding header fields in the stored response",
+     "when": {
+      "variable": "all_matching_stored_responses_are_206",
+      "op": "==",
+      "value": "true"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "00ed7723306237365d5ce434a6655df6c17245f426f55649bd7ee82eb9f3d359",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 273,
+   "end_line": 284,
+   "text": "The combined response message body consists of the union of partial\ncontent ranges in the new response and each of the selected\nresponses.  If the union consists of the entire range of the\nrepresentation, then the client MUST process the combined response as\nif it were a complete 200 (OK) response, including a Content-Length\nheader field that reflects the complete length.  Otherwise, the\nclient MUST process the set of continuous ranges as one of the\nfollowing: an incomplete 200 (OK) response if the combined response\nis a prefix of the representation, a single 206 (Partial Content)\nresponse containing a multipart/byteranges body, or multiple 206\n(Partial Content) responses, each with one continuous range that is\nindicated by a Content-Range header field.",
+   "constraints": [
+    {
+     "id": "00ed7723306237365d5ce434a6655df6c17245f426f55649bd7ee82eb9f3d359:0",
+     "kind": "obligation",
+     "actor": "client",
+     "action": "process the combined response as if it were a complete 200 (OK) response, including a Content-Length header field reflecting the complete length",
+     "when": {
+      "variable": "union_is_entire_range",
+      "op": "==",
+      "value": "true"
+     }
+    },
+    {
+     "id": "00ed7723306237365d5ce434a6655df6c17245f426f55649bd7ee82eb9f3d359:1",
+     "kind": "obligation",
+     "actor": "client",
+     "action": "process the set of continuous ranges as an incomplete 200 (OK), a single 206 multipart/byteranges response, or multiple 206 responses",
+     "when": {
+      "variable": "union_is_entire_range",
+      "op": "==",
+      "value": "false"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "27210115fcd970a246fdea97ebf120e84ab714c173964eaec89bbf9cda779030",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 286,
+   "end_line": 286,
+   "text": "4.4.  416 Range Not Satisfiable",
+   "constraints": []
+  },
+  {
+   "hash": "1ec53468aa6d085e52eef257f7d0b65218d903117d2dd2a2e39d83ecfdde0319",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 288,
+   "end_line": 292,
+   "text": "The 416 (Range Not Satisfiable) status code indicates that none of\nthe ranges in the request's Range header field (Section 3.1) overlap\nthe current extent of the selected resource or that the set of ranges\nrequested has been rejected due to invalid ranges or an excessive\nrequest of small or overlapping ranges.",
+   "constraints": []
+  },
+  {
+   "hash": "dadcf39cca7aff930b46644243cc3b510727df383fb8ef4aa15f731ac5c425bb",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 294,
+   "end_line": 299,
+   "text": "For byte ranges, failing to overlap the current extent means that the\nfirst-byte-pos of all of the byte-range-spec values were greater than\nthe current length of the selected representation.  When this status\ncode is generated in response to a byte-range request, the sender\nSHOULD generate a Content-Range header field specifying the current\nlength of the selected representation (Section 4.2).",
+   "constraints": [
+    {
+     "id": "dadcf39cca7aff930b46644243cc3b510727df383fb8ef4aa15f731ac5c425bb:0",
+     "kind": "obligation",
+     "actor": "sender",
+     "action": "generate a Content-Range header field specifying the current length of the selected representation",
+     "when": {
+      "variable": "status_code_416_generated_for_byte_range_request",
+      "op": "==",
+      "value": "true"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "652744a2ab28954bbafd780fd76c15c2bd557594532f907f10ead1989727af95",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 301,
+   "end_line": 301,
+   "text": "For example:",
+   "constraints": []
+  },
+  {
+   "hash": "a7fe5906ab188212fd3eb60d28b8d8d02379f00465eb2118c070bbc3042a506f",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 303,
+   "end_line": 305,
+   "text": "  HTTP/1.1 416 Range Not Satisfiable\n  Date: Fri, 20 Jan 2012 15:41:54 GMT\n  Content-Range: bytes */47022",
+   "constraints": []
+  },
+  {
+   "hash": "97e2210ce3e097e93a596efd7780c7ec58ecbf5c6caac51c4e4440cd18d8061f",
+   "source_file": "rfc7233-range-requests.md",
+   "start_line": 307,
+   "end_line": 315,
+   "text": "   Note: Because servers are free to ignore Range, many\n   implementations will simply respond with the entire selected\n   representation in a 200 (OK) response.  That is partly because\n   most clients are prepared to receive a 200 (OK) to complete the\n   task (albeit less efficiently) and partly because clients might\n   not stop making an invalid partial request until they have\n   received a complete representation.  Thus, clients cannot depend\n   on receiving a 416 (Range Not Satisfiable) response even when it\n   is most appropriate.",
+   "constraints": []
+  }
+ ]
+}

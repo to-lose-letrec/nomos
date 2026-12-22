@@ -1,0 +1,24 @@
+{
+  "source": "RFC 9110 (HTTP Semantics) \u00a79.3.8 \u2014 https://www.rfc-editor.org/rfc/rfc9110.txt (verbatim normative base sentence; one injected contradicting sentence)",
+  "provenance": "mutant",
+  "dsl_expressible": true,
+  "verification": "HUMAN-VERIFIED 2026-06-02 (provenance confirmed verbatim vs cited spec; classification confirmed by hand). Line 1 is verbatim from RFC 9110 \u00a79.3.8. Line 2 is injected and does NOT appear anywhere in the spec; it is line 1 with the obligation flipped from MUST NOT to MUST over the identical subject/action/condition, producing a clean must-vs-must-not contradiction.",
+  "defects": [
+    {
+      "kind": "contradiction",
+      "source_spans": [
+        {
+          "file": "http-trace-content-deny-mutant.md",
+          "start_line": 3,
+          "end_line": 3
+        },
+        {
+          "file": "http-trace-content-deny-mutant.md",
+          "start_line": 5,
+          "end_line": 5
+        }
+      ],
+      "note": "Direct UNSAT: same subject (a client), same action (send content in a TRACE request), same unconditional scope, opposite obligation polarity \u2014 line 1 forbids it (MUST NOT) while injected line 2 requires it (MUST). No qualifier distinguishes the two cases, so no model satisfies both."
+    }
+  ]
+}

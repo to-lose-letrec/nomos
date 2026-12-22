@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "f1d2045561f7db7eaa80aac98bad77fabf6975cee8b38b234486bb3798e664ef",
+ "start_line": 307,
+ "end_line": 309,
+ "text": "   When a request fails, the resource server responds using the\n   appropriate HTTP status code (typically, 400, 401, 403, or 405) and\n   includes one of the following error codes in the response:",
+ "constraints": []
+}

@@ -1,0 +1,21 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "67649e12a7b9b3f03fae3d9490b5cbddc44983e65846fd47a137331b35c7969e",
+ "start_line": 148,
+ "end_line": 151,
+ "text": "   When sending the access token in the HTTP request entity-body, the\n   client adds the access token to the request-body using the\n   \"access_token\" parameter.  The client MUST NOT use this method unless\n   all of the following conditions are met:",
+ "constraints": [
+  {
+   "kind": "prohibition",
+   "actor": "client",
+   "action": "use this method",
+   "only_if": true,
+   "when": {
+    "variable": "all_conditions_met",
+    "op": "==",
+    "value": "false"
+   },
+   "id": "67649e12a7b9b3f03fae3d9490b5cbddc44983e65846fd47a137331b35c7969e:0"
+  }
+ ]
+}

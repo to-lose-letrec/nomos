@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "2f2fe286298eeba48a00ad5c8aa0955463d45bbce90a5908245b25fd9461e84d",
+ "start_line": 548,
+ "end_line": 549,
+ "text": "   This specification registers the following error values in the OAuth\n   Extensions Error registry defined in [RFC6749].",
+ "constraints": []
+}

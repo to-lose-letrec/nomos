@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "e04c3738ce1a23d44824b511938c83031494ee8e60461e0661575905944d8e7e",
+ "start_line": 362,
+ "end_line": 364,
+ "text": "   This section describes the relevant security threats regarding token\n   handling when using bearer tokens and describes how to mitigate these\n   threats.",
+ "constraints": []
+}

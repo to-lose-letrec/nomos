@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "accce2061ccbbf5b8ce83abaa2fa51efed849265339f03db70f03e7ca8e134b2",
+ "start_line": 300,
+ "end_line": 303,
+ "text": "     HTTP/1.1 401 Unauthorized\n     WWW-Authenticate: Bearer realm=\"example\",\n                       error=\"invalid_token\",\n                       error_description=\"The access token expired\"",
+ "constraints": []
+}

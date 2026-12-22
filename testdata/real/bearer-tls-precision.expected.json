@@ -1,0 +1,7 @@
+{
+  "source": "RFC 6750 (OAuth 2.0 Bearer Token Usage) \u00a72.1, \u00a73, \u00a75.3 \u2014 https://www.rfc-editor.org/rfc/rfc6750.txt (verbatim normative sentences)",
+  "provenance": "precision",
+  "dsl_expressible": "n/a (precision check)",
+  "verification": "HUMAN-VERIFIED 2026-06-02 (provenance confirmed verbatim vs cited spec; classification confirmed by hand). FALSE-POSITIVE TRAP: line 2 ('Resource servers MUST support this method') and line 3 (resource server MUST include WWW-Authenticate when credentials are missing/insufficient) both bind the resource server with MUST, so a shallow scan may flag them as conflicting obligations on the same actor. They do NOT conflict: line 2 is an obligation to *accept* the Authorization-header method when a valid token is presented; line 3 governs the *error* path when no/invalid token is presented (a different condition and a different action \u2014 emitting a challenge). Supporting the auth method and challenging unauthenticated requests are complementary, not contradictory. Likewise line 4 (MUST use TLS) and line 5 (MUST NOT store tokens in clear-text cookies) constrain different objects (transport vs storage). All five are mutually consistent.",
+  "defects": []
+}

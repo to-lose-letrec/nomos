@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "6b5598b3c23850350de3cfb91b19a006691e9903885213f03b350e0dff3a25a2",
+ "start_line": 36,
+ "end_line": 39,
+ "text": "   This document uses the Augmented Backus-Naur Form (ABNF) notation of\n   [RFC5234].  Additionally, the following rules are included from\n   HTTP/1.1 [RFC2617]: auth-param and auth-scheme; and from \"Uniform\n   Resource Identifier (URI): Generic Syntax\" [RFC3986]: URI-reference.",
+ "constraints": []
+}

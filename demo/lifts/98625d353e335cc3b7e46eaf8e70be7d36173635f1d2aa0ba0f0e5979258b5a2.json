@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "98625d353e335cc3b7e46eaf8e70be7d36173635f1d2aa0ba0f0e5979258b5a2",
+ "start_line": 529,
+ "end_line": 529,
+ "text": "6.1.1.  The \"Bearer\" OAuth Access Token Type",
+ "constraints": []
+}

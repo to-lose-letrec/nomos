@@ -1,0 +1,15 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "2657c6745c8ac2f1607ed76713bcc8a35b93c972e079b8d6ec7d34c990b718fc",
+ "start_line": 443,
+ "end_line": 447,
+ "text": "   Cookies are typically transmitted in the clear.  Thus, any\n   information contained in them is at risk of disclosure.  Therefore,\n   bearer tokens MUST NOT be stored in cookies that can be sent in the\n   clear.  See \"HTTP State Management Mechanism\" [RFC6265] for security\n   considerations about cookies.",
+ "constraints": [
+  {
+   "kind": "prohibition",
+   "actor": "bearer tokens",
+   "action": "be stored in cookies that can be sent in the clear",
+   "id": "2657c6745c8ac2f1607ed76713bcc8a35b93c972e079b8d6ec7d34c990b718fc:0"
+  }
+ ]
+}

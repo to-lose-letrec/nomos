@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "96bef8c9f721da3f39c1f25b35131807be9ebb478ba1020500e5d681b821038f",
+ "start_line": 366,
+ "end_line": 366,
+ "text": "5.1.  Security Threats",
+ "constraints": []
+}

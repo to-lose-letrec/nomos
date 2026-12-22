@@ -1,0 +1,24 @@
+{
+  "source": "RFC 6750 (OAuth 2.0 Bearer Token Usage) \u00a72.1 \u2014 https://www.rfc-editor.org/rfc/rfc6750.txt (verbatim base sentence; one injected contradiction)",
+  "provenance": "mutant",
+  "dsl_expressible": true,
+  "verification": "HUMAN-VERIFIED 2026-06-02 (provenance confirmed verbatim vs cited spec; classification confirmed by hand). The injected line 3 does not appear anywhere in RFC 6750. It negates the verbatim \u00a72.1 obligation (line 2, whose antecedent 'this method' = the Authorization request header field method named in line 1). MUST support vs MUST NOT support, same actor (resource servers), same object (the Authorization header bearer method), no distinguishing condition \u2014 an unconditional contradiction.",
+  "defects": [
+    {
+      "kind": "contradiction",
+      "source_spans": [
+        {
+          "file": "bearer-resource-server-method-mutant.md",
+          "start_line": 5,
+          "end_line": 5
+        },
+        {
+          "file": "bearer-resource-server-method-mutant.md",
+          "start_line": 7,
+          "end_line": 7
+        }
+      ],
+      "note": "Direct MUST vs MUST NOT contradiction on the same action and same object. Line 2 ('Resource servers MUST support this method') obligates resource servers to support the Authorization-request-header-field bearer method (the 'this method' antecedent is established by line 1). The injected line 3 forbids exactly that support for the same method and the same actor, yielding a clean UNSAT."
+    }
+  ]
+}

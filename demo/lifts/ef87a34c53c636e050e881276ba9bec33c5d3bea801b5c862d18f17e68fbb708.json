@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "ef87a34c53c636e050e881276ba9bec33c5d3bea801b5c862d18f17e68fbb708",
+ "start_line": 353,
+ "end_line": 358,
+ "text": "     {\n       \"access_token\":\"mF_9.B5f-4.1JqM\",\n       \"token_type\":\"Bearer\",\n       \"expires_in\":3600,\n       \"refresh_token\":\"tGzv3JOkF0XG5Qx2TlKWIA\"\n     }",
+ "constraints": []
+}

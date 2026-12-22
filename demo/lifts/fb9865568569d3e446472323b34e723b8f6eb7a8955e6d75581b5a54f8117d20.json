@@ -1,0 +1,21 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "fb9865568569d3e446472323b34e723b8f6eb7a8955e6d75581b5a54f8117d20",
+ "start_line": 255,
+ "end_line": 259,
+ "text": "   when requesting a new access token with sufficient scope of access to\n   utilize the protected resource.  Use of the \"scope\" attribute is\n   OPTIONAL.  The \"scope\" attribute MUST NOT appear more than once.  The\n   \"scope\" value is intended for programmatic use and is not meant to be\n   displayed to end-users.",
+ "constraints": [
+  {
+   "kind": "permission",
+   "actor": "\"scope\" attribute",
+   "action": "be used",
+   "id": "fb9865568569d3e446472323b34e723b8f6eb7a8955e6d75581b5a54f8117d20:0"
+  },
+  {
+   "kind": "prohibition",
+   "actor": "\"scope\" attribute",
+   "action": "appear more than once",
+   "id": "fb9865568569d3e446472323b34e723b8f6eb7a8955e6d75581b5a54f8117d20:1"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+  "source": "RFC 9111 (HTTP Caching) \u00a75.2.1.5 (no-store request directive) \u2014 https://www.rfc-editor.org/rfc/rfc9111.txt (base sentence verbatim; second sentence injected)",
+  "provenance": "mutant",
+  "dsl_expressible": true,
+  "verification": "HUMAN-VERIFIED 2026-06-02 (provenance confirmed verbatim vs cited spec; classification confirmed by hand). Line 1 is verbatim from RFC 9111 \u00a75.2.1.5. The injected line 2 does NOT appear in the spec; it is the clean modal negation of line 1: same actor (a cache), same condition (no-store request directive present), same object (every/any part of this request and any response to it), same verb (store), opposite modality (MUST vs MUST NOT). This yields a clean UNSAT contradiction with no escape clause.",
+  "defects": [
+    {
+      "kind": "contradiction",
+      "source_spans": [
+        {
+          "file": "http-caching-no-store-request-mutant.md",
+          "start_line": 3,
+          "end_line": 3
+        },
+        {
+          "file": "http-caching-no-store-request-mutant.md",
+          "start_line": 5,
+          "end_line": 5
+        }
+      ],
+      "note": "Direct UNSAT on the same action under the same condition. Both sentences are scoped to the presence of the no-store request directive and to the same object (any part of this request or any response to it). Line 1 mandates the cache MUST NOT store it; injected line 2 mandates the cache MUST store it. A single cache state cannot both store and not-store the same part under the same condition, so the conjunction is unsatisfiable."
+    }
+  ]
+}

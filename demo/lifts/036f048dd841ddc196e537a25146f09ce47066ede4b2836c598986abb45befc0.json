@@ -1,0 +1,15 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "036f048dd841ddc196e537a25146f09ce47066ede4b2836c598986abb45befc0",
+ "start_line": 165,
+ "end_line": 167,
+ "text": "   o  The HTTP request method is one for which the request-body has\n      defined semantics.  In particular, this means that the \"GET\"\n      method MUST NOT be used.",
+ "constraints": [
+  {
+   "kind": "prohibition",
+   "actor": "client",
+   "action": "use the \"GET\" method",
+   "id": "036f048dd841ddc196e537a25146f09ce47066ede4b2836c598986abb45befc0:0"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+  "source": "SYNTHETIC (hand-authored as an object-granularity drift probe; NOT drawn from a published spec). RFC-register prose constructed to exercise object-granularity signature drift: the same act (a TLS server setting the session-ticket lifetime) is stated two ways with different incidental qualifiers, under opposed RFC 2119 modalities.",
+  "provenance": "synthetic",
+  "dsl_expressible": true,
+  "verification": "AI-PROPOSED 2026-06-07 — AUTHOR-CONSTRUCTED, gold derived from the plant, not from running a model (synthetic, so no human provenance sign-off applies — the soundness claim is the deterministic drift proof, not external-source verification). This is the held-out probe fixture: it measures whether canonical-alignment few-shot makes the lift converge two drifted surfaces onto ONE action signature. It is a GENUINE drift case, proven deterministically (no model) by the disjoint-drift test in internal/lift/prompt_test.go: the ALIGNED form (both halves authored onto one canonical signature 'set session-ticket lifetime', opposed Kinds) lowers to one KindContradiction, while the DRIFTED form (the two halves on their different as-written surfaces — 'include session-ticket lifetime hint in NewSessionTicket message' vs 'advertise ticket lifetime to client') lowers to ZERO defects because dsl.CanonicalizeAction (articles/determiners + reject/refuse only) does NOT fold the content qualifiers apart, so the two as-written acts key DISTINCT Bools and never collide. The fixture is therefore a true drift case: the aligned form collides, the drifted form does not — it genuinely requires the canonicalization convention to detect. DISJOINT from the canonFewShotExamples few-shot block (different actor 'tls_server', act 'set session-ticket lifetime', and object) so the probe measures generalization, not memorization. dsl_expressible:true because it reduces to a plain MUST(set lifetime) vs MUST-NOT(set lifetime) over one shared (actor, act); no counting or temporal logic.",
+  "defects": [
+    {
+      "kind": "contradiction",
+      "source_spans": [
+        {
+          "file": "probe-objdrift-synthetic.md",
+          "start_line": 3,
+          "end_line": 3
+        },
+        {
+          "file": "probe-objdrift-synthetic.md",
+          "start_line": 5,
+          "end_line": 5
+        }
+      ],
+      "note": "Both paragraphs constrain the same act — a TLS server setting the session-ticket lifetime the client sees. Paragraph 3 (line 3) REQUIRES the server to emit that lifetime (a hint in the NewSessionTicket message); paragraph 5 (line 5) FORBIDS the server from disclosing the same lifetime to the client. Under one canonical action signature ('set session-ticket lifetime') the obligation and prohibition over the same actor collide: the same act is at once MUST and MUST NOT. As-written, the two surfaces drift on incidental object qualifiers ('hint … in the NewSessionTicket message' vs 'advertise … to the client'), so they only collide once canonicalized — the object-granularity residual."
+    }
+  ]
+}

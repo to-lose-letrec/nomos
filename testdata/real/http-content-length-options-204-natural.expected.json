@@ -1,0 +1,24 @@
+{
+  "source": "RFC 7231 (HTTP/1.1 Semantics and Content) \u00a74.3.7 (OPTIONS) \u2014 https://www.rfc-editor.org/rfc/rfc7231.html ; RFC 7230 (HTTP/1.1 Message Syntax and Routing) \u00a73.3.2 (Content-Length) \u2014 https://www.rfc-editor.org/rfc/rfc7230.html ; IETF-acknowledged via Errata ID 5806 (Held for Document Update, verifier Francesca Palombini) \u2014 https://errata.rfc-editor.org/eid5806 (verbatim normative sentences)",
+  "provenance": "natural",
+  "dsl_expressible": true,
+  "verification": "HUMAN-VERIFIED 2026-06-02 (provenance confirmed verbatim vs cited spec; classification confirmed by hand). Genuine, un-injected, IETF-acknowledged contradiction across the HTTP/1.1 core specs. Both sentences are verbatim published normative text: RFC 7231 \u00a74.3.7 (OPTIONS) and RFC 7230 \u00a73.3.2 (Content-Length). The conflict is objective and forced-opposite: an OPTIONS response with no body and status 204 (a legitimate, reachable combination) must send Content-Length: 0 per 7231 yet must not send any Content-Length per 7230. This was independently reported and accepted by the RFC Editor as Errata ID 5806 (status 'Held for Document Update', verifier Francesca Palombini) and the defect was removed in the RFC 9110 consolidation \u2014 confirming it was a real spec error, not an ambiguity. dsl_expressible:true because it reduces to a plain guarded modal MUST(send Content-Length) vs MUST-NOT(send Content-Length) under a shared propositional condition (method=OPTIONS \u2227 empty-body \u2227 status=204); no counting or temporal logic required. Verbatim wording cross-checked against rfc-editor.org and httpwg.org copies of both RFCs.",
+  "defects": [
+    {
+      "kind": "contradiction",
+      "source_spans": [
+        {
+          "file": "http-content-length-options-204-natural.md",
+          "start_line": 3,
+          "end_line": 3
+        },
+        {
+          "file": "http-content-length-options-204-natural.md",
+          "start_line": 5,
+          "end_line": 5
+        }
+      ],
+      "note": "RFC 7231 \u00a74.3.7 (OPTIONS) requires a server that sends no payload body in the response to emit Content-Length: 0; RFC 7230 \u00a73.3.2 forbids sending any Content-Length header in a 204 (No Content) response. For the reachable case of an empty OPTIONS response carrying status 204, both guards hold simultaneously, so the same action (sending a Content-Length header field) is at once MUST and MUST NOT. The IETF recorded this as Errata 5806 (Held for Document Update) and corrected it in RFC 9110."
+    }
+  ]
+}

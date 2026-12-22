@@ -1,0 +1,15 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "579deaeb4b04018719d71bc3f8f49c0d623734c3b9fae05a40b98940e4a5cbb9",
+ "start_line": 395,
+ "end_line": 403,
+ "text": "   A large range of threats can be mitigated by protecting the contents\n   of the token by using a digital signature or a Message Authentication\n   Code (MAC).  Alternatively, a bearer token can contain a reference to\n   authorization information, rather than encoding the information\n   directly.  Such references MUST be infeasible for an attacker to\n   guess; using a reference may require an extra interaction between a\n   server and the token issuer to resolve the reference to the\n   authorization information.  The mechanics of such an interaction are\n   not defined by this specification.",
+ "constraints": [
+  {
+   "kind": "obligation",
+   "actor": "references",
+   "action": "be infeasible for an attacker to guess",
+   "id": "579deaeb4b04018719d71bc3f8f49c0d623734c3b9fae05a40b98940e4a5cbb9:0"
+  }
+ ]
+}

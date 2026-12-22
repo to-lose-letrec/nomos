@@ -1,0 +1,7 @@
+{
+  "source": "RFC 3986 (Uniform Resource Identifier (URI): Generic Syntax) \u00a72.2, \u00a72.4 \u2014 https://www.rfc-editor.org/rfc/rfc3986.txt (verbatim normative sentences)",
+  "provenance": "precision",
+  "dsl_expressible": "n/a (precision check)",
+  "verification": "HUMAN-VERIFIED 2026-06-02 (provenance confirmed verbatim vs cited spec; classification confirmed by hand). FALSE-POSITIVE TRAP: line 1 (\u00a72.2) requires delimiter-conflicting data MUST be percent-encoded, while line 4 (\u00a72.4) says implementations MUST NOT percent-encode the same string more than once. These look like a percent-encode MUST vs MUST NOT collision, but they do not conflict: the objects/conditions differ. \u00a72.2 governs WHICH data must be encoded (data that would conflict with a delimiter), an obligation applied once before the URI is formed; \u00a72.4 forbids encoding the SAME string a SECOND time (an idempotency/count constraint), not the first encoding. Encoding conflicting data exactly once satisfies both. Line 2 (encode \"%\" as \"%25\") and line 3 (parse/separate components before decoding) are independent obligations on distinct actions, all mutually consistent.",
+  "defects": []
+}

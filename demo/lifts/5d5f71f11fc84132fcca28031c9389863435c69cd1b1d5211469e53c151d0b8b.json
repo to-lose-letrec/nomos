@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "5d5f71f11fc84132fcca28031c9389863435c69cd1b1d5211469e53c151d0b8b",
+ "start_line": 117,
+ "end_line": 117,
+ "text": "2.1.  Authorization Request Header Field",
+ "constraints": []
+}

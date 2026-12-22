@@ -1,0 +1,25 @@
+{
+  "source": "RFC 1122 §4.2.3.2 (prose) vs §4.2.5 TCP Requirements Summary table row 'Every 2nd full-sized segment ACK'd' (cites §4.2.3.2) — https://www.rfc-editor.org/rfc/rfc1122.txt ; corroborated verbatim by RFC 5681 §4.2 ('is listed in [RFC1122] in one place as a SHOULD and another as a MUST'), https://www.rfc-editor.org/rfc/rfc5681.txt",
+  "provenance": "natural",
+  "dsl_expressible": true,
+  "frontend_reachable": false,
+  "verification": "HUMAN-VERIFIED 2026-06-02 (both sentences confirmed verbatim vs the cited spec; conflict confirmed, errata-corroborated). ",
+  "defects": [
+    {
+      "kind": "contradiction",
+      "source_spans": [
+        {
+          "file": "tcp-delayed-ack-should-vs-must-natural.md",
+          "start_line": 3,
+          "end_line": 3
+        },
+        {
+          "file": "tcp-delayed-ack-should-vs-must-natural.md",
+          "start_line": 5,
+          "end_line": 5
+        }
+      ],
+      "note": "Same action under the same reachable condition (a receiver processing a stream of full-sized segments) is assigned opposite normative force on whether an ACK must be emitted for at least every second full-sized segment: §4.2.3.2 prose states it as a SHOULD ('there SHOULD be an ACK for at least every second segment'), while the §4.2.5 TCP Requirements Summary table marks the identical item 'Every 2nd full-sized segment ACK'd' with an 'x' in the MUST column (header columns vertically read MUST|SHOULD|MAY|SHOULD NOT|MUST NOT; the 'x' is in column 1 = MUST). A conformance checker reading the table treats it as mandatory; the prose makes it discretionary. RFC 5681 §4.2 explicitly flags this exact discrepancy ('listed in [RFC1122] in one place as a SHOULD and another as a MUST') and resolves it to a SHOULD — direct external corroboration that the two RFC 1122 statements contradict."
+    }
+  ]
+}

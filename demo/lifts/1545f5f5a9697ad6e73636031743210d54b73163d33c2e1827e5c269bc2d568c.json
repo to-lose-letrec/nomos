@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "1545f5f5a9697ad6e73636031743210d54b73163d33c2e1827e5c269bc2d568c",
+ "start_line": 368,
+ "end_line": 373,
+ "text": "   The following list presents several common threats against protocols\n   utilizing some form of tokens.  This list of threats is based on NIST\n   Special Publication 800-63 [NIST800-63].  Since this document builds\n   on the OAuth 2.0 Authorization specification [RFC6749], we exclude a\n   discussion of threats that are described there or in related\n   documents.",
+ "constraints": []
+}

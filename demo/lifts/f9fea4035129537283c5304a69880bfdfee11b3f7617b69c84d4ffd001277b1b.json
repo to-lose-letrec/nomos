@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "f9fea4035129537283c5304a69880bfdfee11b3f7617b69c84d4ffd001277b1b",
+ "start_line": 537,
+ "end_line": 538,
+ "text": "   HTTP Authentication Scheme(s):\n      Bearer",
+ "constraints": []
+}

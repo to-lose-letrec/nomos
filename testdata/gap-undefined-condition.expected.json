@@ -1,0 +1,11 @@
+{
+  "defects": [
+    {
+      "kind": "gap",
+      "source_spans": [
+        {"file": "gap-undefined-condition.md", "start_line": 3, "end_line": 3}
+      ],
+      "note": "Behaviour is specified when cache_full == true; behaviour when cache_full == false is undefined. Insert path under non-full cache has no defined obligation."
+    }
+  ]
+}

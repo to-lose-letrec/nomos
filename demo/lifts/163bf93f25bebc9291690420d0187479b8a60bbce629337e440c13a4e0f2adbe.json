@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "163bf93f25bebc9291690420d0187479b8a60bbce629337e440c13a4e0f2adbe",
+ "start_line": 3,
+ "end_line": 7,
+ "text": "   OAuth enables clients to access protected resources by obtaining an\n   access token, which is defined in \"The OAuth 2.0 Authorization\n   Framework\" [RFC6749] as \"a string representing an access\n   authorization issued to the client\", rather than using the resource\n   owner's credentials directly.",
+ "constraints": []
+}

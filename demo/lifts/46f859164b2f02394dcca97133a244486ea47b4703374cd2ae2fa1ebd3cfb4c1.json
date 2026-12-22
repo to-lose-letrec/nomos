@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "46f859164b2f02394dcca97133a244486ea47b4703374cd2ae2fa1ebd3cfb4c1",
+ "start_line": 31,
+ "end_line": 34,
+ "text": "   The key words \"MUST\", \"MUST NOT\", \"REQUIRED\", \"SHALL\", \"SHALL NOT\",\n   \"SHOULD\", \"SHOULD NOT\", \"RECOMMENDED\", \"MAY\", and \"OPTIONAL\" in this\n   document are to be interpreted as described in \"Key words for use in\n   RFCs to Indicate Requirement Levels\" [RFC2119].",
+ "constraints": []
+}

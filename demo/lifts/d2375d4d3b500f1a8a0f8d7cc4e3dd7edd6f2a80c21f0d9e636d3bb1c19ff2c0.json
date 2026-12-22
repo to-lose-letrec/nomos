@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "d2375d4d3b500f1a8a0f8d7cc4e3dd7edd6f2a80c21f0d9e636d3bb1c19ff2c0",
+ "start_line": 70,
+ "end_line": 75,
+ "text": "   The access token provides an abstraction, replacing different\n   authorization constructs (e.g., username and password, assertion) for\n   a single token understood by the resource server.  This abstraction\n   enables issuing access tokens valid for a short time period, as well\n   as removing the resource server's need to understand a wide range of\n   authentication schemes.",
+ "constraints": []
+}

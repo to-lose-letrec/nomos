@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "390871ef2829f06a9ec5edeffcddfca9d20c6c23246a1da69406809358bf4802",
+ "start_line": 339,
+ "end_line": 340,
+ "text": "     HTTP/1.1 401 Unauthorized\n     WWW-Authenticate: Bearer realm=\"example\"",
+ "constraints": []
+}

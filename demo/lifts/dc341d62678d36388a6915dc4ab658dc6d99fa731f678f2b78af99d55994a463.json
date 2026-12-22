@@ -1,0 +1,21 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "dc341d62678d36388a6915dc4ab658dc6d99fa731f678f2b78af99d55994a463",
+ "start_line": 215,
+ "end_line": 220,
+ "text": "   Because of the security weaknesses associated with the URI method\n   (see Section 5), including the high likelihood that the URL\n   containing the access token will be logged, it SHOULD NOT be used\n   unless it is impossible to transport the access token in the\n   \"Authorization\" request header field or the HTTP request entity-body.\n   Resource servers MAY support this method.",
+ "constraints": [
+  {
+   "kind": "prohibition",
+   "actor": "client",
+   "action": "use the URI method",
+   "id": "dc341d62678d36388a6915dc4ab658dc6d99fa731f678f2b78af99d55994a463:0"
+  },
+  {
+   "kind": "permission",
+   "actor": "resource servers",
+   "action": "support this method",
+   "id": "dc341d62678d36388a6915dc4ab658dc6d99fa731f678f2b78af99d55994a463:1"
+  }
+ ]
+}

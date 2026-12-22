@@ -1,0 +1,7 @@
+{
+  "source": "RFC 9113 (HTTP/2) \u00a74.2 \u2014 https://www.rfc-editor.org/rfc/rfc9113.txt (verbatim normative sentences)",
+  "provenance": "precision",
+  "dsl_expressible": "n/a (precision check)",
+  "verification": "HUMAN-VERIFIED 2026-06-02 (provenance confirmed verbatim vs cited spec; classification confirmed by hand). FALSE-POSITIVE TRAP. Lines 1 and 2 both mention the 2^14 (16,384) frame-size boundary and look like a MUST vs MUST NOT clash, but they do NOT conflict. Line 1 constrains the RECEIVER's required processing capability (every implementation must accept frames up to 2^14). Line 2 constrains the SENDER's behavior and is guarded by an 'unless' clause: the sender MUST NOT emit frames larger than 2^14 UNLESS the receiver has advertised a larger SETTINGS_MAX_FRAME_SIZE. Different actors (receive-capability vs send-permission) plus the conditional exemption mean there is no contradiction. Line 3 (advertised value range) is fully consistent: it permits advertising up to 2^24-1, which is exactly the larger value that lifts the line-2 prohibition. A correct system reports zero contradictions.",
+  "defects": []
+}

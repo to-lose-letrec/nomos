@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "aff335f247556392d085e4ff5647e4b6856a4dad4e4ef9db2c13b3687b6d0e8c",
+ "start_line": 593,
+ "end_line": 594,
+ "text": "   Related protocol extension:\n      Bearer access token type",
+ "constraints": []
+}

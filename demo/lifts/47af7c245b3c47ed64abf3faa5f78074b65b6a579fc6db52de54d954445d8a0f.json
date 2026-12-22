@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "47af7c245b3c47ed64abf3faa5f78074b65b6a579fc6db52de54d954445d8a0f",
+ "start_line": 344,
+ "end_line": 346,
+ "text": "   Typically, a bearer token is returned to the client as part of an\n   OAuth 2.0 [RFC6749] access token response.  An example of such a\n   response is:",
+ "constraints": []
+}

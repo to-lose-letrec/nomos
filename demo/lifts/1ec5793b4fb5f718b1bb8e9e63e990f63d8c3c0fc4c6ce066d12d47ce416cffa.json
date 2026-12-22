@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "1ec5793b4fb5f718b1bb8e9e63e990f63d8c3c0fc4c6ce066d12d47ce416cffa",
+ "start_line": 119,
+ "end_line": 121,
+ "text": "   When sending the access token in the \"Authorization\" request header\n   field defined by HTTP/1.1 [RFC2617], the client uses the \"Bearer\"\n   authentication scheme to transmit the access token.",
+ "constraints": []
+}

@@ -1,0 +1,65 @@
+# golangci-lint configuration for Nomos.
+#
+# Run locally with: make lint
+#
+# Install (Linux/macOS):
+#   curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/HEAD/install.sh | sh -s -- -b $(go env GOPATH)/bin
+#
+# CI runs the same set via golangci/golangci-lint-action.
+
+version: "2"
+
+run:
+  go: "1.23"
+  timeout: 5m
+  tests: true
+
+linters:
+  default: none
+  enable:
+    - errcheck      # unchecked errors
+    - govet         # printf-style misuse, copylocks, unreachable code
+    - ineffassign   # ineffective assignments
+    - staticcheck   # superset of unused, gosimple
+    - unused        # dead code (covered by staticcheck but enabled explicitly)
+  settings:
+    errcheck:
+      # Writes to the CLI's stdout/stderr and best-effort cleanup on an error
+      # path have no useful recovery; everything else must check its error.
+      exclude-functions:
+        - fmt.Fprint
+        - fmt.Fprintf
+        - fmt.Fprintln
+        - os.Remove
+        - (*os.File).Close
+        - (io.Closer).Close
+    staticcheck:
+      # Defaults, minus QF1001 (De Morgan rewrites are a readability call).
+      checks: ["all", "-ST1000", "-ST1003", "-ST1016", "-ST1020", "-ST1021", "-ST1022", "-QF1001"]
+    govet:
+      enable-all: false
+      enable:
+        - assign
+        - bools
+        - composites
+        - copylocks
+        - loopclosure
+        - lostcancel
+        - nilfunc
+        - printf
+        - shift
+        - structtag
+        - unreachable
+        - unusedresult
+  exclusions:
+    rules:
+      # Test files routinely declare unused error-return locals while
+      # exercising APIs; tolerate that there. Real test logic should
+      # still check its errors.
+      - path: _test\.go
+        linters: [errcheck]
+
+formatters:
+  enable:
+    - gofmt
+    - goimports

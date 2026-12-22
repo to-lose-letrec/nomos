@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "37ce80b919b6d8cf5c510be742d1195c0b94f70e8438323ca42aeae3e371ee29",
+ "start_line": 228,
+ "end_line": 228,
+ "text": "3.  The WWW-Authenticate Response Header Field",
+ "constraints": []
+}

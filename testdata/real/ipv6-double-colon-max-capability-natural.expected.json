@@ -1,0 +1,24 @@
+{
+  "source": "RFC 5952 §4.2.1 vs §4.2.2 — https://www.rfc-editor.org/rfc/rfc5952.txt; corroborated by Errata 6272 (Held for Document Update), https://errata.rfc-editor.org/eid6272",
+  "provenance": "natural",
+  "dsl_expressible": true,
+  "verification": "HUMAN-VERIFIED 2026-06-02 (both sentences confirmed verbatim vs the cited spec; conflict confirmed, errata-corroborated). ",
+  "defects": [
+    {
+      "kind": "contradiction",
+      "source_spans": [
+        {
+          "file": "ipv6-double-colon-max-capability-natural.md",
+          "start_line": 3,
+          "end_line": 3
+        },
+        {
+          "file": "ipv6-double-colon-max-capability-natural.md",
+          "start_line": 5,
+          "end_line": 5
+        }
+      ],
+      "note": "Forced-opposite on the same action (applying the \"::\" compression symbol) under the same condition (an address whose maximal/only run of consecutive 16-bit 0 fields is exactly one field). §4.2.1 commands that \"::\" be used to its MAXIMUM CAPABILITY, which for such an address means compressing that single 16-bit 0 field (it is the maximum capability available); §4.2.2 forbids using \"::\" to shorten just one 16-bit 0 field. So for the single-zero-field case one rule MUST compress and the other MUST NOT — opposite modality, same action, same condition. This is exactly the contradiction reported in Errata 6272 (Held for Document Update), whose suggested fix narrows §4.2.1 to '...to its maximum capability to reduce consecutive 16-bit 0 fields,' confirming the unqualified text as written conflicts with §4.2.2."
+    }
+  ]
+}

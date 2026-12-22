@@ -1,0 +1,15 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "da46b5ab678f8e17984b41e9cb8941bf1563ba5e53edc0d5a2f2ca8c8ce52af6",
+ "start_line": 113,
+ "end_line": 115,
+ "text": "   This section defines three methods of sending bearer access tokens in\n   resource requests to resource servers.  Clients MUST NOT use more\n   than one method to transmit the token in each request.",
+ "constraints": [
+  {
+   "kind": "prohibition",
+   "actor": "clients",
+   "action": "use more than one method to transmit the token in each request",
+   "id": "da46b5ab678f8e17984b41e9cb8941bf1563ba5e53edc0d5a2f2ca8c8ce52af6:0"
+  }
+ ]
+}

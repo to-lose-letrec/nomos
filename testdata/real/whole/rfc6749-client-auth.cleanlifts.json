@@ -1,0 +1,900 @@
+{
+ "schema_version": "v1",
+ "source_file": "rfc6749-client-auth.md",
+ "paragraphs": [
+  {
+   "hash": "1efd21b42ebda3790992dbdabf66a127b20e796fd924a87909ef0c70a7e45574",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 3,
+   "end_line": 3,
+   "text": "2.3.  Client Authentication",
+   "constraints": []
+  },
+  {
+   "hash": "43c13bc4de87f3f51a5126612a85135be410a4e0ab5d6cae568419d1a4ade2bd",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 5,
+   "end_line": 9,
+   "text": "If the client type is confidential, the client and authorization\nserver establish a client authentication method suitable for the\nsecurity requirements of the authorization server.  The authorization\nserver MAY accept any form of client authentication meeting its\nsecurity requirements.",
+   "constraints": [
+    {
+     "id": "43c13bc4de87f3f51a5126612a85135be410a4e0ab5d6cae568419d1a4ade2bd:0",
+     "kind": "permission",
+     "actor": "authorization server",
+     "action": "accept any form of client authentication meeting its security requirements"
+    }
+   ]
+  },
+  {
+   "hash": "a441251e982529d39979c435a7df61a2ac122421d870795b263ee4f5ceb44dcb",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 11,
+   "end_line": 13,
+   "text": "Confidential clients are typically issued (or establish) a set of\nclient credentials used for authenticating with the authorization\nserver (e.g., password, public/private key pair).",
+   "constraints": []
+  },
+  {
+   "hash": "77c100a7bb957a58826322b1a3c7016871faae3ebe28583b70e617aadc9600dc",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 15,
+   "end_line": 18,
+   "text": "The authorization server MAY establish a client authentication method\nwith public clients.  However, the authorization server MUST NOT rely\non public client authentication for the purpose of identifying the\nclient.",
+   "constraints": [
+    {
+     "id": "77c100a7bb957a58826322b1a3c7016871faae3ebe28583b70e617aadc9600dc:0",
+     "kind": "permission",
+     "actor": "authorization server",
+     "action": "establish a client authentication method with public clients"
+    },
+    {
+     "id": "77c100a7bb957a58826322b1a3c7016871faae3ebe28583b70e617aadc9600dc:1",
+     "kind": "prohibition",
+     "actor": "authorization server",
+     "action": "rely on public client authentication for the purpose of identifying the client"
+    }
+   ]
+  },
+  {
+   "hash": "2fd181b273a9c23cac670cb7857f9fe54f2ad78213523a905dce5d3ba3c060f4",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 20,
+   "end_line": 21,
+   "text": "The client MUST NOT use more than one authentication method in each\nrequest.",
+   "constraints": [
+    {
+     "id": "2fd181b273a9c23cac670cb7857f9fe54f2ad78213523a905dce5d3ba3c060f4:0",
+     "kind": "mutual_exclusion",
+     "actor": "client",
+     "action": "use one authentication method",
+     "excludes": [
+      "use another authentication method"
+     ]
+    }
+   ]
+  },
+  {
+   "hash": "4184d2717e7d513afccc99b906f2cd9e5ce9acef407df51d4e287e019ac55e50",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 23,
+   "end_line": 23,
+   "text": "2.3.1.  Client Password",
+   "constraints": []
+  },
+  {
+   "hash": "0e487ecc56a2405b4aa4648fdbac3135fd30dfd55ee7dcdde44d9f00ddcf28eb",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 25,
+   "end_line": 33,
+   "text": "Clients in possession of a client password MAY use the HTTP Basic\nauthentication scheme as defined in [RFC2617] to authenticate with\nthe authorization server.  The client identifier is encoded using the\n\"application/x-www-form-urlencoded\" encoding algorithm per\nAppendix B, and the encoded value is used as the username; the client\npassword is encoded using the same algorithm and used as the\npassword.  The authorization server MUST support the HTTP Basic\nauthentication scheme for authenticating clients that were issued a\nclient password.",
+   "constraints": [
+    {
+     "id": "0e487ecc56a2405b4aa4648fdbac3135fd30dfd55ee7dcdde44d9f00ddcf28eb:0",
+     "kind": "permission",
+     "actor": "client",
+     "action": "use the HTTP Basic authentication scheme to authenticate with the authorization server"
+    },
+    {
+     "id": "0e487ecc56a2405b4aa4648fdbac3135fd30dfd55ee7dcdde44d9f00ddcf28eb:1",
+     "kind": "obligation",
+     "actor": "authorization server",
+     "action": "support the HTTP Basic authentication scheme for authenticating clients that were issued a client password"
+    }
+   ]
+  },
+  {
+   "hash": "716ebc7e2eafae7727625a5cc620362d6820fc08c4f68fecf2509409780fbc71",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 35,
+   "end_line": 35,
+   "text": "For example (with extra line breaks for display purposes only):",
+   "constraints": []
+  },
+  {
+   "hash": "33731b0ae5c2c06c95ea6d56b9ddc7c3062bac797f8e1ca7d8de8a5453f183ff",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 37,
+   "end_line": 37,
+   "text": "  Authorization: Basic czZCaGRSa3F0Mzo3RmpmcDBaQnIxS3REUmJuZlZkbUl3",
+   "constraints": []
+  },
+  {
+   "hash": "3af45193980ac482fcf285501fc990bebfb23fa67c60878de13ee6add03b751a",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 39,
+   "end_line": 41,
+   "text": "Alternatively, the authorization server MAY support including the\nclient credentials in the request-body using the following\nparameters:",
+   "constraints": [
+    {
+     "id": "3af45193980ac482fcf285501fc990bebfb23fa67c60878de13ee6add03b751a:0",
+     "kind": "permission",
+     "actor": "authorization server",
+     "action": "support including the client credentials in the request-body"
+    }
+   ]
+  },
+  {
+   "hash": "9e8606bcfef2d4e292e8e9216062aa45dfcbe1a404562bc1887e9a9a7517a381",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 43,
+   "end_line": 45,
+   "text": "client_id\n      REQUIRED.  The client identifier issued to the client during\n      the registration process described by Section 2.2.",
+   "constraints": []
+  },
+  {
+   "hash": "a677c0437e61d90fd4462e9249d4e6532ce90a7338b4c1f211a62969eb7da4c0",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 47,
+   "end_line": 49,
+   "text": "client_secret\n      REQUIRED.  The client secret.  The client MAY omit the\n      parameter if the client secret is an empty string.",
+   "constraints": [
+    {
+     "id": "a677c0437e61d90fd4462e9249d4e6532ce90a7338b4c1f211a62969eb7da4c0:0",
+     "kind": "permission",
+     "actor": "client",
+     "action": "omit the client_secret parameter",
+     "when": {
+      "variable": "client_secret",
+      "op": "==",
+      "value": "empty string"
+     },
+     "only_if": true
+    }
+   ]
+  },
+  {
+   "hash": "3ccd00272a1a326cf3e8709f9427f8909356363408479360f65ce98cbe6e0e89",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 51,
+   "end_line": 56,
+   "text": "Including the client credentials in the request-body using the two\nparameters is NOT RECOMMENDED and SHOULD be limited to clients unable\nto directly utilize the HTTP Basic authentication scheme (or other\npassword-based HTTP authentication schemes).  The parameters can only\nbe transmitted in the request-body and MUST NOT be included in the\nrequest URI.",
+   "constraints": [
+    {
+     "id": "3ccd00272a1a326cf3e8709f9427f8909356363408479360f65ce98cbe6e0e89:0",
+     "kind": "prohibition",
+     "actor": "client",
+     "action": "include the credential parameters in the request URI"
+    }
+   ]
+  },
+  {
+   "hash": "15272d1a64134fe122b05931adbaf47fac534fa5d857313665d56a79db3a82c0",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 58,
+   "end_line": 60,
+   "text": "For example, a request to refresh an access token (Section 6) using\nthe body parameters (with extra line breaks for display purposes\nonly):",
+   "constraints": []
+  },
+  {
+   "hash": "f4a18898c71540f08793ab87979555456790d03d43237d6d81b621534d336a2c",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 62,
+   "end_line": 64,
+   "text": "  POST /token HTTP/1.1\n  Host: server.example.com\n  Content-Type: application/x-www-form-urlencoded",
+   "constraints": []
+  },
+  {
+   "hash": "c4c2ec633ebf93dcefb6526e5a6ae7e5a9a0371c72dbbb83dc6e23a013c6445d",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 66,
+   "end_line": 67,
+   "text": "  grant_type=refresh_token&refresh_token=tGzv3JOkF0XG5Qx2TlKWIA\n  &client_id=s6BhdRkqt3&client_secret=7Fjfp0ZBr1KtDRbnfVdmIw",
+   "constraints": []
+  },
+  {
+   "hash": "2a5f0fd43c4cbf553ca6c1f5ef6c65d592c3ac140302f0c6a2dcb9b395b0e05c",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 69,
+   "end_line": 70,
+   "text": "The authorization server MUST require the use of TLS as described in\nSection 1.6 when sending requests using password authentication.",
+   "constraints": [
+    {
+     "id": "2a5f0fd43c4cbf553ca6c1f5ef6c65d592c3ac140302f0c6a2dcb9b395b0e05c:0",
+     "kind": "obligation",
+     "actor": "authorization server",
+     "action": "require the use of TLS",
+     "when": {
+      "variable": "authentication_method",
+      "op": "==",
+      "value": "password authentication"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "3d73a8bd6c6d44db5f48ab014e7d75ae4a39a63da842ef84cddbffae904d2e26",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 72,
+   "end_line": 74,
+   "text": "Since this client authentication method involves a password, the\nauthorization server MUST protect any endpoint utilizing it against\nbrute force attacks.",
+   "constraints": [
+    {
+     "id": "3d73a8bd6c6d44db5f48ab014e7d75ae4a39a63da842ef84cddbffae904d2e26:0",
+     "kind": "obligation",
+     "actor": "authorization server",
+     "action": "protect any endpoint utilizing the password authentication method against brute force attacks"
+    }
+   ]
+  },
+  {
+   "hash": "51ead94dea36734fc73a8a8937e1363c1ff2d9d28982bb62d2cc82dfc90c3f5d",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 76,
+   "end_line": 76,
+   "text": "2.3.2.  Other Authentication Methods",
+   "constraints": []
+  },
+  {
+   "hash": "1ae29680c76fb2ee0f7ed8fe04234c8a74d616e1f5a2ec21c61622823c936166",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 78,
+   "end_line": 82,
+   "text": "The authorization server MAY support any suitable HTTP authentication\nscheme matching its security requirements.  When using other\nauthentication methods, the authorization server MUST define a\nmapping between the client identifier (registration record) and\nauthentication scheme.",
+   "constraints": [
+    {
+     "id": "1ae29680c76fb2ee0f7ed8fe04234c8a74d616e1f5a2ec21c61622823c936166:0",
+     "kind": "permission",
+     "actor": "authorization server",
+     "action": "support any suitable HTTP authentication scheme matching its security requirements"
+    },
+    {
+     "id": "1ae29680c76fb2ee0f7ed8fe04234c8a74d616e1f5a2ec21c61622823c936166:1",
+     "kind": "obligation",
+     "actor": "authorization server",
+     "action": "define a mapping between the client identifier and authentication scheme",
+     "when": {
+      "variable": "authentication_method",
+      "op": "==",
+      "value": "other authentication methods"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "86225eb97575fec416038dd931fb70670bc618e37c8306ff9029c4f8a8fbe749",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 84,
+   "end_line": 84,
+   "text": "2.4.  Unregistered Clients",
+   "constraints": []
+  },
+  {
+   "hash": "507f4ef171380da8d7655b746cd371acea09e95dd62df6e17245fb326a5b9ac0",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 86,
+   "end_line": 89,
+   "text": "This specification does not exclude the use of unregistered clients.\nHowever, the use of such clients is beyond the scope of this\nspecification and requires additional security analysis and review of\nits interoperability impact.",
+   "constraints": []
+  },
+  {
+   "hash": "a68ae6873706c24e5d988b3a96821bd2e4fbc49739884d67c6f18a22671a0697",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 91,
+   "end_line": 91,
+   "text": "3.  Protocol Endpoints",
+   "constraints": []
+  },
+  {
+   "hash": "72595860c907b9c63efec9c2ed8439c6dea1f32563b85c0305aafa6e3878427f",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 93,
+   "end_line": 94,
+   "text": "The authorization process utilizes two authorization server endpoints\n(HTTP resources):",
+   "constraints": []
+  },
+  {
+   "hash": "fd4c4641498bf7551748d68564ebabb781f93ae18fe3be511ca8a341a187e8a7",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 96,
+   "end_line": 97,
+   "text": "o  Authorization endpoint - used by the client to obtain\n   authorization from the resource owner via user-agent redirection.",
+   "constraints": []
+  },
+  {
+   "hash": "b0a73ec0513e655d591b3d8d2123e2030664514be4d3a4edd91f110ec6f9ed77",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 99,
+   "end_line": 100,
+   "text": "o  Token endpoint - used by the client to exchange an authorization\n   grant for an access token, typically with client authentication.",
+   "constraints": []
+  },
+  {
+   "hash": "6a0138cedcba3762a57436b9dbffd79dc143495392a4f3c79b60e25e66c6805e",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 102,
+   "end_line": 102,
+   "text": "As well as one client endpoint:",
+   "constraints": []
+  },
+  {
+   "hash": "a3c49d8a39ea2e4cee11b69e3132c8292827193f8af44dd17841264b2288963e",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 104,
+   "end_line": 106,
+   "text": "o  Redirection endpoint - used by the authorization server to return\n   responses containing authorization credentials to the client via\n   the resource owner user-agent.",
+   "constraints": []
+  },
+  {
+   "hash": "354c138a6aa21f2cf31f6d7d5c75baf6b5da48b78285cefa9b401f1e65b77bd2",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 108,
+   "end_line": 109,
+   "text": "Not every authorization grant type utilizes both endpoints.\nExtension grant types MAY define additional endpoints as needed.",
+   "constraints": [
+    {
+     "id": "354c138a6aa21f2cf31f6d7d5c75baf6b5da48b78285cefa9b401f1e65b77bd2:0",
+     "kind": "permission",
+     "actor": "extension grant types",
+     "action": "define additional endpoints"
+    }
+   ]
+  },
+  {
+   "hash": "4b55172f8407c2dfc2165f53f112baeaa6d628b5162d318293e623a0c6fe7032",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 111,
+   "end_line": 111,
+   "text": "3.1.  Authorization Endpoint",
+   "constraints": []
+  },
+  {
+   "hash": "24c97f15354075446762b4b743928d8e2dd736f1bbc795b2ee7e4b2871c98837",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 113,
+   "end_line": 118,
+   "text": "The authorization endpoint is used to interact with the resource\nowner and obtain an authorization grant.  The authorization server\nMUST first verify the identity of the resource owner.  The way in\nwhich the authorization server authenticates the resource owner\n(e.g., username and password login, session cookies) is beyond the\nscope of this specification.",
+   "constraints": [
+    {
+     "id": "24c97f15354075446762b4b743928d8e2dd736f1bbc795b2ee7e4b2871c98837:0",
+     "kind": "obligation",
+     "actor": "authorization server",
+     "action": "verify the identity of the resource owner"
+    }
+   ]
+  },
+  {
+   "hash": "f25a38f8027ca9f915d5257e5cc8783e6dbf1ed17b11f6e6a6d07164979c94b5",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 120,
+   "end_line": 122,
+   "text": "The means through which the client obtains the location of the\nauthorization endpoint are beyond the scope of this specification,\nbut the location is typically provided in the service documentation.",
+   "constraints": []
+  },
+  {
+   "hash": "15e480e37fcdf56252446cab5d4823c4420750b686d48713b3a39a924cbd1d65",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 124,
+   "end_line": 127,
+   "text": "The endpoint URI MAY include an \"application/x-www-form-urlencoded\"\nformatted (per Appendix B) query component ([RFC3986] Section 3.4),\nwhich MUST be retained when adding additional query parameters.  The\nendpoint URI MUST NOT include a fragment component.",
+   "constraints": [
+    {
+     "id": "15e480e37fcdf56252446cab5d4823c4420750b686d48713b3a39a924cbd1d65:0",
+     "kind": "permission",
+     "actor": "endpoint URI",
+     "action": "include an application/x-www-form-urlencoded formatted query component"
+    },
+    {
+     "id": "15e480e37fcdf56252446cab5d4823c4420750b686d48713b3a39a924cbd1d65:1",
+     "kind": "obligation",
+     "actor": "authorization server",
+     "action": "retain the query component when adding additional query parameters"
+    },
+    {
+     "id": "15e480e37fcdf56252446cab5d4823c4420750b686d48713b3a39a924cbd1d65:2",
+     "kind": "prohibition",
+     "actor": "endpoint URI",
+     "action": "include a fragment component"
+    }
+   ]
+  },
+  {
+   "hash": "be61180dfdd6d03a62b8c17622a10070e70ce10fb56b139af1702a8fcd4fb0c8",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 129,
+   "end_line": 133,
+   "text": "Since requests to the authorization endpoint result in user\nauthentication and the transmission of clear-text credentials (in the\nHTTP response), the authorization server MUST require the use of TLS\nas described in Section 1.6 when sending requests to the\nauthorization endpoint.",
+   "constraints": [
+    {
+     "id": "be61180dfdd6d03a62b8c17622a10070e70ce10fb56b139af1702a8fcd4fb0c8:0",
+     "kind": "obligation",
+     "actor": "authorization server",
+     "action": "require the use of TLS when sending requests to the authorization endpoint"
+    }
+   ]
+  },
+  {
+   "hash": "5b4f877a90a0a48ddfb4f825088a64b2babb6ecd6b5a12f75d7c908c6c63ea25",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 135,
+   "end_line": 137,
+   "text": "The authorization server MUST support the use of the HTTP \"GET\"\nmethod [RFC2616] for the authorization endpoint and MAY support the\nuse of the \"POST\" method as well.",
+   "constraints": [
+    {
+     "id": "5b4f877a90a0a48ddfb4f825088a64b2babb6ecd6b5a12f75d7c908c6c63ea25:0",
+     "kind": "obligation",
+     "actor": "authorization server",
+     "action": "support the use of the HTTP GET method for the authorization endpoint"
+    },
+    {
+     "id": "5b4f877a90a0a48ddfb4f825088a64b2babb6ecd6b5a12f75d7c908c6c63ea25:1",
+     "kind": "permission",
+     "actor": "authorization server",
+     "action": "support the use of the HTTP POST method"
+    }
+   ]
+  },
+  {
+   "hash": "087b5b78363af89ffee2e430c6dc1bb8ca13debc94a16d8712a69fcc96241da3",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 139,
+   "end_line": 142,
+   "text": "Parameters sent without a value MUST be treated as if they were\nomitted from the request.  The authorization server MUST ignore\nunrecognized request parameters.  Request and response parameters\nMUST NOT be included more than once.",
+   "constraints": [
+    {
+     "id": "087b5b78363af89ffee2e430c6dc1bb8ca13debc94a16d8712a69fcc96241da3:0",
+     "kind": "obligation",
+     "actor": "authorization server",
+     "action": "treat parameters sent without a value as if they were omitted from the request"
+    },
+    {
+     "id": "087b5b78363af89ffee2e430c6dc1bb8ca13debc94a16d8712a69fcc96241da3:1",
+     "kind": "obligation",
+     "actor": "authorization server",
+     "action": "ignore unrecognized request parameters"
+    },
+    {
+     "id": "087b5b78363af89ffee2e430c6dc1bb8ca13debc94a16d8712a69fcc96241da3:2",
+     "kind": "prohibition",
+     "actor": "authorization server",
+     "action": "include request and response parameters more than once"
+    }
+   ]
+  },
+  {
+   "hash": "e9d6291f8bc0816e78830c6fd04c388c130f6b0e930c46d7fd7f79a505462308",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 144,
+   "end_line": 144,
+   "text": "3.1.1.  Response Type",
+   "constraints": []
+  },
+  {
+   "hash": "accdc399a86c5041508b349ab8bc7e048b27745a4d17d80bb667dce49800c941",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 146,
+   "end_line": 149,
+   "text": "The authorization endpoint is used by the authorization code grant\ntype and implicit grant type flows.  The client informs the\nauthorization server of the desired grant type using the following\nparameter:",
+   "constraints": []
+  },
+  {
+   "hash": "f221cb9ef85f86837431132caddb1c8f34bfe195b3127fd6da8a1ab5f2e115fc",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 151,
+   "end_line": 156,
+   "text": "response_type\n      REQUIRED.  The value MUST be one of \"code\" for requesting an\n      authorization code as described by Section 4.1.1, \"token\" for\n      requesting an access token (implicit grant) as described by\n      Section 4.2.1, or a registered extension value as described by\n      Section 8.4.",
+   "constraints": [
+    {
+     "id": "f221cb9ef85f86837431132caddb1c8f34bfe195b3127fd6da8a1ab5f2e115fc:0",
+     "kind": "obligation",
+     "actor": "client",
+     "action": "include the response_type parameter"
+    },
+    {
+     "id": "f221cb9ef85f86837431132caddb1c8f34bfe195b3127fd6da8a1ab5f2e115fc:1",
+     "kind": "obligation",
+     "actor": "client",
+     "action": "set the response_type value to one of code, token, or a registered extension value"
+    }
+   ]
+  },
+  {
+   "hash": "4fbc86c6765f49d328728afe8e76cbaea109e28a077ceeea370cf77a900f6603",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 158,
+   "end_line": 161,
+   "text": "Extension response types MAY contain a space-delimited (%x20) list of\nvalues, where the order of values does not matter (e.g., response\ntype \"a b\" is the same as \"b a\").  The meaning of such composite\nresponse types is defined by their respective specifications.",
+   "constraints": [
+    {
+     "id": "4fbc86c6765f49d328728afe8e76cbaea109e28a077ceeea370cf77a900f6603:0",
+     "kind": "permission",
+     "actor": "extension response types",
+     "action": "contain a space-delimited list of values"
+    }
+   ]
+  },
+  {
+   "hash": "0035c1f1f7a8fbd78f50c2fa7bc5b2b9ab15b2d867af1b9afac98ae4f97739ab",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 163,
+   "end_line": 165,
+   "text": "If an authorization request is missing the \"response_type\" parameter,\nor if the response type is not understood, the authorization server\nMUST return an error response as described in Section 4.1.2.1.",
+   "constraints": [
+    {
+     "id": "0035c1f1f7a8fbd78f50c2fa7bc5b2b9ab15b2d867af1b9afac98ae4f97739ab:0",
+     "kind": "obligation",
+     "actor": "authorization server",
+     "action": "return an error response",
+     "when": {
+      "variable": "response_type",
+      "op": "==",
+      "value": "missing or not understood"
+     },
+     "only_if": true
+    }
+   ]
+  },
+  {
+   "hash": "b72d9dccbab6068684b2d32bdfe8825ed50cef6c6329184ab43641e5e5f0ff8c",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 167,
+   "end_line": 167,
+   "text": "3.1.2.  Redirection Endpoint",
+   "constraints": []
+  },
+  {
+   "hash": "3edadeaa4fb707db7a7068c93d045a1164f3bf0fdd8f423c65aefa57e6e24e37",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 169,
+   "end_line": 174,
+   "text": "After completing its interaction with the resource owner, the\nauthorization server directs the resource owner's user-agent back to\nthe client.  The authorization server redirects the user-agent to the\nclient's redirection endpoint previously established with the\nauthorization server during the client registration process or when\nmaking the authorization request.",
+   "constraints": []
+  },
+  {
+   "hash": "e292fa5ae00778aeb60aa3f7b97c57d5e5e4463a145525b400c9b27269ef9b91",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 176,
+   "end_line": 181,
+   "text": "The redirection endpoint URI MUST be an absolute URI as defined by\n[RFC3986] Section 4.3.  The endpoint URI MAY include an\n\"application/x-www-form-urlencoded\" formatted (per Appendix B) query\ncomponent ([RFC3986] Section 3.4), which MUST be retained when adding\nadditional query parameters.  The endpoint URI MUST NOT include a\nfragment component.",
+   "constraints": [
+    {
+     "id": "e292fa5ae00778aeb60aa3f7b97c57d5e5e4463a145525b400c9b27269ef9b91:0",
+     "kind": "obligation",
+     "actor": "client",
+     "action": "use an absolute URI for the redirection endpoint"
+    },
+    {
+     "id": "e292fa5ae00778aeb60aa3f7b97c57d5e5e4463a145525b400c9b27269ef9b91:1",
+     "kind": "permission",
+     "actor": "client",
+     "action": "include an application/x-www-form-urlencoded query component in the endpoint URI"
+    },
+    {
+     "id": "e292fa5ae00778aeb60aa3f7b97c57d5e5e4463a145525b400c9b27269ef9b91:2",
+     "kind": "obligation",
+     "actor": "client",
+     "action": "retain the query component when adding additional query parameters"
+    },
+    {
+     "id": "e292fa5ae00778aeb60aa3f7b97c57d5e5e4463a145525b400c9b27269ef9b91:3",
+     "kind": "prohibition",
+     "actor": "client",
+     "action": "include a fragment component in the endpoint URI"
+    }
+   ]
+  },
+  {
+   "hash": "46f1b5fdd17884f3547f1edfc13cc192839c0c9bb50b8c2e7ce34dd3f0f79d88",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 183,
+   "end_line": 183,
+   "text": "3.1.2.1.  Endpoint Request Confidentiality",
+   "constraints": []
+  },
+  {
+   "hash": "fc35dcfee40be479664153a2d7bf72ca99b8fc2bba1847967dd01ee8b9dfcbe9",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 185,
+   "end_line": 194,
+   "text": "The redirection endpoint SHOULD require the use of TLS as described\nin Section 1.6 when the requested response type is \"code\" or \"token\",\nor when the redirection request will result in the transmission of\nsensitive credentials over an open network.  This specification does\nnot mandate the use of TLS because at the time of this writing,\nrequiring clients to deploy TLS is a significant hurdle for many\nclient developers.  If TLS is not available, the authorization server\nSHOULD warn the resource owner about the insecure endpoint prior to\nredirection (e.g., display a message during the authorization\nrequest).",
+   "constraints": [
+    {
+     "id": "fc35dcfee40be479664153a2d7bf72ca99b8fc2bba1847967dd01ee8b9dfcbe9:0",
+     "kind": "obligation",
+     "actor": "redirection endpoint",
+     "action": "require the use of TLS"
+    },
+    {
+     "id": "fc35dcfee40be479664153a2d7bf72ca99b8fc2bba1847967dd01ee8b9dfcbe9:1",
+     "kind": "obligation",
+     "actor": "authorization server",
+     "action": "warn the resource owner about the insecure endpoint prior to redirection",
+     "when": {
+      "variable": "tls_available",
+      "op": "==",
+      "value": "false"
+     },
+     "only_if": true
+    }
+   ]
+  },
+  {
+   "hash": "298699264986712154f37e1af059f7d252f4163cbe94c4c639ec858bebab22c8",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 196,
+   "end_line": 201,
+   "text": "Lack of transport-layer security can have a severe impact on the\nsecurity of the client and the protected resources it is authorized\nto access.  The use of transport-layer security is particularly\ncritical when the authorization process is used as a form of\ndelegated end-user authentication by the client (e.g., third-party\nsign-in service).",
+   "constraints": []
+  },
+  {
+   "hash": "f96aca2db0202ad1fd4a28517422f252545c9db4891295725932fa48744c3adb",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 203,
+   "end_line": 203,
+   "text": "3.1.2.2.  Registration Requirements",
+   "constraints": []
+  },
+  {
+   "hash": "a1e57aea381f8393e4db2150bae6bab31b2cd15b6bd46304ce99436a023a402a",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 205,
+   "end_line": 206,
+   "text": "The authorization server MUST require the following clients to\nregister their redirection endpoint:",
+   "constraints": [
+    {
+     "id": "a1e57aea381f8393e4db2150bae6bab31b2cd15b6bd46304ce99436a023a402a:0",
+     "kind": "obligation",
+     "actor": "authorization server",
+     "action": "require the listed clients to register their redirection endpoint"
+    }
+   ]
+  },
+  {
+   "hash": "93161fc684203c710a9f894dd75bd68cde6481a272e9c861dfe7e5c5b67c6a7f",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 208,
+   "end_line": 208,
+   "text": "o  Public clients.",
+   "constraints": []
+  },
+  {
+   "hash": "d6128356a18071808d1302f079ac7b650574507a7f8e38dae16776771e8ad631",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 210,
+   "end_line": 210,
+   "text": "o  Confidential clients utilizing the implicit grant type.",
+   "constraints": []
+  },
+  {
+   "hash": "cb09cc3eee791da38e7975410369030c2d19b6bb86e23040e5789c6b3318794e",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 212,
+   "end_line": 213,
+   "text": "The authorization server SHOULD require all clients to register their\nredirection endpoint prior to utilizing the authorization endpoint.",
+   "constraints": [
+    {
+     "id": "cb09cc3eee791da38e7975410369030c2d19b6bb86e23040e5789c6b3318794e:0",
+     "kind": "obligation",
+     "actor": "authorization server",
+     "action": "require all clients to register their redirection endpoint prior to utilizing the authorization endpoint"
+    }
+   ]
+  },
+  {
+   "hash": "e0e4c86c3390a90d4e9bee4978b0c98b139e6da361dd59560008ddb2bca3dfc8",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 215,
+   "end_line": 222,
+   "text": "The authorization server SHOULD require the client to provide the\ncomplete redirection URI (the client MAY use the \"state\" request\nparameter to achieve per-request customization).  If requiring the\nregistration of the complete redirection URI is not possible, the\nauthorization server SHOULD require the registration of the URI\nscheme, authority, and path (allowing the client to dynamically vary\nonly the query component of the redirection URI when requesting\nauthorization).",
+   "constraints": [
+    {
+     "id": "e0e4c86c3390a90d4e9bee4978b0c98b139e6da361dd59560008ddb2bca3dfc8:0",
+     "kind": "obligation",
+     "actor": "authorization server",
+     "action": "require the client to provide the complete redirection URI"
+    },
+    {
+     "id": "e0e4c86c3390a90d4e9bee4978b0c98b139e6da361dd59560008ddb2bca3dfc8:1",
+     "kind": "permission",
+     "actor": "client",
+     "action": "use the \"state\" request parameter to achieve per-request customization"
+    },
+    {
+     "id": "e0e4c86c3390a90d4e9bee4978b0c98b139e6da361dd59560008ddb2bca3dfc8:2",
+     "kind": "obligation",
+     "actor": "authorization server",
+     "action": "require the registration of the URI scheme, authority, and path",
+     "when": {
+      "variable": "complete_redirection_uri_registration_possible",
+      "op": "==",
+      "value": "false"
+     },
+     "only_if": true
+    }
+   ]
+  },
+  {
+   "hash": "176bcfc1aa39629e2875d713c762494fbb0d6aef845b631100c3bcc5e95cbe07",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 224,
+   "end_line": 225,
+   "text": "The authorization server MAY allow the client to register multiple\nredirection endpoints.",
+   "constraints": [
+    {
+     "id": "176bcfc1aa39629e2875d713c762494fbb0d6aef845b631100c3bcc5e95cbe07:0",
+     "kind": "permission",
+     "actor": "authorization server",
+     "action": "allow the client to register multiple redirection endpoints"
+    }
+   ]
+  },
+  {
+   "hash": "7136f8faa9a1621a0508619a18db3f47cb6251e5d53d726de5c8a457a237754f",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 227,
+   "end_line": 229,
+   "text": "Lack of a redirection URI registration requirement can enable an\nattacker to use the authorization endpoint as an open redirector as\ndescribed in Section 10.15.",
+   "constraints": []
+  },
+  {
+   "hash": "75372161c42612491340cf9f8c1a71b9f85bd4253c1bed17f2fc1693436f5e5c",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 231,
+   "end_line": 231,
+   "text": "3.1.2.3.  Dynamic Configuration",
+   "constraints": []
+  },
+  {
+   "hash": "af0cce6f1b7df15a25526fc6b516487462ca9903864a5fd35d99a6da9e93cb2d",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 233,
+   "end_line": 236,
+   "text": "If multiple redirection URIs have been registered, if only part of\nthe redirection URI has been registered, or if no redirection URI has\nbeen registered, the client MUST include a redirection URI with the\nauthorization request using the \"redirect_uri\" request parameter.",
+   "constraints": [
+    {
+     "id": "af0cce6f1b7df15a25526fc6b516487462ca9903864a5fd35d99a6da9e93cb2d:0",
+     "kind": "obligation",
+     "actor": "client",
+     "action": "include a redirection URI with the authorization request using the \"redirect_uri\" request parameter",
+     "when": {
+      "variable": "complete_redirection_uri_registered",
+      "op": "==",
+      "value": "false"
+     },
+     "only_if": true
+    }
+   ]
+  },
+  {
+   "hash": "9566152ca43eecfa7d4f8a37dcf64bac22a5e781c046a63e80956efb603b9f02",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 238,
+   "end_line": 244,
+   "text": "When a redirection URI is included in an authorization request, the\nauthorization server MUST compare and match the value received\nagainst at least one of the registered redirection URIs (or URI\ncomponents) as defined in [RFC3986] Section 6, if any redirection\nURIs were registered.  If the client registration included the full\nredirection URI, the authorization server MUST compare the two URIs\nusing simple string comparison as defined in [RFC3986] Section 6.2.1.",
+   "constraints": [
+    {
+     "id": "9566152ca43eecfa7d4f8a37dcf64bac22a5e781c046a63e80956efb603b9f02:0",
+     "kind": "obligation",
+     "actor": "authorization server",
+     "action": "compare and match the received redirection URI against at least one registered redirection URI",
+     "when": {
+      "variable": "redirection_uri_included_in_request",
+      "op": "==",
+      "value": "true"
+     },
+     "only_if": true
+    },
+    {
+     "id": "9566152ca43eecfa7d4f8a37dcf64bac22a5e781c046a63e80956efb603b9f02:1",
+     "kind": "obligation",
+     "actor": "authorization server",
+     "action": "compare the two URIs using simple string comparison",
+     "when": {
+      "variable": "full_redirection_uri_registered",
+      "op": "==",
+      "value": "true"
+     },
+     "only_if": true
+    }
+   ]
+  },
+  {
+   "hash": "48574fa26b547b2e786c20a2f712963fbc82665773bc2c75a42adce21f19401f",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 246,
+   "end_line": 246,
+   "text": "3.1.2.4.  Invalid Endpoint",
+   "constraints": []
+  },
+  {
+   "hash": "01b984c011406916c3b96f4dbf4e651047e5ea14e10531cfb5935fed7f85f3ac",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 248,
+   "end_line": 251,
+   "text": "If an authorization request fails validation due to a missing,\ninvalid, or mismatching redirection URI, the authorization server\nSHOULD inform the resource owner of the error and MUST NOT\nautomatically redirect the user-agent to the invalid redirection URI.",
+   "constraints": [
+    {
+     "id": "01b984c011406916c3b96f4dbf4e651047e5ea14e10531cfb5935fed7f85f3ac:0",
+     "kind": "obligation",
+     "actor": "authorization server",
+     "action": "inform the resource owner of the error",
+     "when": {
+      "variable": "request_fails_validation_due_to_redirection_uri",
+      "op": "==",
+      "value": "true"
+     },
+     "only_if": true
+    },
+    {
+     "id": "01b984c011406916c3b96f4dbf4e651047e5ea14e10531cfb5935fed7f85f3ac:1",
+     "kind": "prohibition",
+     "actor": "authorization server",
+     "action": "automatically redirect the user-agent to the invalid redirection URI",
+     "when": {
+      "variable": "request_fails_validation_due_to_redirection_uri",
+      "op": "==",
+      "value": "true"
+     },
+     "only_if": true
+    }
+   ]
+  },
+  {
+   "hash": "277621a5eaf9c3131e07ee4513a7b06bcfb5baa440840d2dce9cb4fe62065a12",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 253,
+   "end_line": 253,
+   "text": "3.1.2.5.  Endpoint Content",
+   "constraints": []
+  },
+  {
+   "hash": "c8b420779808a4f4d993e7567f3463796983be16653ded7e90179a4e71f6fae4",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 255,
+   "end_line": 259,
+   "text": "The redirection request to the client's endpoint typically results in\nan HTML document response, processed by the user-agent.  If the HTML\nresponse is served directly as the result of the redirection request,\nany script included in the HTML document will execute with full\naccess to the redirection URI and the credentials it contains.",
+   "constraints": []
+  },
+  {
+   "hash": "6b0ff95487923ca5f0e5a9ec185c431663fc768342673d338004075d38c7679f",
+   "source_file": "rfc6749-client-auth.md",
+   "start_line": 261,
+   "end_line": 268,
+   "text": "The client SHOULD NOT include any third-party scripts (e.g., third-\nparty analytics, social plug-ins, ad networks) in the redirection\nendpoint response.  Instead, it SHOULD extract the credentials from\nthe URI and redirect the user-agent again to another endpoint without\nexposing the credentials (in the URI or elsewhere).  If third-party\nscripts are included, the client MUST ensure that its own scripts\n(used to extract and remove the credentials from the URI) will\nexecute first.",
+   "constraints": [
+    {
+     "id": "6b0ff95487923ca5f0e5a9ec185c431663fc768342673d338004075d38c7679f:0",
+     "kind": "prohibition",
+     "actor": "client",
+     "action": "include any third-party scripts in the redirection endpoint response"
+    },
+    {
+     "id": "6b0ff95487923ca5f0e5a9ec185c431663fc768342673d338004075d38c7679f:1",
+     "kind": "obligation",
+     "actor": "client",
+     "action": "extract the credentials from the URI and redirect the user-agent to another endpoint without exposing the credentials"
+    },
+    {
+     "id": "6b0ff95487923ca5f0e5a9ec185c431663fc768342673d338004075d38c7679f:2",
+     "kind": "obligation",
+     "actor": "client",
+     "action": "ensure that its own scripts execute first",
+     "when": {
+      "variable": "third_party_scripts_included",
+      "op": "==",
+      "value": "true"
+     },
+     "only_if": true
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "39204c95985afbab081fd0c85ddb408de97dd5b61c60fddadccf7d31205fce61",
+ "start_line": 449,
+ "end_line": 456,
+ "text": "   In some deployments, including those utilizing load balancers, the\n   TLS connection to the resource server terminates prior to the actual\n   server that provides the resource.  This could leave the token\n   unprotected between the front-end server where the TLS connection\n   terminates and the back-end server that provides the resource.  In\n   such deployments, sufficient measures MUST be employed to ensure\n   confidentiality of the token between the front-end and back-end\n   servers; encryption of the token is one such possible measure.",
+ "constraints": [
+  {
+   "kind": "obligation",
+   "actor": "sufficient measures",
+   "action": "be employed to ensure confidentiality of the token between the front-end and back-end servers",
+   "id": "39204c95985afbab081fd0c85ddb408de97dd5b61c60fddadccf7d31205fce61:0"
+  }
+ ]
+}

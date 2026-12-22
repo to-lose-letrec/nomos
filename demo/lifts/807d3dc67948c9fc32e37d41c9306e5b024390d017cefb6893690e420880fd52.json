@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "807d3dc67948c9fc32e37d41c9306e5b024390d017cefb6893690e420880fd52",
+ "start_line": 190,
+ "end_line": 193,
+ "text": "   When sending the access token in the HTTP request URI, the client\n   adds the access token to the request URI query component as defined\n   by \"Uniform Resource Identifier (URI): Generic Syntax\" [RFC3986],\n   using the \"access_token\" parameter.",
+ "constraints": []
+}

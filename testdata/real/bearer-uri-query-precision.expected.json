@@ -1,0 +1,7 @@
+{
+  "source": "RFC 6750 (OAuth 2.0 Bearer Token Usage) \u00a72.2, \u00a72.3 \u2014 https://www.rfc-editor.org/rfc/rfc6750.txt (verbatim normative sentences)",
+  "provenance": "precision",
+  "dsl_expressible": "n/a (precision check)",
+  "verification": "HUMAN-VERIFIED 2026-06-02 (provenance confirmed verbatim vs cited spec; classification confirmed by hand). FALSE-POSITIVE TRAP: line 2 ('the \"GET\" method MUST NOT be used') and line 3 (URI Query Parameter method instructions) both touch HTTP GET semantics and could look like one method forbids GET while the other relies on it. No conflict: line 2's GET prohibition is scoped to the Form-Encoded Body Parameter method (\u00a72.2), where the access token rides in the request body \u2014 which GET lacks defined semantics for. Line 3 concerns a *different* token-transport method, the URI Query Parameter method (\u00a72.3), and only adds a SHOULD about Cache-Control; it does not require GET nor contradict the \u00a72.2 prohibition. The two MUST/SHOULD requirements apply to disjoint methods, so they are mutually consistent.",
+  "defects": []
+}

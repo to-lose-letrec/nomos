@@ -1,0 +1,24 @@
+{
+  "source": "RFC 9113 (HTTP/2) \u00a75.1.1 \u2014 https://www.rfc-editor.org/rfc/rfc9113.txt (verbatim base sentence; second sentence injected)",
+  "provenance": "mutant",
+  "dsl_expressible": true,
+  "verification": "HUMAN-VERIFIED 2026-06-02 (provenance confirmed verbatim vs cited spec; classification confirmed by hand). MUTANT. Base line 1 is verbatim from \u00a75.1.1. The injected line 2 does NOT appear in the spec; it asserts the opposite parity ('even-numbered') for the identical subject and condition ('Streams initiated by a client'), directly contradicting the 'odd-numbered' obligation in line 1. Same actor, same action, mutually exclusive required values => clean contradiction.",
+  "defects": [
+    {
+      "kind": "contradiction",
+      "source_spans": [
+        {
+          "file": "http2-stream-parity-mutant.md",
+          "start_line": 3,
+          "end_line": 3
+        },
+        {
+          "file": "http2-stream-parity-mutant.md",
+          "start_line": 5,
+          "end_line": 5
+        }
+      ],
+      "note": "Line 1 requires client-initiated streams to use odd-numbered identifiers; injected line 2 requires the same client-initiated streams to use even-numbered identifiers. Odd and even are mutually exclusive and exhaustive over integers, so for the same subject (client-initiated streams) and same action (choosing the stream identifier parity) the two MUST requirements cannot both be satisfied \u2014 a clean UNSAT."
+    }
+  ]
+}

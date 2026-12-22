@@ -1,0 +1,20 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "1e66874b5305c15177d74f5fda6e958b48b7aa7f795e007bff075f7cb6c6aab2",
+ "start_line": 332,
+ "end_line": 335,
+ "text": "   If the request lacks any authentication information (e.g., the client\n   was unaware that authentication is necessary or attempted using an\n   unsupported authentication method), the resource server SHOULD NOT\n   include an error code or other error information.",
+ "constraints": [
+  {
+   "kind": "prohibition",
+   "actor": "resource server",
+   "action": "include an error code or other error information",
+   "when": {
+    "variable": "authentication_information",
+    "op": "==",
+    "value": "absent"
+   },
+   "id": "1e66874b5305c15177d74f5fda6e958b48b7aa7f795e007bff075f7cb6c6aab2:0"
+  }
+ ]
+}

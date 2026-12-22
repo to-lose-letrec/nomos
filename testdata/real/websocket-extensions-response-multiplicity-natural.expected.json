@@ -1,0 +1,24 @@
+{
+  "source": "RFC 6455 §11.3.2 (Sec-WebSocket-Extensions) vs §4.2.2 step 6 (server handshake response) — https://www.rfc-editor.org/rfc/rfc6455.txt; corroborated by Errata 3433 (Verified, Technical), which flips §11.3.2 'MUST NOT appear more than once' to 'MAY appear multiple times' and cites the direct contradiction with §4.2.2.",
+  "provenance": "natural",
+  "dsl_expressible": true,
+  "verification": "HUMAN-VERIFIED 2026-06-02 (both sentences confirmed verbatim vs the cited spec; conflict confirmed, errata-corroborated). ",
+  "defects": [
+    {
+      "kind": "contradiction",
+      "source_spans": [
+        {
+          "file": "websocket-extensions-response-multiplicity-natural.md",
+          "start_line": 3,
+          "end_line": 3
+        },
+        {
+          "file": "websocket-extensions-response-multiplicity-natural.md",
+          "start_line": 5,
+          "end_line": 5
+        }
+      ],
+      "note": "Same action — the server emitting the Sec-WebSocket-Extensions header field in its handshake HTTP response — under the same reachable condition (multiple extensions are agreed). §4.2.2 step 6 (the server's handshake response construction) explicitly PERMITS splitting the extensions across multiple instances of the header field; §11.3.2 forbids the field appearing more than once in an HTTP response. Forced-opposite: permission to send >1 instance vs MUST NOT send >1 instance in the response. Verified erratum 3433 corrects §11.3.2 to 'MAY appear multiple times,' confirming the original two sentences directly conflict."
+    }
+  ]
+}

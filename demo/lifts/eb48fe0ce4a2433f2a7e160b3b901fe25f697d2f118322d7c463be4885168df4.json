@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "eb48fe0ce4a2433f2a7e160b3b901fe25f697d2f118322d7c463be4885168df4",
+ "start_line": 53,
+ "end_line": 54,
+ "text": "   All other terms are as defined in \"The OAuth 2.0 Authorization\n   Framework\" [RFC6749].",
+ "constraints": []
+}

@@ -1,0 +1,26 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "bc09e28eae2914186160f293926a17e4987d641fb1445c44f2a03256d1d9c978",
+ "start_line": 325,
+ "end_line": 330,
+ "text": "   insufficient_scope\n         The request requires higher privileges than provided by the\n         access token.  The resource server SHOULD respond with the HTTP\n         403 (Forbidden) status code and MAY include the \"scope\"\n         attribute with the scope necessary to access the protected\n         resource.",
+ "constraints": [
+  {
+   "kind": "obligation",
+   "actor": "resource server",
+   "action": "respond with the HTTP 403 (Forbidden) status code",
+   "when": {
+    "variable": "error_code",
+    "op": "==",
+    "value": "insufficient_scope"
+   },
+   "id": "bc09e28eae2914186160f293926a17e4987d641fb1445c44f2a03256d1d9c978:0"
+  },
+  {
+   "kind": "permission",
+   "actor": "resource server",
+   "action": "include the \"scope\" attribute with the scope necessary to access the protected resource",
+   "id": "bc09e28eae2914186160f293926a17e4987d641fb1445c44f2a03256d1d9c978:1"
+  }
+ ]
+}

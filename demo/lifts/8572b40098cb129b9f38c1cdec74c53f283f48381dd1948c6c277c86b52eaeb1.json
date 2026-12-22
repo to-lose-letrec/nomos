@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "8572b40098cb129b9f38c1cdec74c53f283f48381dd1948c6c277c86b52eaeb1",
+ "start_line": 526,
+ "end_line": 527,
+ "text": "   This specification registers the following access token type in the\n   OAuth Access Token Types registry defined in [RFC6749].",
+ "constraints": []
+}

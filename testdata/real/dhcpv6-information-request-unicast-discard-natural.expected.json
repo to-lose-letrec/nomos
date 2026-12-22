@@ -1,0 +1,24 @@
+{
+  "source": "RFC 8415 §16 (Message Validation) vs §18.4 (Reception of Unicast Messages) — https://www.rfc-editor.org/rfc/rfc8415.txt ; corroborated by Errata ID 6269 (Held for Document Update, Technical), which states the inconsistency allows Information-request unicasting per Section 18.4 — https://www.rfc-editor.org/errata/rfc8415",
+  "provenance": "natural",
+  "dsl_expressible": true,
+  "verification": "HUMAN-VERIFIED 2026-06-02 (both sentences confirmed verbatim vs the cited spec; conflict confirmed, errata-corroborated). ",
+  "defects": [
+    {
+      "kind": "contradiction",
+      "source_spans": [
+        {
+          "file": "dhcpv6-information-request-unicast-discard-natural.md",
+          "start_line": 3,
+          "end_line": 3
+        },
+        {
+          "file": "dhcpv6-information-request-unicast-discard-natural.md",
+          "start_line": 5,
+          "end_line": 5
+        }
+      ],
+      "note": "Same action: a server processing an Information-request message that arrives with a Layer 3 unicast destination address. Shared reachable condition: a server that has the Server Unicast option configured (§21.12) and has sent it to a client, then receives that client's Information-request via unicast. §16 unconditionally requires the server to discard any unicast-destined Information-request message (Information-request is in the MUST-discard list with no exception). §18.4 states that for Information-request messages unicast reception 'is allowed only if the Server Unicast option is configured' — i.e., the server must accept (not discard) the very same unicast Information-request in exactly that configuration. Discard vs. accept is a forced-opposite on the same action and condition. Note the asymmetry that pinpoints the bug: §18.4 explicitly carves out Solicit/Confirm/Rebind as 'not allowed ... even if the Server Unicast option is configured' (consistent with §16's discard list for those three), but Information-request appears in BOTH §16's unconditional discard list AND §18.4's 'allowed if Server Unicast configured' list — so only Information-request is genuinely contradictory. RFC Errata 6269 flags exactly this."
+    }
+  ]
+}

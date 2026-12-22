@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "3bdd2b2fd0dd3b06468724b6039611c663ae95b9b6e7e7e58a6cc33911928d22",
+ "start_line": 198,
+ "end_line": 199,
+ "text": "     GET /resource?access_token=mF_9.B5f-4.1JqM HTTP/1.1\n     Host: server.example.com",
+ "constraints": []
+}

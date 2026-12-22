@@ -1,0 +1,91 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          check-latest: true
+      - name: Install Z3
+        run: sudo apt-get update && sudo apt-get install -y z3
+      - name: go vet
+        run: go vet ./...
+      - name: go test
+        run: go test ./... -count=1 -timeout 20m
+      - name: go build
+        run: go build -o /tmp/nomos ./cmd/nomos
+      # The detection-soundness invariant as an explicit, named gate (also asserted
+      # by TestCorpusMatrixTextSound): 0 false positives AND 0 false negatives across
+      # every contradiction flavor, or the build fails.
+      - name: soundness gate
+        run: /tmp/nomos corpus matrix --gate --count=100 --seed=1
+
+  # Every platform a release ships must build on every push. The archives are
+  # kept as a workflow artifact, so a build of any commit can be downloaded.
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          check-latest: true
+      - name: Build every release platform
+        run: make dist VERSION=${GITHUB_SHA::7}
+      - name: The linux build runs and reports its version
+        run: |
+          tar -C dist -xzf dist/nomos_${GITHUB_SHA::7}_linux_amd64.tar.gz
+          test "$(dist/nomos_${GITHUB_SHA::7}_linux_amd64/nomos version)" = "nomos ${GITHUB_SHA::7}"
+          rm -r dist/nomos_${GITHUB_SHA::7}_linux_amd64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nomos-${{ github.sha }}
+          path: dist/
+          retention-days: 14
+
+  # Known vulnerabilities in the Go release this builds with, or in a dependency,
+  # that nomos's own code can reach. A release builds with the same Go.
+  vulnerabilities:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          check-latest: true
+      - name: govulncheck
+        run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+
+  race:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          check-latest: true
+      - name: Install Z3
+        run: sudo apt-get update && sudo apt-get install -y z3
+      - name: go test -race
+        run: go test -race -short -count=1 -timeout 20m ./...
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          check-latest: true
+      - uses: golangci/golangci-lint-action@v9
+        with:
+          version: v2.16

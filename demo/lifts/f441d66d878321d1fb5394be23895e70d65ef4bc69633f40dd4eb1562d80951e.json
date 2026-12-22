@@ -1,0 +1,26 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "f441d66d878321d1fb5394be23895e70d65ef4bc69633f40dd4eb1562d80951e",
+ "start_line": 230,
+ "end_line": 235,
+ "text": "   If the protected resource request does not include authentication\n   credentials or does not contain an access token that enables access\n   to the protected resource, the resource server MUST include the HTTP\n   \"WWW-Authenticate\" response header field; it MAY include it in\n   response to other conditions as well.  The \"WWW-Authenticate\" header\n   field uses the framework defined by HTTP/1.1 [RFC2617].",
+ "constraints": [
+  {
+   "kind": "obligation",
+   "actor": "resource server",
+   "action": "include the HTTP \"WWW-Authenticate\" response header field",
+   "when": {
+    "variable": "request_has_valid_credentials",
+    "op": "==",
+    "value": "false"
+   },
+   "id": "f441d66d878321d1fb5394be23895e70d65ef4bc69633f40dd4eb1562d80951e:0"
+  },
+  {
+   "kind": "permission",
+   "actor": "resource server",
+   "action": "include the \"WWW-Authenticate\" response header field in response to other conditions",
+   "id": "f441d66d878321d1fb5394be23895e70d65ef4bc69633f40dd4eb1562d80951e:1"
+  }
+ ]
+}

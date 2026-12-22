@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "740098627840c557bffd65dfb6e3f004cc9724a895ffb716b1636c8ba6a2e60e",
+ "start_line": 590,
+ "end_line": 591,
+ "text": "   Error usage location:\n      Resource access error response",
+ "constraints": []
+}

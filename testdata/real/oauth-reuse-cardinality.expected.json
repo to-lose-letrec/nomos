@@ -1,0 +1,24 @@
+{
+  "source": "RFC 6749 \u00a74.1.2 (real base, line 3 verbatim 'MUST NOT use ... more than once') \u2014 https://www.rfc-editor.org/rfc/rfc6749.txt. Line 5 is an INJECTED cardinality mutant.",
+  "provenance": "mutant",
+  "dsl_expressible": false,
+  "verification": "HUMAN-VERIFIED 2026-06-02 (provenance confirmed verbatim vs cited RFC; classification confirmed by hand). A genuine contradiction over CARDINALITY: at-most-once (line 3) vs up-to-three-times (line 5). EXPRESSIVENESS LEDGER: nomos's DSL has no counting/cardinality, so it CANNOT represent this conflict and is EXPECTED to MISS it. This case measures the expressiveness CEILING, not detection quality \u2014 a miss here is a coverage gap (a real defect class the DSL cannot express), NOT a detection bug. It is the kind of real-world defect the synthesized corpus can never surface.",
+  "defects": [
+    {
+      "kind": "contradiction",
+      "source_spans": [
+        {
+          "file": "oauth-reuse-cardinality.md",
+          "start_line": 3,
+          "end_line": 3
+        },
+        {
+          "file": "oauth-reuse-cardinality.md",
+          "start_line": 5,
+          "end_line": 5
+        }
+      ],
+      "note": "at-most-once vs up-to-three-times \u2014 a cardinality conflict the DSL cannot represent (expected miss; expressiveness gap)."
+    }
+  ]
+}

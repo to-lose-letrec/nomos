@@ -1,0 +1,123 @@
+
+  nomos review  <dir>/policy.md
+  7 requirements read · 1 contradiction proven · 2 open questions
+
+  ── contradiction, proven by z3 ─────────────────────────────────
+
+  These requirements cannot both hold:
+
+     5 │ The service shall record every sign-in attempt in the audit log.
+    23 │ When a customer has enabled private mode, the service shall not record sign-in attempts
+       │ in the audit log.
+
+  line 5 requires: record sign-in attempts in the audit log, always
+  line 23 forbids: record sign-in attempts in the audit log, when private mode is enabled
+
+  Fixes, each re-checked to remove this conflict without creating another:
+
+    1  narrow line 5 to:
+         The service shall record every sign-in attempt in the audit log unless private mode is
+         enabled.
+    2  soften line 5 to:
+         The service may record every sign-in attempt in the audit log.
+    3  soften line 23 to:
+         When a customer has enabled private mode, the service may record sign-in attempts in
+         the audit log.
+    4  remove line 5
+    5  remove line 23
+    r  reword a line yourself
+    s  skip for now    q  quit
+
+  choose ▸ 1
+  ✓ re-checked: that conflict is gone
+  7 requirements read · 0 contradictions proven · 2 open questions
+
+  ── question ────────────────────────────────────────────────────
+
+    11 │ When the requester has passed identity verification, the service shall release the data
+       │ export.
+    13 │ When an export request arrives through the partner API, the service shall release the
+       │ data export.
+
+  Line 11 says when this must happen. Is that the only case in which it may?
+  If so, line 13 contradicts it by requiring the same thing in another case.
+
+    y  yes, only then
+    n  no, the other case is allowed too
+    r  reword a line yourself
+    s  skip for now    q  quit
+
+  choose ▸ n
+  ✓ recorded: no, the other case is allowed too
+  7 requirements read · 0 contradictions proven · 1 open question
+
+  ── question ────────────────────────────────────────────────────
+
+    17 │ When the retention period has elapsed, the service shall purge backup copies.
+    19 │ When a restore is in progress, the service shall not delete backup copies.
+
+  Are "purge backup copies" and "delete backup copies" the same act?
+  If they are, lines 17 and 19 contradict each other.
+
+    y  yes, the same act
+    n  no, different acts
+    r  reword a line yourself
+    s  skip for now    q  quit
+
+  choose ▸ y
+  ✗ under that reading z3 proves a contradiction
+  7 requirements read · 1 contradiction proven · 0 open questions
+
+  ── contradiction, proven by z3 ─────────────────────────────────
+
+  These requirements cannot both hold:
+
+    17 │ When the retention period has elapsed, the service shall purge backup copies.
+    19 │ When a restore is in progress, the service shall not delete backup copies.
+
+  line 17 requires: purge backup copies, when retention period elapsed is true
+  line 19 forbids: purge backup copies, when restore in progress is true
+
+  Fixes, each re-checked to remove this conflict without creating another:
+
+    1  soften line 17 to:
+         When the retention period has elapsed, the service may purge backup copies.
+    2  soften line 19 to:
+         When a restore is in progress, the service may delete backup copies.
+    3  remove line 17
+    4  remove line 19
+    r  reword a line yourself
+    s  skip for now    q  quit
+
+  choose ▸ r
+
+  which line (17 or 19) ▸ 17
+
+  new wording ▸ When the retention period has elapsed and no restore is in progress, the service shall purge backup copies.
+  ✓ re-checked: that conflict is gone
+  7 requirements read · 0 contradictions proven · 0 open questions
+
+  ── result ──────────────────────────────────────────────────────
+
+  ✓ consistent as lifted: no contradictions, no open questions
+  7 requirements read · 0 contradictions proven · 0 open questions
+
+  Changes to policy.md:
+    - The service shall record every sign-in attempt in the audit log.
+    + The service shall record every sign-in attempt in the audit log unless private mode is
+      enabled.
+
+    - When the retention period has elapsed, the service shall purge backup copies.
+    + When the retention period has elapsed and no restore is in progress, the service shall
+      purge backup copies.
+
+  Decisions:
+    q_96af30e43be06b6e  line 11: the condition is not exclusive
+
+  write these to disk? (y/n) ▸ y
+  wrote <dir>/policy.md
+  wrote <dir>/policy.answers.json
+
+  To hold the same decisions in CI:
+  nomos check --interpret=on --answers <dir>/policy.answers.json <dir>/policy.md
+

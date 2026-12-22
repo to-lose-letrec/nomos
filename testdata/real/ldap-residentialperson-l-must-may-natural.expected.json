@@ -1,0 +1,25 @@
+{
+  "source": "RFC 4519 (LDAP: Schema for User Applications) §3.13 'residentialPerson' object class — the MUST clause vs. the MAY clause both list attribute 'l' (localityName); https://www.rfc-editor.org/rfc/rfc4519.txt ; corroborated by Errata ID 6974 (Verified, Technical), which states 'l' was 'declared as both required (MUST) and permitted (MAY)' — https://errata.rfc-editor.org/eid6974",
+  "provenance": "natural",
+  "dsl_expressible": true,
+  "frontend_reachable": false,
+  "verification": "HUMAN-VERIFIED 2026-06-02 (both sentences confirmed verbatim vs the cited spec; conflict confirmed, errata-corroborated). ",
+  "defects": [
+    {
+      "kind": "contradiction",
+      "source_spans": [
+        {
+          "file": "ldap-residentialperson-l-must-may-natural.md",
+          "start_line": 3,
+          "end_line": 3
+        },
+        {
+          "file": "ldap-residentialperson-l-must-may-natural.md",
+          "start_line": 5,
+          "end_line": 5
+        }
+      ],
+      "note": "Within the single 'residentialPerson' (2.5.6.10) object-class definition in RFC 4519 §3.13, the attribute 'l' (localityName) appears in BOTH the MUST clause and the MAY clause. The MUST clause forces every residentialPerson entry to CONTAIN 'l' (presence required); the MAY clause permits 'l' to be ABSENT (presence optional). For the same action — whether a residentialPerson entry includes attribute 'l' — the two clauses mandate opposite outcomes (required vs. optional), so an entry that omits 'l' violates MUST yet is allowed by MAY. Verified Technical Errata 6974 confirms this: 'an attribute cannot logically be both mandatory and optional.'"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "ecc23b237d9db535da90b5b63dd4a39cbcda7194b542ef69e6d8ee912842ca00",
+ "start_line": 210,
+ "end_line": 213,
+ "text": "   Clients using the URI Query Parameter method SHOULD also send a\n   Cache-Control header containing the \"no-store\" option.  Server\n   success (2XX status) responses to these requests SHOULD contain a\n   Cache-Control header with the \"private\" option.",
+ "constraints": [
+  {
+   "kind": "obligation",
+   "actor": "clients using the URI Query Parameter method",
+   "action": "send a Cache-Control header containing the \"no-store\" option",
+   "id": "ecc23b237d9db535da90b5b63dd4a39cbcda7194b542ef69e6d8ee912842ca00:0"
+  },
+  {
+   "kind": "obligation",
+   "actor": "server success responses",
+   "action": "contain a Cache-Control header with the \"private\" option",
+   "id": "ecc23b237d9db535da90b5b63dd4a39cbcda7194b542ef69e6d8ee912842ca00:1"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+  "defects": [
+    {
+      "kind": "contradiction",
+      "source_spans": [
+        {"file": "contradiction-mutual-exclusion.md", "start_line": 3, "end_line": 3},
+        {"file": "contradiction-mutual-exclusion.md", "start_line": 5, "end_line": 5},
+        {"file": "contradiction-mutual-exclusion.md", "start_line": 7, "end_line": 7}
+      ],
+      "note": "The mutual exclusion declared between delete and archive is violated by two separate obligations that jointly require both actions under the same antecedent (record age > 90 days)."
+    }
+  ]
+}

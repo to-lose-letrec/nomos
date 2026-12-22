@@ -1,0 +1,12 @@
+{
+  "defects": [
+    {
+      "kind": "contradiction",
+      "source_spans": [
+        {"file": "contradiction-deadline.md", "start_line": 3, "end_line": 3},
+        {"file": "contradiction-deadline.md", "start_line": 5, "end_line": 5}
+      ],
+      "note": "Within-30s upper bound and after-60s lower bound on the same response action are jointly unsatisfiable."
+    }
+  ]
+}

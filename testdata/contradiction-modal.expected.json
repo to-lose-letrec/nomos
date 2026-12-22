@@ -1,0 +1,12 @@
+{
+  "defects": [
+    {
+      "kind": "contradiction",
+      "source_spans": [
+        {"file": "contradiction-modal.md", "start_line": 3, "end_line": 3},
+        {"file": "contradiction-modal.md", "start_line": 5, "end_line": 5}
+      ],
+      "note": "Obligation and prohibition on the same action under the same antecedent are jointly unsatisfiable."
+    }
+  ]
+}

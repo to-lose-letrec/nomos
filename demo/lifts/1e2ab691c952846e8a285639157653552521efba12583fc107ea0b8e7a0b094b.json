@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "1e2ab691c952846e8a285639157653552521efba12583fc107ea0b8e7a0b094b",
+ "start_line": 297,
+ "end_line": 298,
+ "text": "   And in response to a protected resource request with an\n   authentication attempt using an expired access token:",
+ "constraints": []
+}

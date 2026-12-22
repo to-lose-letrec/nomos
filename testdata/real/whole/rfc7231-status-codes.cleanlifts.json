@@ -1,0 +1,685 @@
+{
+ "schema_version": "v1",
+ "source_file": "rfc7231-status-codes.md",
+ "paragraphs": [
+  {
+   "hash": "0ae39a11247555e147642b375f7d9fa4b11742038a65b6f2b2950130a88fb7f4",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 3,
+   "end_line": 3,
+   "text": "6.5.  Client Error 4xx",
+   "constraints": []
+  },
+  {
+   "hash": "9304a159b7369d2ce43761b3d9c05e8b10dc27933feb985e37e4812c992c8a2e",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 5,
+   "end_line": 10,
+   "text": "The 4xx (Client Error) class of status code indicates that the client\nseems to have erred.  Except when responding to a HEAD request, the\nserver SHOULD send a representation containing an explanation of the\nerror situation, and whether it is a temporary or permanent\ncondition.  These status codes are applicable to any request method.\nUser agents SHOULD display any included representation to the user.",
+   "constraints": [
+    {
+     "id": "9304a159b7369d2ce43761b3d9c05e8b10dc27933feb985e37e4812c992c8a2e:0",
+     "kind": "obligation",
+     "actor": "server",
+     "action": "send a representation containing an explanation of the error situation",
+     "when": {
+      "variable": "request_method",
+      "op": "!=",
+      "value": "HEAD"
+     }
+    },
+    {
+     "id": "9304a159b7369d2ce43761b3d9c05e8b10dc27933feb985e37e4812c992c8a2e:1",
+     "kind": "obligation",
+     "actor": "user agent",
+     "action": "display any included representation to the user"
+    }
+   ]
+  },
+  {
+   "hash": "bc0c671d390222eee93b74ed32ad45208392eaec86150513732f0d84bd8e17bc",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 12,
+   "end_line": 12,
+   "text": "6.5.1.  400 Bad Request",
+   "constraints": []
+  },
+  {
+   "hash": "a5cd5f6ad84c738fa7e0bf1bdf3bbc29a67c74dba457ed694849ff544564c1cc",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 14,
+   "end_line": 17,
+   "text": "The 400 (Bad Request) status code indicates that the server cannot or\nwill not process the request due to something that is perceived to be\na client error (e.g., malformed request syntax, invalid request\nmessage framing, or deceptive request routing).",
+   "constraints": []
+  },
+  {
+   "hash": "3f78e4c04395851d0015c0d2a51fd5e694d02ae04c94493e66c8286c0f64b5c0",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 19,
+   "end_line": 19,
+   "text": "6.5.2.  402 Payment Required",
+   "constraints": []
+  },
+  {
+   "hash": "a893c699cd7aa9370897378c486f91dac455badc246715a9ada5d6d69cb51423",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 21,
+   "end_line": 21,
+   "text": "The 402 (Payment Required) status code is reserved for future use.",
+   "constraints": []
+  },
+  {
+   "hash": "0371074d7bef95b9c8c580c70033007a08774e9620dae7dabfab1da1907c22a7",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 23,
+   "end_line": 23,
+   "text": "6.5.3.  403 Forbidden",
+   "constraints": []
+  },
+  {
+   "hash": "2d5bf85369c26b4fbad5debd38a8480f783a8f5606f1e6e4457fb8c5bb522cf4",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 25,
+   "end_line": 28,
+   "text": "The 403 (Forbidden) status code indicates that the server understood\nthe request but refuses to authorize it.  A server that wishes to\nmake public why the request has been forbidden can describe that\nreason in the response payload (if any).",
+   "constraints": []
+  },
+  {
+   "hash": "2cf2a0964f96ab3b5c6ab6f97a4bfb174bca076a1babe9477266d54f49a0df60",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 30,
+   "end_line": 35,
+   "text": "If authentication credentials were provided in the request, the\nserver considers them insufficient to grant access.  The client\nSHOULD NOT automatically repeat the request with the same\ncredentials.  The client MAY repeat the request with new or different\ncredentials.  However, a request might be forbidden for reasons\nunrelated to the credentials.",
+   "constraints": [
+    {
+     "id": "2cf2a0964f96ab3b5c6ab6f97a4bfb174bca076a1babe9477266d54f49a0df60:0",
+     "kind": "prohibition",
+     "actor": "client",
+     "action": "automatically repeat the request with the same credentials"
+    },
+    {
+     "id": "2cf2a0964f96ab3b5c6ab6f97a4bfb174bca076a1babe9477266d54f49a0df60:1",
+     "kind": "permission",
+     "actor": "client",
+     "action": "repeat the request with new or different credentials"
+    }
+   ]
+  },
+  {
+   "hash": "dbd816528a1596c05c6188bb190c3cad91240ff1c116fc79ce2a56509f0442e1",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 37,
+   "end_line": 39,
+   "text": "An origin server that wishes to \"hide\" the current existence of a\nforbidden target resource MAY instead respond with a status code of\n404 (Not Found).",
+   "constraints": [
+    {
+     "id": "dbd816528a1596c05c6188bb190c3cad91240ff1c116fc79ce2a56509f0442e1:0",
+     "kind": "permission",
+     "actor": "origin server",
+     "action": "respond",
+     "mandate": {
+      "attribute": "status_code",
+      "value": "404"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "ef2d2138a0b45e1eb8556c2f579c8afea623fd2f9e07fc579751d484a732d82f",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 41,
+   "end_line": 41,
+   "text": "6.5.4.  404 Not Found",
+   "constraints": []
+  },
+  {
+   "hash": "45960eb0b16a975a5938a5e4b15923f12b63a0885eb3db5946fedb3399bc6d6f",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 43,
+   "end_line": 49,
+   "text": "The 404 (Not Found) status code indicates that the origin server did\nnot find a current representation for the target resource or is not\nwilling to disclose that one exists.  A 404 status code does not\nindicate whether this lack of representation is temporary or\npermanent; the 410 (Gone) status code is preferred over 404 if the\norigin server knows, presumably through some configurable means, that\nthe condition is likely to be permanent.",
+   "constraints": []
+  },
+  {
+   "hash": "9b6a70d04d6ec0c32775216141fc1e7fe4fff7099bf05d94b0c8930ba46a74de",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 51,
+   "end_line": 53,
+   "text": "A 404 response is cacheable by default; i.e., unless otherwise\nindicated by the method definition or explicit cache controls (see\nSection 4.2.2 of [RFC7234]).",
+   "constraints": []
+  },
+  {
+   "hash": "c1ae34e64a0e075fa4a2ff1ff7b27f39eda7c5fc818a67dd7dbfa9e48ccaff8e",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 55,
+   "end_line": 55,
+   "text": "6.5.5.  405 Method Not Allowed",
+   "constraints": []
+  },
+  {
+   "hash": "c662aa13ec379173fcf0a777e9e82c84c9d88f61ddf04eb71e690f72503b2946",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 57,
+   "end_line": 61,
+   "text": "The 405 (Method Not Allowed) status code indicates that the method\nreceived in the request-line is known by the origin server but not\nsupported by the target resource.  The origin server MUST generate an\nAllow header field in a 405 response containing a list of the target\nresource's currently supported methods.",
+   "constraints": [
+    {
+     "id": "c662aa13ec379173fcf0a777e9e82c84c9d88f61ddf04eb71e690f72503b2946:0",
+     "kind": "obligation",
+     "actor": "origin server",
+     "action": "generate an Allow header field in a 405 response"
+    }
+   ]
+  },
+  {
+   "hash": "b546bdda60de0b37c6f72ded106dc7375e92a78d1b95cea2d251868efeecfad5",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 63,
+   "end_line": 65,
+   "text": "A 405 response is cacheable by default; i.e., unless otherwise\nindicated by the method definition or explicit cache controls (see\nSection 4.2.2 of [RFC7234]).",
+   "constraints": []
+  },
+  {
+   "hash": "71cc24d23d7e21600e3b86306268c4ac5cfbe1d142cbc7818618b3f04ad6bf97",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 67,
+   "end_line": 67,
+   "text": "6.5.6.  406 Not Acceptable",
+   "constraints": []
+  },
+  {
+   "hash": "ac1528b4d8b7995eabb9465ba8efd196632cafcf3f0a6f0489011906bfb63010",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 69,
+   "end_line": 73,
+   "text": "The 406 (Not Acceptable) status code indicates that the target\nresource does not have a current representation that would be\nacceptable to the user agent, according to the proactive negotiation\nheader fields received in the request (Section 5.3), and the server\nis unwilling to supply a default representation.",
+   "constraints": []
+  },
+  {
+   "hash": "1103e5dcaf11e5992d1698c639ecd73524d9b8b3d0dbacea97e75a1a1019aa22",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 75,
+   "end_line": 81,
+   "text": "The server SHOULD generate a payload containing a list of available\nrepresentation characteristics and corresponding resource identifiers\nfrom which the user or user agent can choose the one most\nappropriate.  A user agent MAY automatically select the most\nappropriate choice from that list.  However, this specification does\nnot define any standard for such automatic selection, as described in\nSection 6.4.1.",
+   "constraints": [
+    {
+     "id": "1103e5dcaf11e5992d1698c639ecd73524d9b8b3d0dbacea97e75a1a1019aa22:0",
+     "kind": "obligation",
+     "actor": "server",
+     "action": "generate a payload containing a list of available representation characteristics and resource identifiers"
+    },
+    {
+     "id": "1103e5dcaf11e5992d1698c639ecd73524d9b8b3d0dbacea97e75a1a1019aa22:1",
+     "kind": "permission",
+     "actor": "user agent",
+     "action": "automatically select the most appropriate choice from that list"
+    }
+   ]
+  },
+  {
+   "hash": "a33463c30a4dd2230db219b49ddee7765038bab3ee841f078333fa57e06959f9",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 83,
+   "end_line": 83,
+   "text": "6.5.7.  408 Request Timeout",
+   "constraints": []
+  },
+  {
+   "hash": "ce3d2841e109b25f5583cb67084604f6d72818aacec905fce8174e5b3b9396a0",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 85,
+   "end_line": 91,
+   "text": "The 408 (Request Timeout) status code indicates that the server did\nnot receive a complete request message within the time that it was\nprepared to wait.  A server SHOULD send the \"close\" connection option\n(Section 6.1 of [RFC7230]) in the response, since 408 implies that\nthe server has decided to close the connection rather than continue\nwaiting.  If the client has an outstanding request in transit, the\nclient MAY repeat that request on a new connection.",
+   "constraints": [
+    {
+     "id": "ce3d2841e109b25f5583cb67084604f6d72818aacec905fce8174e5b3b9396a0:0",
+     "kind": "obligation",
+     "actor": "server",
+     "action": "send the \"close\" connection option in the response"
+    },
+    {
+     "id": "ce3d2841e109b25f5583cb67084604f6d72818aacec905fce8174e5b3b9396a0:1",
+     "kind": "permission",
+     "actor": "client",
+     "action": "repeat that request on a new connection",
+     "when": {
+      "variable": "outstanding_request_in_transit",
+      "op": "==",
+      "value": "true"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "ef6ec0874c13bfade391fde0040d528277c6d4a0ff89e360780af217b2deba6d",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 93,
+   "end_line": 93,
+   "text": "6.5.8.  409 Conflict",
+   "constraints": []
+  },
+  {
+   "hash": "e776f081498a7e5a846de0fd3724ff5dde8598c0388f0ff1a113555929e4ee12",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 95,
+   "end_line": 100,
+   "text": "The 409 (Conflict) status code indicates that the request could not\nbe completed due to a conflict with the current state of the target\nresource.  This code is used in situations where the user might be\nable to resolve the conflict and resubmit the request.  The server\nSHOULD generate a payload that includes enough information for a user\nto recognize the source of the conflict.",
+   "constraints": [
+    {
+     "id": "e776f081498a7e5a846de0fd3724ff5dde8598c0388f0ff1a113555929e4ee12:0",
+     "kind": "obligation",
+     "actor": "server",
+     "action": "generate a payload that includes enough information to recognize the source of the conflict"
+    }
+   ]
+  },
+  {
+   "hash": "e12df59deb9fb663d8912d0e5d5de242149bf499d4dec78a5af16065ab2dd6f6",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 102,
+   "end_line": 108,
+   "text": "Conflicts are most likely to occur in response to a PUT request.  For\nexample, if versioning were being used and the representation being\nPUT included changes to a resource that conflict with those made by\nan earlier (third-party) request, the origin server might use a 409\nresponse to indicate that it can't complete the request.  In this\ncase, the response representation would likely contain information\nuseful for merging the differences based on the revision history.",
+   "constraints": []
+  },
+  {
+   "hash": "95d3e4def17ce560252193304db6fc17e6c714a86113fc8cc4f74de2171768f1",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 110,
+   "end_line": 110,
+   "text": "6.5.9.  410 Gone",
+   "constraints": []
+  },
+  {
+   "hash": "6ac9bd64db9cbe3074b20ebbd5c9dc1b507b8c55557933a00fc10ed139e903e1",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 112,
+   "end_line": 114,
+   "text": "The 410 (Gone) status code indicates that access to the target\nresource is no longer available at the origin server and that this\ncondition is likely to be permanent.  If the origin server does not",
+   "constraints": []
+  },
+  {
+   "hash": "ff908501969ac83043bcb542ad15172095322cd3b4effa4fa21dddd00fbce5ed",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 116,
+   "end_line": 118,
+   "text": "know, or has no facility to determine, whether or not the condition\nis permanent, the status code 404 (Not Found) ought to be used\ninstead.",
+   "constraints": []
+  },
+  {
+   "hash": "18ea953fa40bf1f7eec86099128fdbd2f5e659941a161ddf4d8d3a778b855022",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 120,
+   "end_line": 128,
+   "text": "The 410 response is primarily intended to assist the task of web\nmaintenance by notifying the recipient that the resource is\nintentionally unavailable and that the server owners desire that\nremote links to that resource be removed.  Such an event is common\nfor limited-time, promotional services and for resources belonging to\nindividuals no longer associated with the origin server's site.  It\nis not necessary to mark all permanently unavailable resources as\n\"gone\" or to keep the mark for any length of time -- that is left to\nthe discretion of the server owner.",
+   "constraints": []
+  },
+  {
+   "hash": "1015481459742a7689c6f64ed4d5e037ece5ef2c56ef96a1349a4a60dbf30bfe",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 130,
+   "end_line": 132,
+   "text": "A 410 response is cacheable by default; i.e., unless otherwise\nindicated by the method definition or explicit cache controls (see\nSection 4.2.2 of [RFC7234]).",
+   "constraints": []
+  },
+  {
+   "hash": "7797015b8e8136916925626fa0f9882943606924288fdaf07002233ba21bafda",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 134,
+   "end_line": 134,
+   "text": "6.5.10.  411 Length Required",
+   "constraints": []
+  },
+  {
+   "hash": "db82da038f85b7e643929603e7e38209294c6065f5009f1d64be5cf011c50365",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 136,
+   "end_line": 140,
+   "text": "The 411 (Length Required) status code indicates that the server\nrefuses to accept the request without a defined Content-Length\n(Section 3.3.2 of [RFC7230]).  The client MAY repeat the request if\nit adds a valid Content-Length header field containing the length of\nthe message body in the request message.",
+   "constraints": [
+    {
+     "id": "db82da038f85b7e643929603e7e38209294c6065f5009f1d64be5cf011c50365:0",
+     "kind": "permission",
+     "actor": "client",
+     "action": "repeat the request",
+     "when": {
+      "variable": "valid_content_length_header_added",
+      "op": "==",
+      "value": "true"
+     },
+     "only_if": true
+    }
+   ]
+  },
+  {
+   "hash": "28845d558af1943cd2d870b6e7b3f2f4f94bc09ac81705dbc46b1188b18e514e",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 142,
+   "end_line": 142,
+   "text": "6.5.11.  413 Payload Too Large",
+   "constraints": []
+  },
+  {
+   "hash": "47b0a01b8cbb2ffa487a17301e480d2032e6796c771ddaac3898e772f5a04965",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 144,
+   "end_line": 147,
+   "text": "The 413 (Payload Too Large) status code indicates that the server is\nrefusing to process a request because the request payload is larger\nthan the server is willing or able to process.  The server MAY close\nthe connection to prevent the client from continuing the request.",
+   "constraints": [
+    {
+     "id": "47b0a01b8cbb2ffa487a17301e480d2032e6796c771ddaac3898e772f5a04965:0",
+     "kind": "permission",
+     "actor": "server",
+     "action": "close the connection"
+    }
+   ]
+  },
+  {
+   "hash": "d9fd7c6619eb56c57f23e7ced40cdf1b55e054a03b4fd72b84833d42e66792ee",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 149,
+   "end_line": 151,
+   "text": "If the condition is temporary, the server SHOULD generate a\nRetry-After header field to indicate that it is temporary and after\nwhat time the client MAY try again.",
+   "constraints": [
+    {
+     "id": "d9fd7c6619eb56c57f23e7ced40cdf1b55e054a03b4fd72b84833d42e66792ee:0",
+     "kind": "obligation",
+     "actor": "server",
+     "action": "generate a Retry-After header field",
+     "when": {
+      "variable": "condition",
+      "op": "==",
+      "value": "temporary"
+     }
+    },
+    {
+     "id": "d9fd7c6619eb56c57f23e7ced40cdf1b55e054a03b4fd72b84833d42e66792ee:1",
+     "kind": "permission",
+     "actor": "client",
+     "action": "try again"
+    }
+   ]
+  },
+  {
+   "hash": "daa7cd2d3648a5d15834d461ccf149e9acf9b22cd7c68d9359d66a3640b98406",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 153,
+   "end_line": 153,
+   "text": "6.5.12.  414 URI Too Long",
+   "constraints": []
+  },
+  {
+   "hash": "dfbea92a3bb1089fc0f08a9cb9bf582036f0d9f0e14861b579212160d1150cee",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 155,
+   "end_line": 163,
+   "text": "The 414 (URI Too Long) status code indicates that the server is\nrefusing to service the request because the request-target (Section\n5.3 of [RFC7230]) is longer than the server is willing to interpret.\nThis rare condition is only likely to occur when a client has\nimproperly converted a POST request to a GET request with long query\ninformation, when the client has descended into a \"black hole\" of\nredirection (e.g., a redirected URI prefix that points to a suffix of\nitself) or when the server is under attack by a client attempting to\nexploit potential security holes.",
+   "constraints": []
+  },
+  {
+   "hash": "4af96a60826a5643529228721fb105730728a04a65cb69d8c7cffe0c4df7e221",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 165,
+   "end_line": 167,
+   "text": "A 414 response is cacheable by default; i.e., unless otherwise\nindicated by the method definition or explicit cache controls (see\nSection 4.2.2 of [RFC7234]).",
+   "constraints": []
+  },
+  {
+   "hash": "0fdfba1870381ab7601d1746f6eb01cda2c9fcc991c99b5c7864eef69bf0bdeb",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 169,
+   "end_line": 169,
+   "text": "6.5.13.  415 Unsupported Media Type",
+   "constraints": []
+  },
+  {
+   "hash": "58eafc059dd57e88f80256a77e627d902c85e9017f6c1523f3ac757ff24157a0",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 171,
+   "end_line": 176,
+   "text": "The 415 (Unsupported Media Type) status code indicates that the\norigin server is refusing to service the request because the payload\nis in a format not supported by this method on the target resource.\nThe format problem might be due to the request's indicated\nContent-Type or Content-Encoding, or as a result of inspecting the\ndata directly.",
+   "constraints": []
+  },
+  {
+   "hash": "fd040cbd09f0ce7efb7a90c46168abf309d7d2b49e0a73bd2d288b6ade53df2f",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 178,
+   "end_line": 178,
+   "text": "6.5.14.  417 Expectation Failed",
+   "constraints": []
+  },
+  {
+   "hash": "797e04be0cd9ec65b27a4567dd9e664b4f05d256e78c35c7804a02add094420a",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 180,
+   "end_line": 183,
+   "text": "The 417 (Expectation Failed) status code indicates that the\nexpectation given in the request's Expect header field\n(Section 5.1.1) could not be met by at least one of the inbound\nservers.",
+   "constraints": []
+  },
+  {
+   "hash": "5dc76683f605bcf5c6581fa6b936f182f1c497c75b3f3fdc733b06db7fd474cc",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 185,
+   "end_line": 185,
+   "text": "6.5.15.  426 Upgrade Required",
+   "constraints": []
+  },
+  {
+   "hash": "e0157af595cd966afdc3fd809060f3c91cb255ff7614fd3d7b4acd36d4b46d70",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 187,
+   "end_line": 192,
+   "text": "The 426 (Upgrade Required) status code indicates that the server\nrefuses to perform the request using the current protocol but might\nbe willing to do so after the client upgrades to a different\nprotocol.  The server MUST send an Upgrade header field in a 426\nresponse to indicate the required protocol(s) (Section 6.7 of\n[RFC7230]).",
+   "constraints": [
+    {
+     "id": "e0157af595cd966afdc3fd809060f3c91cb255ff7614fd3d7b4acd36d4b46d70:0",
+     "kind": "obligation",
+     "actor": "server",
+     "action": "send an Upgrade header field",
+     "when": {
+      "variable": "status_code",
+      "op": "==",
+      "value": "426"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "872887e563e75957ffc20b021332504f2ddd0a8f3964cb93070863bfaf13cdad",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 194,
+   "end_line": 194,
+   "text": "Example:",
+   "constraints": []
+  },
+  {
+   "hash": "addd6bffbe399ba45eee69c07093648e0860c91cc8df4d7ca0000c33e6aa848e",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 196,
+   "end_line": 200,
+   "text": "  HTTP/1.1 426 Upgrade Required\n  Upgrade: HTTP/3.0\n  Connection: Upgrade\n  Content-Length: 53\n  Content-Type: text/plain",
+   "constraints": []
+  },
+  {
+   "hash": "959fd8d1d54e4254ce2e5a8cf9f1f953d4ad6eee0694df142349140b1f3113d0",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 202,
+   "end_line": 202,
+   "text": "  This service requires use of the HTTP/3.0 protocol.",
+   "constraints": []
+  },
+  {
+   "hash": "9271776b174cee0729fba14408cc6162913130cbf6158465aad7d576c14ca057",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 204,
+   "end_line": 204,
+   "text": "6.6.  Server Error 5xx",
+   "constraints": []
+  },
+  {
+   "hash": "55b5df55f494689d2a02264a57dc6f9d51330bfa8dbe36ee032987901dcb2493",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 206,
+   "end_line": 210,
+   "text": "The 5xx (Server Error) class of status code indicates that the server\nis aware that it has erred or is incapable of performing the\nrequested method.  Except when responding to a HEAD request, the\nserver SHOULD send a representation containing an explanation of the\nerror situation, and whether it is a temporary or permanent",
+   "constraints": [
+    {
+     "id": "55b5df55f494689d2a02264a57dc6f9d51330bfa8dbe36ee032987901dcb2493:0",
+     "kind": "obligation",
+     "actor": "server",
+     "action": "send a representation containing an explanation of the error situation",
+     "when": {
+      "variable": "request_method",
+      "op": "!=",
+      "value": "HEAD"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "32a89850b018016a7b71b7b336a95e01c35c3c7b3bc2db9dbf5be02a8d18569d",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 212,
+   "end_line": 214,
+   "text": "condition.  A user agent SHOULD display any included representation\nto the user.  These response codes are applicable to any request\nmethod.",
+   "constraints": [
+    {
+     "id": "32a89850b018016a7b71b7b336a95e01c35c3c7b3bc2db9dbf5be02a8d18569d:0",
+     "kind": "obligation",
+     "actor": "user agent",
+     "action": "display any included representation"
+    }
+   ]
+  },
+  {
+   "hash": "f03f2f00425651740febba5ff1650c0d1aa065d1461ce684d289306c6b42e8b5",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 216,
+   "end_line": 216,
+   "text": "6.6.1.  500 Internal Server Error",
+   "constraints": []
+  },
+  {
+   "hash": "20eb960ebfb01f6d7d5eff325d57e039db571791f04e7b8312fa9d0258247668",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 218,
+   "end_line": 220,
+   "text": "The 500 (Internal Server Error) status code indicates that the server\nencountered an unexpected condition that prevented it from fulfilling\nthe request.",
+   "constraints": []
+  },
+  {
+   "hash": "e7a8763b9ac27f016ce075bcd8cba81442bf81aeaa5ba7d92af7cd5c8b2fbb0a",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 222,
+   "end_line": 222,
+   "text": "6.6.2.  501 Not Implemented",
+   "constraints": []
+  },
+  {
+   "hash": "9cffb95d48550563419feb244b7456d3b8771e9d238b320ee6e19238f75f3c68",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 224,
+   "end_line": 227,
+   "text": "The 501 (Not Implemented) status code indicates that the server does\nnot support the functionality required to fulfill the request.  This\nis the appropriate response when the server does not recognize the\nrequest method and is not capable of supporting it for any resource.",
+   "constraints": []
+  },
+  {
+   "hash": "b6feffddf28aaef8651b29784c9a8ae32f7f9dd46d3245d1294877b9fba29a13",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 229,
+   "end_line": 231,
+   "text": "A 501 response is cacheable by default; i.e., unless otherwise\nindicated by the method definition or explicit cache controls (see\nSection 4.2.2 of [RFC7234]).",
+   "constraints": []
+  },
+  {
+   "hash": "db4c5eba316007767ec06a178aee93283713933916bddb460b07dff6a8265dea",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 233,
+   "end_line": 233,
+   "text": "6.6.3.  502 Bad Gateway",
+   "constraints": []
+  },
+  {
+   "hash": "0e8b6cbaf071321b8eaff7f63e9f67f2eaf44d55403046035e49b2af41c6b78d",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 235,
+   "end_line": 237,
+   "text": "The 502 (Bad Gateway) status code indicates that the server, while\nacting as a gateway or proxy, received an invalid response from an\ninbound server it accessed while attempting to fulfill the request.",
+   "constraints": []
+  },
+  {
+   "hash": "51a254749330c8e543da19d1e3676ebef557bc3aab7f6e4266ade41f5aefd352",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 239,
+   "end_line": 239,
+   "text": "6.6.4.  503 Service Unavailable",
+   "constraints": []
+  },
+  {
+   "hash": "6055d6390faea4eefe98866e41a5e08d82ca192bb5c903cff2524552f547f77e",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 241,
+   "end_line": 246,
+   "text": "The 503 (Service Unavailable) status code indicates that the server\nis currently unable to handle the request due to a temporary overload\nor scheduled maintenance, which will likely be alleviated after some\ndelay.  The server MAY send a Retry-After header field\n(Section 7.1.3) to suggest an appropriate amount of time for the\nclient to wait before retrying the request.",
+   "constraints": [
+    {
+     "id": "6055d6390faea4eefe98866e41a5e08d82ca192bb5c903cff2524552f547f77e:0",
+     "kind": "permission",
+     "actor": "server",
+     "action": "send a Retry-After header field"
+    }
+   ]
+  },
+  {
+   "hash": "a505b0de4d70572ae7599f8cf062493ff51d3a2647a751eab95cd387619b5e3f",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 248,
+   "end_line": 250,
+   "text": "   Note: The existence of the 503 status code does not imply that a\n   server has to use it when becoming overloaded.  Some servers might\n   simply refuse the connection.",
+   "constraints": []
+  },
+  {
+   "hash": "8c3603bb13f2947a32f152b0a7857d07fb3e59a1798267f39406ed4ccdadd8c3",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 252,
+   "end_line": 252,
+   "text": "6.6.5.  504 Gateway Timeout",
+   "constraints": []
+  },
+  {
+   "hash": "d570993294b112b4ae44cb8f1ce0b9da59005f93729525b6d55f6af9f13867b0",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 254,
+   "end_line": 257,
+   "text": "The 504 (Gateway Timeout) status code indicates that the server,\nwhile acting as a gateway or proxy, did not receive a timely response\nfrom an upstream server it needed to access in order to complete the\nrequest.",
+   "constraints": []
+  },
+  {
+   "hash": "cdd98d73259c5f8728b46eaf277d2750ff50add883f8f1e8bded394dc31075a7",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 259,
+   "end_line": 259,
+   "text": "6.6.6.  505 HTTP Version Not Supported",
+   "constraints": []
+  },
+  {
+   "hash": "d4392b6257a8c9149f2bc69cc60b847d333ec6d78cb12cdcbec331dff56f6976",
+   "source_file": "rfc7231-status-codes.md",
+   "start_line": 261,
+   "end_line": 269,
+   "text": "The 505 (HTTP Version Not Supported) status code indicates that the\nserver does not support, or refuses to support, the major version of\nHTTP that was used in the request message.  The server is indicating\nthat it is unable or unwilling to complete the request using the same\nmajor version as the client, as described in Section 2.6 of\n[RFC7230], other than with this error message.  The server SHOULD\ngenerate a representation for the 505 response that describes why\nthat version is not supported and what other protocols are supported\nby that server.",
+   "constraints": [
+    {
+     "id": "d4392b6257a8c9149f2bc69cc60b847d333ec6d78cb12cdcbec331dff56f6976:0",
+     "kind": "obligation",
+     "actor": "server",
+     "action": "generate a representation for the 505 response",
+     "when": {
+      "variable": "status_code",
+      "op": "==",
+      "value": "505"
+     }
+    }
+   ]
+  }
+ ]
+}

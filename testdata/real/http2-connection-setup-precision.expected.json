@@ -1,0 +1,7 @@
+{
+  "source": "RFC 9113 (HTTP/2) \u00a73.4, \u00a74.3, \u00a75.1.1, \u00a76.2 \u2014 https://www.rfc-editor.org/rfc/rfc9113.txt (verbatim normative sentences)",
+  "provenance": "precision",
+  "dsl_expressible": "n/a (precision check)",
+  "verification": "HUMAN-VERIFIED 2026-06-02 (provenance confirmed verbatim vs cited spec; classification confirmed by hand). No false-positive trap intended here. These five requirements govern distinct subjects (client preface sequence, server's first frame, invalid-preface handling, field-block contiguity, HEADERS->CONTINUATION continuation) and are mutually consistent. A correct system reports zero contradictions. Lines 4 and 5 are mutually reinforcing rather than conflicting: 'no interleaved frames' (line 4) and 'MUST be followed by a CONTINUATION frame for the same stream' (line 5) both describe the same contiguous-field-block discipline.",
+  "defects": []
+}

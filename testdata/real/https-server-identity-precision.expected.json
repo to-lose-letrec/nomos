@@ -1,0 +1,7 @@
+{
+  "source": "RFC 2818 (HTTP Over TLS) \u00a73.1 \u2014 https://www.rfc-editor.org/rfc/rfc2818.txt (verbatim normative sentences)",
+  "provenance": "precision",
+  "dsl_expressible": "n/a (precision check)",
+  "verification": "HUMAN-VERIFIED 2026-06-02 (provenance confirmed verbatim vs cited spec; classification confirmed by hand). FALSE-POSITIVE TRAP: lines 2 and 3 both say an identity source 'MUST be used', which looks like two mandatory-and-conflicting choices for the same slot (the certificate identity). They do NOT conflict: line 3 is explicitly gated by 'Otherwise', so the dNSName rule (line 2) and the Common Name rule (line 3) apply under mutually exclusive conditions (dNSName present vs. dNSName absent). A naive matcher keying on the shared object ('the identity' / 'MUST be used') would lift a contradiction; the guarding 'Otherwise' clause means the preconditions never co-occur, so the set is satisfiable. All five sentences are mutually consistent.",
+  "defects": []
+}

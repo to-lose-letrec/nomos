@@ -1,0 +1,555 @@
+{
+ "schema_version": "v1",
+ "source_file": "rfc7540-settings.md",
+ "paragraphs": [
+  {
+   "hash": "9e4dfad3da6168dde475b56b96524491b3cc3f752e03022559159eece85d129c",
+   "source_file": "rfc7540-settings.md",
+   "start_line": 3,
+   "end_line": 3,
+   "text": "6.5.  SETTINGS",
+   "constraints": []
+  },
+  {
+   "hash": "94bfdb4b4ac2e70659e4886baaaec54d2c67c85c9ceb53f906b321f311b2fa1e",
+   "source_file": "rfc7540-settings.md",
+   "start_line": 5,
+   "end_line": 9,
+   "text": "The SETTINGS frame (type=0x4) conveys configuration parameters that\naffect how endpoints communicate, such as preferences and constraints\non peer behavior.  The SETTINGS frame is also used to acknowledge the\nreceipt of those parameters.  Individually, a SETTINGS parameter can\nalso be referred to as a \"setting\".",
+   "constraints": []
+  },
+  {
+   "hash": "ab60a9dae4b04c7019c1a149c5243a63fb3aeac707a3cd58d0386d16d12d096f",
+   "source_file": "rfc7540-settings.md",
+   "start_line": 11,
+   "end_line": 15,
+   "text": "SETTINGS parameters are not negotiated; they describe characteristics\nof the sending peer, which are used by the receiving peer.  Different\nvalues for the same parameter can be advertised by each peer.  For\nexample, a client might set a high initial flow-control window,\nwhereas a server might set a lower value to conserve resources.",
+   "constraints": []
+  },
+  {
+   "hash": "def5ea18cf3662019d7241e33c79a91cb4c1dd1f9b18a223277fc0d9c129d1f7",
+   "source_file": "rfc7540-settings.md",
+   "start_line": 17,
+   "end_line": 20,
+   "text": "A SETTINGS frame MUST be sent by both endpoints at the start of a\nconnection and MAY be sent at any other time by either endpoint over\nthe lifetime of the connection.  Implementations MUST support all of\nthe parameters defined by this specification.",
+   "constraints": [
+    {
+     "id": "def5ea18cf3662019d7241e33c79a91cb4c1dd1f9b18a223277fc0d9c129d1f7:0",
+     "kind": "obligation",
+     "actor": "both endpoints",
+     "action": "send a SETTINGS frame at the start of a connection"
+    },
+    {
+     "id": "def5ea18cf3662019d7241e33c79a91cb4c1dd1f9b18a223277fc0d9c129d1f7:1",
+     "kind": "permission",
+     "actor": "either endpoint",
+     "action": "send a SETTINGS frame at any other time"
+    },
+    {
+     "id": "def5ea18cf3662019d7241e33c79a91cb4c1dd1f9b18a223277fc0d9c129d1f7:2",
+     "kind": "obligation",
+     "actor": "implementations",
+     "action": "support all of the parameters defined by this specification"
+    }
+   ]
+  },
+  {
+   "hash": "038dfe37e2ce73a4f86886feaf84d42361fb2ec16f49856ce9730cc4d3e263de",
+   "source_file": "rfc7540-settings.md",
+   "start_line": 22,
+   "end_line": 27,
+   "text": "Each parameter in a SETTINGS frame replaces any existing value for\nthat parameter.  Parameters are processed in the order in which they\nappear, and a receiver of a SETTINGS frame does not need to maintain\nany state other than the current value of its parameters.  Therefore,\nthe value of a SETTINGS parameter is the last value that is seen by a\nreceiver.",
+   "constraints": []
+  },
+  {
+   "hash": "b2d90f3c1e4d8169bd67a4529c9bd3d0d47327eed552e1349ac0e54b17bed51a",
+   "source_file": "rfc7540-settings.md",
+   "start_line": 29,
+   "end_line": 30,
+   "text": "SETTINGS parameters are acknowledged by the receiving peer.  To\nenable this, the SETTINGS frame defines the following flag:",
+   "constraints": []
+  },
+  {
+   "hash": "56b717d5dd636e614afc0e58ac50cbd12370740ae492c99d5b4d1c3fe68e8861",
+   "source_file": "rfc7540-settings.md",
+   "start_line": 32,
+   "end_line": 38,
+   "text": "ACK (0x1):  When set, bit 0 indicates that this frame acknowledges\n   receipt and application of the peer's SETTINGS frame.  When this\n   bit is set, the payload of the SETTINGS frame MUST be empty.\n   Receipt of a SETTINGS frame with the ACK flag set and a length\n   field value other than 0 MUST be treated as a connection error\n   (Section 5.4.1) of type FRAME_SIZE_ERROR.  For more information,\n   see Section 6.5.3 (\"Settings Synchronization\").",
+   "constraints": [
+    {
+     "id": "56b717d5dd636e614afc0e58ac50cbd12370740ae492c99d5b4d1c3fe68e8861:0",
+     "kind": "obligation",
+     "actor": "endpoint",
+     "action": "keep the payload of the SETTINGS frame empty",
+     "when": {
+      "variable": "ack_flag",
+      "op": "==",
+      "value": "set"
+     }
+    },
+    {
+     "id": "56b717d5dd636e614afc0e58ac50cbd12370740ae492c99d5b4d1c3fe68e8861:1",
+     "kind": "obligation",
+     "actor": "endpoint",
+     "action": "treat the frame as a connection error of type FRAME_SIZE_ERROR",
+     "when_all": [
+      {
+       "variable": "ack_flag",
+       "op": "==",
+       "value": "set"
+      },
+      {
+       "variable": "length",
+       "op": "!=",
+       "value": "0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hash": "0c6197121572af0e586786490333698dc8007526e4c55f43efd60fbb026d66f5",
+   "source_file": "rfc7540-settings.md",
+   "start_line": 40,
+   "end_line": 44,
+   "text": "SETTINGS frames always apply to a connection, never a single stream.\nThe stream identifier for a SETTINGS frame MUST be zero (0x0).  If an\nendpoint receives a SETTINGS frame whose stream identifier field is\nanything other than 0x0, the endpoint MUST respond with a connection\nerror (Section 5.4.1) of type PROTOCOL_ERROR.",
+   "constraints": [
+    {
+     "id": "0c6197121572af0e586786490333698dc8007526e4c55f43efd60fbb026d66f5:0",
+     "kind": "domain",
+     "bound": {
+      "var": "stream_identifier",
+      "op": "==",
+      "value": "0"
+     }
+    },
+    {
+     "id": "0c6197121572af0e586786490333698dc8007526e4c55f43efd60fbb026d66f5:1",
+     "kind": "obligation",
+     "actor": "endpoint",
+     "action": "respond with a connection error of type PROTOCOL_ERROR",
+     "when": {
+      "variable": "stream_identifier",
+      "op": "!=",
+      "value": "0"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "32f1f012ff2e2a1acb9640932042b8e5c800be83c72a44c89110a34088966e41",
+   "source_file": "rfc7540-settings.md",
+   "start_line": 46,
+   "end_line": 48,
+   "text": "The SETTINGS frame affects connection state.  A badly formed or\nincomplete SETTINGS frame MUST be treated as a connection error\n(Section 5.4.1) of type PROTOCOL_ERROR.",
+   "constraints": [
+    {
+     "id": "32f1f012ff2e2a1acb9640932042b8e5c800be83c72a44c89110a34088966e41:0",
+     "kind": "obligation",
+     "actor": "endpoint",
+     "action": "treat the frame as a connection error of type PROTOCOL_ERROR",
+     "when": {
+      "variable": "settings_frame",
+      "op": "==",
+      "value": "badly_formed_or_incomplete"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "294e49385de78b3512b7e92fe85bf40257a8acf5c80fdb85a68eaba32b45807f",
+   "source_file": "rfc7540-settings.md",
+   "start_line": 50,
+   "end_line": 52,
+   "text": "A SETTINGS frame with a length other than a multiple of 6 octets MUST\nbe treated as a connection error (Section 5.4.1) of type\nFRAME_SIZE_ERROR.",
+   "constraints": [
+    {
+     "id": "294e49385de78b3512b7e92fe85bf40257a8acf5c80fdb85a68eaba32b45807f:0",
+     "kind": "obligation",
+     "actor": "endpoint",
+     "action": "treat the frame as a connection error of type FRAME_SIZE_ERROR",
+     "when": {
+      "variable": "length_is_multiple_of_6",
+      "op": "==",
+      "value": "false"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "8a01c551c70ca34f93588bea882b680ca0ba8d8c79b7d1cc3b3e18a42e738558",
+   "source_file": "rfc7540-settings.md",
+   "start_line": 54,
+   "end_line": 54,
+   "text": "6.5.1.  SETTINGS Format",
+   "constraints": []
+  },
+  {
+   "hash": "8e0662ef1b492d323806f074453f8b18163b09fa665976fb30a4df1e023c567e",
+   "source_file": "rfc7540-settings.md",
+   "start_line": 56,
+   "end_line": 58,
+   "text": "The payload of a SETTINGS frame consists of zero or more parameters,\neach consisting of an unsigned 16-bit setting identifier and an\nunsigned 32-bit value.",
+   "constraints": []
+  },
+  {
+   "hash": "286085af667ff879f9764a4e6883672fbe47fb96a86bb59456eca75e52768455",
+   "source_file": "rfc7540-settings.md",
+   "start_line": 60,
+   "end_line": 64,
+   "text": " +-------------------------------+\n |       Identifier (16)         |\n +-------------------------------+-------------------------------+\n |                        Value (32)                             |\n +---------------------------------------------------------------+",
+   "constraints": []
+  },
+  {
+   "hash": "5b002e6d45555c05c19b5cd8d8683174563e0af67141e0ba6db0c9bf916426d9",
+   "source_file": "rfc7540-settings.md",
+   "start_line": 66,
+   "end_line": 66,
+   "text": "                      Figure 10: Setting Format",
+   "constraints": []
+  },
+  {
+   "hash": "021050de82301b720baf12f60cfb6cc456f020ebc961f9644f5d6a79a5384435",
+   "source_file": "rfc7540-settings.md",
+   "start_line": 68,
+   "end_line": 68,
+   "text": "6.5.2.  Defined SETTINGS Parameters",
+   "constraints": []
+  },
+  {
+   "hash": "2b9bcaa77d52389c3a5e2ee94b980b2046b5a8ee58de971c1611fad3806f582c",
+   "source_file": "rfc7540-settings.md",
+   "start_line": 70,
+   "end_line": 70,
+   "text": "The following parameters are defined:",
+   "constraints": []
+  },
+  {
+   "hash": "ee18e67995910b1e78e2742b78159294520b7e0423e2bf3acdfb7dc98f7103a8",
+   "source_file": "rfc7540-settings.md",
+   "start_line": 72,
+   "end_line": 78,
+   "text": "SETTINGS_HEADER_TABLE_SIZE (0x1):  Allows the sender to inform the\n   remote endpoint of the maximum size of the header compression\n   table used to decode header blocks, in octets.  The encoder can\n   select any size equal to or less than this value by using\n   signaling specific to the header compression format inside a\n   header block (see [COMPRESSION]).  The initial value is 4,096\n   octets.",
+   "constraints": []
+  },
+  {
+   "hash": "787e07e31761cc219c915e94874dc1e22c39e01ab32ba78144b758845ffddb7a",
+   "source_file": "rfc7540-settings.md",
+   "start_line": 80,
+   "end_line": 85,
+   "text": "SETTINGS_ENABLE_PUSH (0x2):  This setting can be used to disable\n   server push (Section 8.2).  An endpoint MUST NOT send a\n   PUSH_PROMISE frame if it receives this parameter set to a value of\n   0.  An endpoint that has both set this parameter to 0 and had it\n   acknowledged MUST treat the receipt of a PUSH_PROMISE frame as a\n   connection error (Section 5.4.1) of type PROTOCOL_ERROR.",
+   "constraints": [
+    {
+     "id": "787e07e31761cc219c915e94874dc1e22c39e01ab32ba78144b758845ffddb7a:0",
+     "kind": "prohibition",
+     "actor": "endpoint",
+     "action": "send a PUSH_PROMISE frame",
+     "when": {
+      "variable": "SETTINGS_ENABLE_PUSH",
+      "op": "==",
+      "value": "0"
+     }
+    },
+    {
+     "id": "787e07e31761cc219c915e94874dc1e22c39e01ab32ba78144b758845ffddb7a:1",
+     "kind": "obligation",
+     "actor": "endpoint",
+     "action": "treat the receipt of a PUSH_PROMISE frame as a connection error of type PROTOCOL_ERROR",
+     "when_all": [
+      {
+       "variable": "SETTINGS_ENABLE_PUSH",
+       "op": "==",
+       "value": "0"
+      },
+      {
+       "variable": "acknowledged",
+       "op": "==",
+       "value": "true"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hash": "abd28b0bf3a7e4b623e48305ce19541dde1334029fb7363d169ae588df1f9313",
+   "source_file": "rfc7540-settings.md",
+   "start_line": 87,
+   "end_line": 89,
+   "text": "   The initial value is 1, which indicates that server push is\n   permitted.  Any value other than 0 or 1 MUST be treated as a\n   connection error (Section 5.4.1) of type PROTOCOL_ERROR.",
+   "constraints": [
+    {
+     "id": "abd28b0bf3a7e4b623e48305ce19541dde1334029fb7363d169ae588df1f9313:0",
+     "kind": "obligation",
+     "actor": "endpoint",
+     "action": "treat as a connection error",
+     "when": {
+      "variable": "SETTINGS_ENABLE_PUSH",
+      "op": ">",
+      "value": "1"
+     },
+     "mandate": {
+      "attribute": "error_type",
+      "value": "PROTOCOL_ERROR"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "48475cb572423ec0cbdb909af2a4dc02364ab380407f009a820f8980598048d9",
+   "source_file": "rfc7540-settings.md",
+   "start_line": 91,
+   "end_line": 96,
+   "text": "SETTINGS_MAX_CONCURRENT_STREAMS (0x3):  Indicates the maximum number\n   of concurrent streams that the sender will allow.  This limit is\n   directional: it applies to the number of streams that the sender\n   permits the receiver to create.  Initially, there is no limit to\n   this value.  It is recommended that this value be no smaller than\n   100, so as to not unnecessarily limit parallelism.",
+   "constraints": [
+    {
+     "id": "48475cb572423ec0cbdb909af2a4dc02364ab380407f009a820f8980598048d9:0",
+     "kind": "domain",
+     "bound": {
+      "var": "SETTINGS_MAX_CONCURRENT_STREAMS",
+      "op": ">=",
+      "value": "100"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "5a9a7738faef938fbb1e5618fb98194f3f5e5348927b71875e4510bc6fc232c4",
+   "source_file": "rfc7540-settings.md",
+   "start_line": 98,
+   "end_line": 100,
+   "text": "   A value of 0 for SETTINGS_MAX_CONCURRENT_STREAMS SHOULD NOT be\n   treated as special by endpoints.  A zero value does prevent the\n   creation of new streams; however, this can also happen for any",
+   "constraints": [
+    {
+     "id": "5a9a7738faef938fbb1e5618fb98194f3f5e5348927b71875e4510bc6fc232c4:0",
+     "kind": "prohibition",
+     "actor": "endpoints",
+     "action": "treat as special",
+     "when": {
+      "variable": "SETTINGS_MAX_CONCURRENT_STREAMS",
+      "op": "==",
+      "value": "0"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "4bd1fcbaa42128f857d8717317c9646e549d203dd61d04e14e6b845e17d18e79",
+   "source_file": "rfc7540-settings.md",
+   "start_line": 102,
+   "end_line": 104,
+   "text": "   limit that is exhausted with active streams.  Servers SHOULD only\n   set a zero value for short durations; if a server does not wish to\n   accept requests, closing the connection is more appropriate.",
+   "constraints": [
+    {
+     "id": "4bd1fcbaa42128f857d8717317c9646e549d203dd61d04e14e6b845e17d18e79:0",
+     "kind": "obligation",
+     "actor": "servers",
+     "action": "set a zero value only for short durations"
+    }
+   ]
+  },
+  {
+   "hash": "c648bc340831c9521a560a405d1c0425dae3340d136d44577d9309c726464a1b",
+   "source_file": "rfc7540-settings.md",
+   "start_line": 106,
+   "end_line": 108,
+   "text": "SETTINGS_INITIAL_WINDOW_SIZE (0x4):  Indicates the sender's initial\n   window size (in octets) for stream-level flow control.  The\n   initial value is 2^16-1 (65,535) octets.",
+   "constraints": []
+  },
+  {
+   "hash": "794e3d49309ffcb3e9df56a5bac69f08fcdf00a74a93448557c41d121e612154",
+   "source_file": "rfc7540-settings.md",
+   "start_line": 110,
+   "end_line": 111,
+   "text": "   This setting affects the window size of all streams (see\n   Section 6.9.2).",
+   "constraints": []
+  },
+  {
+   "hash": "85a0660abe3e4c50d080dfa6fd7d0db3dcb40240746a06968bb8cbfccc5253c8",
+   "source_file": "rfc7540-settings.md",
+   "start_line": 113,
+   "end_line": 115,
+   "text": "   Values above the maximum flow-control window size of 2^31-1 MUST\n   be treated as a connection error (Section 5.4.1) of type\n   FLOW_CONTROL_ERROR.",
+   "constraints": [
+    {
+     "id": "85a0660abe3e4c50d080dfa6fd7d0db3dcb40240746a06968bb8cbfccc5253c8:0",
+     "kind": "domain",
+     "bound": {
+      "var": "SETTINGS_INITIAL_WINDOW_SIZE",
+      "op": "<=",
+      "value": "2147483647"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "3d0fad22407e64221d88ab213942d99311ad0febf62dbc183fc965352b01957e",
+   "source_file": "rfc7540-settings.md",
+   "start_line": 117,
+   "end_line": 118,
+   "text": "SETTINGS_MAX_FRAME_SIZE (0x5):  Indicates the size of the largest\n   frame payload that the sender is willing to receive, in octets.",
+   "constraints": []
+  },
+  {
+   "hash": "01ce4a7b86a6d12369f8e60c2a41ffe61c04637d41a47743f0702f4fad7ce506",
+   "source_file": "rfc7540-settings.md",
+   "start_line": 120,
+   "end_line": 124,
+   "text": "   The initial value is 2^14 (16,384) octets.  The value advertised\n   by an endpoint MUST be between this initial value and the maximum\n   allowed frame size (2^24-1 or 16,777,215 octets), inclusive.\n   Values outside this range MUST be treated as a connection error\n   (Section 5.4.1) of type PROTOCOL_ERROR.",
+   "constraints": [
+    {
+     "id": "01ce4a7b86a6d12369f8e60c2a41ffe61c04637d41a47743f0702f4fad7ce506:0",
+     "kind": "domain",
+     "bound": {
+      "var": "SETTINGS_MAX_FRAME_SIZE",
+      "op": ">=",
+      "value": "16384"
+     }
+    },
+    {
+     "id": "01ce4a7b86a6d12369f8e60c2a41ffe61c04637d41a47743f0702f4fad7ce506:1",
+     "kind": "domain",
+     "bound": {
+      "var": "SETTINGS_MAX_FRAME_SIZE",
+      "op": "<=",
+      "value": "16777215"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "544003ab6e14671424ff5ce6f45cb7466ee597f975b523ba0af131db15a1436c",
+   "source_file": "rfc7540-settings.md",
+   "start_line": 126,
+   "end_line": 131,
+   "text": "SETTINGS_MAX_HEADER_LIST_SIZE (0x6):  This advisory setting informs a\n   peer of the maximum size of header list that the sender is\n   prepared to accept, in octets.  The value is based on the\n   uncompressed size of header fields, including the length of the\n   name and value in octets plus an overhead of 32 octets for each\n   header field.",
+   "constraints": []
+  },
+  {
+   "hash": "9227fe36f44386e4d76161fc0b7a41ee9dd0f7a4d433a460c04e7ed3d20c9377",
+   "source_file": "rfc7540-settings.md",
+   "start_line": 133,
+   "end_line": 134,
+   "text": "   For any given request, a lower limit than what is advertised MAY\n   be enforced.  The initial value of this setting is unlimited.",
+   "constraints": [
+    {
+     "id": "9227fe36f44386e4d76161fc0b7a41ee9dd0f7a4d433a460c04e7ed3d20c9377:0",
+     "kind": "permission",
+     "actor": "endpoint",
+     "action": "enforce a lower limit than advertised"
+    }
+   ]
+  },
+  {
+   "hash": "c7c029d0552c98fb4123524d520aaf63bb4adbec90dc05fe2bb6d4196f6d93f6",
+   "source_file": "rfc7540-settings.md",
+   "start_line": 136,
+   "end_line": 137,
+   "text": "An endpoint that receives a SETTINGS frame with any unknown or\nunsupported identifier MUST ignore that setting.",
+   "constraints": [
+    {
+     "id": "c7c029d0552c98fb4123524d520aaf63bb4adbec90dc05fe2bb6d4196f6d93f6:0",
+     "kind": "obligation",
+     "actor": "endpoint",
+     "action": "ignore that setting",
+     "when": {
+      "variable": "setting_identifier",
+      "op": "==",
+      "value": "unknown"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "34d7dbf7186dd337c5c76d20ec37326dfddd3523b95c854ce2822bea430b86b7",
+   "source_file": "rfc7540-settings.md",
+   "start_line": 139,
+   "end_line": 139,
+   "text": "6.5.3.  Settings Synchronization",
+   "constraints": []
+  },
+  {
+   "hash": "f319dc8e97f944f71f68c96dcfcdd58b81d73dfa43aef082770e685f16cfcce3",
+   "source_file": "rfc7540-settings.md",
+   "start_line": 141,
+   "end_line": 145,
+   "text": "Most values in SETTINGS benefit from or require an understanding of\nwhen the peer has received and applied the changed parameter values.\nIn order to provide such synchronization timepoints, the recipient of\na SETTINGS frame in which the ACK flag is not set MUST apply the\nupdated parameters as soon as possible upon receipt.",
+   "constraints": [
+    {
+     "id": "f319dc8e97f944f71f68c96dcfcdd58b81d73dfa43aef082770e685f16cfcce3:0",
+     "kind": "timing",
+     "actor": "recipient",
+     "action": "apply the updated parameters as soon as possible upon receipt",
+     "when": {
+      "variable": "ACK_flag",
+      "op": "==",
+      "value": "not set"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "a3d41380f4f012f051bc2dede3eedaaced2728cf3734626926ec510090b16d57",
+   "source_file": "rfc7540-settings.md",
+   "start_line": 147,
+   "end_line": 149,
+   "text": "The values in the SETTINGS frame MUST be processed in the order they\nappear, with no other frame processing between values.  Unsupported\nparameters MUST be ignored.  Once all values have been processed, the",
+   "constraints": [
+    {
+     "id": "a3d41380f4f012f051bc2dede3eedaaced2728cf3734626926ec510090b16d57:0",
+     "kind": "obligation",
+     "actor": "recipient",
+     "action": "process the values in the order they appear"
+    },
+    {
+     "id": "a3d41380f4f012f051bc2dede3eedaaced2728cf3734626926ec510090b16d57:1",
+     "kind": "obligation",
+     "actor": "recipient",
+     "action": "ignore unsupported parameters"
+    }
+   ]
+  },
+  {
+   "hash": "de3f07d5411369bc4ac1f19d98d92cad571d541f9354a71662fb18dcfcaddfe2",
+   "source_file": "rfc7540-settings.md",
+   "start_line": 151,
+   "end_line": 154,
+   "text": "recipient MUST immediately emit a SETTINGS frame with the ACK flag\nset.  Upon receiving a SETTINGS frame with the ACK flag set, the\nsender of the altered parameters can rely on the setting having been\napplied.",
+   "constraints": [
+    {
+     "id": "de3f07d5411369bc4ac1f19d98d92cad571d541f9354a71662fb18dcfcaddfe2:0",
+     "kind": "timing",
+     "actor": "recipient",
+     "action": "immediately emit a SETTINGS frame with the ACK flag set"
+    }
+   ]
+  },
+  {
+   "hash": "23bd0638a1c6ac4f9bda758045d127d90ab20b5bc2addd804d8b87c43f1c968c",
+   "source_file": "rfc7540-settings.md",
+   "start_line": 156,
+   "end_line": 158,
+   "text": "If the sender of a SETTINGS frame does not receive an acknowledgement\nwithin a reasonable amount of time, it MAY issue a connection error\n(Section 5.4.1) of type SETTINGS_TIMEOUT.",
+   "constraints": [
+    {
+     "id": "23bd0638a1c6ac4f9bda758045d127d90ab20b5bc2addd804d8b87c43f1c968c:0",
+     "kind": "permission",
+     "actor": "sender",
+     "action": "issue a connection error of type SETTINGS_TIMEOUT",
+     "when": {
+      "variable": "acknowledgement_received",
+      "op": "==",
+      "value": "false"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "063e9c4cfada570b7e86b18ae1ee8c72d8db6e046e4efaed493ea0bcd9619cec",
+   "source_file": "rfc7540-settings.md",
+   "start_line": 160,
+   "end_line": 160,
+   "text": "6.6.  PUSH_PROMISE",
+   "constraints": []
+  }
+ ]
+}

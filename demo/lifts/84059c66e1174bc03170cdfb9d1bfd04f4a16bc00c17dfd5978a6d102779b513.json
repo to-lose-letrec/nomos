@@ -1,0 +1,38 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "84059c66e1174bc03170cdfb9d1bfd04f4a16bc00c17dfd5978a6d102779b513",
+ "start_line": 458,
+ "end_line": 475,
+ "text": "   To deal with token capture and replay, the following recommendations\n   are made: First, the lifetime of the token MUST be limited; one means\n   of achieving this is by putting a validity time field inside the\n   protected part of the token.  Note that using short-lived (one hour\n   or less) tokens reduces the impact of them being leaked.  Second,\n   confidentiality protection of the exchanges between the client and\n   the authorization server and between the client and the resource\n   server MUST be applied.  As a consequence, no eavesdropper along the\n   communication path is able to observe the token exchange.\n   Consequently, such an on-path adversary cannot replay the token.\n   Furthermore, when presenting the token to a resource server, the\n   client MUST verify the identity of that resource server, as per\n   Section 3.1 of \"HTTP Over TLS\" [RFC2818].  Note that the client MUST\n   validate the TLS certificate chain when making these requests to\n   protected resources.  Presenting the token to an unauthenticated and\n   unauthorized resource server or failing to validate the certificate\n   chain will allow adversaries to steal the token and gain unauthorized\n   access to protected resources.",
+ "constraints": [
+  {
+   "kind": "obligation",
+   "actor": "lifetime of the token",
+   "action": "be limited",
+   "id": "84059c66e1174bc03170cdfb9d1bfd04f4a16bc00c17dfd5978a6d102779b513:0"
+  },
+  {
+   "kind": "obligation",
+   "actor": "confidentiality protection",
+   "action": "be applied to the exchanges between the client and the authorization server and between the client and the resource server",
+   "id": "84059c66e1174bc03170cdfb9d1bfd04f4a16bc00c17dfd5978a6d102779b513:1"
+  },
+  {
+   "kind": "obligation",
+   "actor": "client",
+   "action": "verify the identity of that resource server",
+   "when": {
+    "variable": "presenting_token_to_resource_server",
+    "op": "==",
+    "value": "true"
+   },
+   "id": "84059c66e1174bc03170cdfb9d1bfd04f4a16bc00c17dfd5978a6d102779b513:2"
+  },
+  {
+   "kind": "obligation",
+   "actor": "client",
+   "action": "validate the TLS certificate chain when making these requests to protected resources",
+   "id": "84059c66e1174bc03170cdfb9d1bfd04f4a16bc00c17dfd5978a6d102779b513:3"
+  }
+ ]
+}

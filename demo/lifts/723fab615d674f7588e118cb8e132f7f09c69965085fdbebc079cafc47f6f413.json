@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "723fab615d674f7588e118cb8e132f7f09c69965085fdbebc079cafc47f6f413",
+ "start_line": 375,
+ "end_line": 381,
+ "text": "   Token manufacture/modification:  An attacker may generate a bogus\n      token or modify the token contents (such as the authentication or\n      attribute statements) of an existing token, causing the resource\n      server to grant inappropriate access to the client.  For example,\n      an attacker may modify the token to extend the validity period; a\n      malicious client may modify the assertion to gain access to\n      information that they should not be able to view.",
+ "constraints": []
+}

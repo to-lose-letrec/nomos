@@ -1,0 +1,1 @@
+{"source_file":"testdata/ood-traffic-control.md","hash":"731529a4c364985b0cb358eceac975bcad6fff5cae5dbdc939995e4d76e1fb8a","start_line":23,"end_line":23,"text":"The controller shall log every phase change.","constraints":[{"kind":"obligation","actor":"controller","action":"log phase change","id":"731529a4c364985b0cb358eceac975bcad6fff5cae5dbdc939995e4d76e1fb8a:0"}]}

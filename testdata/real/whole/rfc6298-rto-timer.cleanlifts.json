@@ -1,0 +1,539 @@
+{
+ "schema_version": "v1",
+ "source_file": "rfc6298-rto-timer.md",
+ "paragraphs": [
+  {
+   "hash": "fb266ad1269045e8e073b95b92314702f71da45f7f73346bd51aff875d9ecb32",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 3,
+   "end_line": 3,
+   "text": "2.  The Basic Algorithm",
+   "constraints": []
+  },
+  {
+   "hash": "0be8de7ee5fa65f6c660f61fc0ed6ebd3619879ab403b3cb69c324d1a58712f5",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 5,
+   "end_line": 8,
+   "text": "To compute the current RTO, a TCP sender maintains two state\nvariables, SRTT (smoothed round-trip time) and RTTVAR (round-trip\ntime variation).  In addition, we assume a clock granularity of G\nseconds.",
+   "constraints": []
+  },
+  {
+   "hash": "672b136b04a329fee07501f9181d3669a3cfac9f5912dcb80f5a4cb0900af32e",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 10,
+   "end_line": 11,
+   "text": "The rules governing the computation of SRTT, RTTVAR, and RTO are as\nfollows:",
+   "constraints": []
+  },
+  {
+   "hash": "57c16c2e6433ecb9195c0c26eb90787aa6560e09b4a081cedabf11716b4251fe",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 13,
+   "end_line": 16,
+   "text": "(2.1) Until a round-trip time (RTT) measurement has been made for a\n      segment sent between the sender and receiver, the sender SHOULD\n      set RTO <- 1 second, though the \"backing off\" on repeated\n      retransmission discussed in (5.5) still applies.",
+   "constraints": [
+    {
+     "id": "57c16c2e6433ecb9195c0c26eb90787aa6560e09b4a081cedabf11716b4251fe:0",
+     "kind": "obligation",
+     "actor": "sender",
+     "action": "set RTO to 1 second",
+     "when": {
+      "variable": "rtt_measurement_made",
+      "op": "==",
+      "value": "false"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "ffd64762396550474a35ef3f9704a8169864df6cb9df4224accd1d5c5b1d8827",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 18,
+   "end_line": 22,
+   "text": "      Note that the previous version of this document used an initial\n      RTO of 3 seconds [PA00].  A TCP implementation MAY still use\n      this value (or any other value > 1 second).  This change in the\n      lower bound on the initial RTO is discussed in further detail\n      in Appendix A.",
+   "constraints": [
+    {
+     "id": "ffd64762396550474a35ef3f9704a8169864df6cb9df4224accd1d5c5b1d8827:0",
+     "kind": "permission",
+     "actor": "TCP implementation",
+     "action": "use an initial RTO of 3 seconds (or any other value > 1 second)"
+    }
+   ]
+  },
+  {
+   "hash": "fd8af524f003214f5d8bafa10c30259c46a2eff85b5d0a71d647b76b30e70134",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 24,
+   "end_line": 24,
+   "text": "(2.2) When the first RTT measurement R is made, the host MUST set",
+   "constraints": [
+    {
+     "id": "fd8af524f003214f5d8bafa10c30259c46a2eff85b5d0a71d647b76b30e70134:0",
+     "kind": "obligation",
+     "actor": "host",
+     "action": "set SRTT, RTTVAR, and RTO",
+     "when": {
+      "variable": "first_rtt_measurement_made",
+      "op": "==",
+      "value": "true"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "9eb2b3e52875be70e19d8ed69cb9b367eab10af8d4678d0bc162f32d09e99e35",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 26,
+   "end_line": 28,
+   "text": "         SRTT <- R\n         RTTVAR <- R/2\n         RTO <- SRTT + max (G, K*RTTVAR)",
+   "constraints": []
+  },
+  {
+   "hash": "aa6672ec40e127c4bfb18f12e8fa56f7d0d480b3336261d1259a0ba1eb8a16f6",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 30,
+   "end_line": 30,
+   "text": "      where K = 4.",
+   "constraints": []
+  },
+  {
+   "hash": "f9e3b69d38c7cd1f8a2c720384ec08bcc7551de85a4911b2dea704f036340406",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 32,
+   "end_line": 32,
+   "text": "(2.3) When a subsequent RTT measurement R' is made, a host MUST set",
+   "constraints": [
+    {
+     "id": "f9e3b69d38c7cd1f8a2c720384ec08bcc7551de85a4911b2dea704f036340406:0",
+     "kind": "obligation",
+     "actor": "host",
+     "action": "set RTTVAR and SRTT",
+     "when": {
+      "variable": "subsequent_rtt_measurement_made",
+      "op": "==",
+      "value": "true"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "452d0e1a86a7ee0860cfad47366a7399b99868054b5660c0e6832baa6a33809a",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 34,
+   "end_line": 35,
+   "text": "         RTTVAR <- (1 - beta) * RTTVAR + beta * |SRTT - R'|\n         SRTT <- (1 - alpha) * SRTT + alpha * R'",
+   "constraints": []
+  },
+  {
+   "hash": "9f0bd1a16590936cc57eb93ebd41674b0c71490fac7489237ae482300ead3838",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 37,
+   "end_line": 40,
+   "text": "      The value of SRTT used in the update to RTTVAR is its value\n      before updating SRTT itself using the second assignment.  That\n      is, updating RTTVAR and SRTT MUST be computed in the above\n      order.",
+   "constraints": [
+    {
+     "id": "9f0bd1a16590936cc57eb93ebd41674b0c71490fac7489237ae482300ead3838:0",
+     "kind": "obligation",
+     "actor": "host",
+     "action": "compute the update of RTTVAR and SRTT in the specified order (RTTVAR before SRTT)"
+    }
+   ]
+  },
+  {
+   "hash": "47f2d2d817dfbe7d4f1c428ae26dabb86b4ce38849a0ef9724d133d0343d868d",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 42,
+   "end_line": 43,
+   "text": "      The above SHOULD be computed using alpha=1/8 and beta=1/4 (as\n      suggested in [JK88]).",
+   "constraints": [
+    {
+     "id": "47f2d2d817dfbe7d4f1c428ae26dabb86b4ce38849a0ef9724d133d0343d868d:0",
+     "kind": "obligation",
+     "actor": "host",
+     "action": "compute the above using alpha=1/8 and beta=1/4"
+    }
+   ]
+  },
+  {
+   "hash": "2d81f9ed30f602c4c3d3020f49d43efcef706125d5c46366c63400d8a4ca79fd",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 45,
+   "end_line": 46,
+   "text": "      After the computation, a host MUST update\n      RTO <- SRTT + max (G, K*RTTVAR)",
+   "constraints": [
+    {
+     "id": "2d81f9ed30f602c4c3d3020f49d43efcef706125d5c46366c63400d8a4ca79fd:0",
+     "kind": "obligation",
+     "actor": "host",
+     "action": "update RTO to SRTT + max(G, K*RTTVAR)"
+    }
+   ]
+  },
+  {
+   "hash": "06da32a992586f52bc9b590441640d3795717f996b220b92c56df178a5e5d78f",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 48,
+   "end_line": 49,
+   "text": "(2.4) Whenever RTO is computed, if it is less than 1 second, then the\n      RTO SHOULD be rounded up to 1 second.",
+   "constraints": [
+    {
+     "id": "06da32a992586f52bc9b590441640d3795717f996b220b92c56df178a5e5d78f:0",
+     "kind": "domain",
+     "bound": {
+      "var": "rto",
+      "op": ">=",
+      "value": "1"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "0635770dd426a2a3c123252a4f392690e98406ae4e0bdd450bf6ddf960bc4384",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 51,
+   "end_line": 56,
+   "text": "      Traditionally, TCP implementations use coarse grain clocks to\n      measure the RTT and trigger the RTO, which imposes a large\n      minimum value on the RTO.  Research suggests that a large\n      minimum RTO is needed to keep TCP conservative and avoid\n      spurious retransmissions [AP99].  Therefore, this specification\n      requires a large minimum RTO as a conservative approach, while",
+   "constraints": []
+  },
+  {
+   "hash": "a5c6849ad730df90e5d5cc2b670b8cf980303bc345825aff47d8ca7fa2a48d85",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 58,
+   "end_line": 60,
+   "text": "      at the same time acknowledging that at some future point,\n      research may show that a smaller minimum RTO is acceptable or\n      superior.",
+   "constraints": []
+  },
+  {
+   "hash": "1691f1abd0edbd8526552cee97e86212761c5e0c67c1c84544a15903bd0484ff",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 62,
+   "end_line": 63,
+   "text": "(2.5) A maximum value MAY be placed on RTO provided it is at least 60\n      seconds.",
+   "constraints": [
+    {
+     "id": "1691f1abd0edbd8526552cee97e86212761c5e0c67c1c84544a15903bd0484ff:0",
+     "kind": "permission",
+     "actor": "TCP implementation",
+     "action": "place a maximum value on RTO, provided it is at least 60 seconds"
+    }
+   ]
+  },
+  {
+   "hash": "79b79c6a8a31e66a18134363bd4d2d35cf5bfd480e3987e0dd139354424fe914",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 65,
+   "end_line": 65,
+   "text": "3.  Taking RTT Samples",
+   "constraints": []
+  },
+  {
+   "hash": "d00d791877fb27466d32dbd74b24e914b5b66a805551cdbd3e23ea823a5bc8c6",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 67,
+   "end_line": 74,
+   "text": "TCP MUST use Karn's algorithm [KP87] for taking RTT samples.  That\nis, RTT samples MUST NOT be made using segments that were\nretransmitted (and thus for which it is ambiguous whether the reply\nwas for the first instance of the packet or a later instance).  The\nonly case when TCP can safely take RTT samples from retransmitted\nsegments is when the TCP timestamp option [JBB92] is employed, since\nthe timestamp option removes the ambiguity regarding which instance\nof the data segment triggered the acknowledgment.",
+   "constraints": [
+    {
+     "id": "d00d791877fb27466d32dbd74b24e914b5b66a805551cdbd3e23ea823a5bc8c6:0",
+     "kind": "obligation",
+     "actor": "TCP",
+     "action": "use Karn's algorithm for taking RTT samples"
+    },
+    {
+     "id": "d00d791877fb27466d32dbd74b24e914b5b66a805551cdbd3e23ea823a5bc8c6:1",
+     "kind": "prohibition",
+     "actor": "TCP",
+     "action": "make RTT samples using segments that were retransmitted",
+     "when": {
+      "variable": "timestamp_option_employed",
+      "op": "==",
+      "value": "false"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "0b2fd673a928213c9496140978ec7507c5acbc1fcc19f028b32fd00a88aa355d",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 76,
+   "end_line": 83,
+   "text": "Traditionally, TCP implementations have taken one RTT measurement at\na time (typically, once per RTT).  However, when using the timestamp\noption, each ACK can be used as an RTT sample.  RFC 1323 [JBB92]\nsuggests that TCP connections utilizing large congestion windows\nshould take many RTT samples per window of data to avoid aliasing\neffects in the estimated RTT.  A TCP implementation MUST take at\nleast one RTT measurement per RTT (unless that is not possible per\nKarn's algorithm).",
+   "constraints": [
+    {
+     "id": "0b2fd673a928213c9496140978ec7507c5acbc1fcc19f028b32fd00a88aa355d:0",
+     "kind": "obligation",
+     "actor": "TCP implementation",
+     "action": "take at least one RTT measurement per RTT"
+    }
+   ]
+  },
+  {
+   "hash": "04f0556549795c0f9700e2545e8bef547bdab31870a62a19d1a310637c461b23",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 85,
+   "end_line": 90,
+   "text": "For fairly modest congestion window sizes, research suggests that\ntiming each segment does not lead to a better RTT estimator [AP99].\nAdditionally, when multiple samples are taken per RTT, the alpha and\nbeta defined in Section 2 may keep an inadequate RTT history.  A\nmethod for changing these constants is currently an open research\nquestion.",
+   "constraints": []
+  },
+  {
+   "hash": "ae2e4cd3a3c3249f4bec2b9dc370b67cdaeac24c108be72a11047ad6902dc51f",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 92,
+   "end_line": 92,
+   "text": "4.  Clock Granularity",
+   "constraints": []
+  },
+  {
+   "hash": "d5c861e2e2e190db0cf28ed597760f9e02b1f6284150ae0abaccb3c1c1bbe268",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 94,
+   "end_line": 98,
+   "text": "There is no requirement for the clock granularity G used for\ncomputing RTT measurements and the different state variables.\nHowever, if the K*RTTVAR term in the RTO calculation equals zero, the\nvariance term MUST be rounded to G seconds (i.e., use the equation\ngiven in step 2.3).",
+   "constraints": [
+    {
+     "id": "d5c861e2e2e190db0cf28ed597760f9e02b1f6284150ae0abaccb3c1c1bbe268:0",
+     "kind": "obligation",
+     "actor": "implementation",
+     "action": "round the variance term to G seconds",
+     "when": {
+      "variable": "k*rttvar",
+      "op": "==",
+      "value": "0"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "62728a76e7def19d4e17bdbb0e85ea87aebda4749ae808f3d02332c84ec4c77b",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 100,
+   "end_line": 100,
+   "text": "    RTO <- SRTT + max (G, K*RTTVAR)",
+   "constraints": []
+  },
+  {
+   "hash": "9a2e8e41a45cba5c36ff3bbf6afeffd6c9551acbcb3ca589524d1360b4839745",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 102,
+   "end_line": 103,
+   "text": "Experience has shown that finer clock granularities (<= 100 msec)\nperform somewhat better than coarser granularities.",
+   "constraints": []
+  },
+  {
+   "hash": "31be5a5df494f514ba5d0d6fd85145a5d4977d569114379814c02f183f01fd5c",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 105,
+   "end_line": 107,
+   "text": "Note that [Jac88] outlines several clever tricks that can be used to\nobtain better precision from coarse granularity timers.  These\nchanges are widely implemented in current TCP implementations.",
+   "constraints": []
+  },
+  {
+   "hash": "f7207e071ddac52e3ecaeab77b03656bfb9753047edbb7743ca2727b470639a2",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 109,
+   "end_line": 109,
+   "text": "5.  Managing the RTO Timer",
+   "constraints": []
+  },
+  {
+   "hash": "5a6ce62fc4898cbb1c0780dfd933872e2bb39cc59333aa448a5d30f38bddacd6",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 111,
+   "end_line": 113,
+   "text": "An implementation MUST manage the retransmission timer(s) in such a\nway that a segment is never retransmitted too early, i.e., less than\none RTO after the previous transmission of that segment.",
+   "constraints": [
+    {
+     "id": "5a6ce62fc4898cbb1c0780dfd933872e2bb39cc59333aa448a5d30f38bddacd6:0",
+     "kind": "timing",
+     "actor": "implementation",
+     "action": "retransmit a segment",
+     "timing": {
+      "bound": "after",
+      "trigger": "previous transmission of that segment"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "5a0e8ba6b8c18c596b363fe0f918161b9431be63dc836c0cd298babb8526381b",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 115,
+   "end_line": 116,
+   "text": "The following is the RECOMMENDED algorithm for managing the\nretransmission timer:",
+   "constraints": []
+  },
+  {
+   "hash": "29a68eb3a956b5bd697f45b2119bf9705a9ce32e32bcd8137f0526842ef60415",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 118,
+   "end_line": 121,
+   "text": "(5.1) Every time a packet containing data is sent (including a\n      retransmission), if the timer is not running, start it running\n      so that it will expire after RTO seconds (for the current value\n      of RTO).",
+   "constraints": [
+    {
+     "id": "29a68eb3a956b5bd697f45b2119bf9705a9ce32e32bcd8137f0526842ef60415:0",
+     "kind": "obligation",
+     "actor": "implementation",
+     "action": "start the timer running so that it will expire after RTO seconds",
+     "when": {
+      "variable": "timer running",
+      "op": "==",
+      "value": "false"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "d4c021bf725d3fd14e1be1c30e99201d7ab21d5203bb15f9c260486e55daa071",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 123,
+   "end_line": 124,
+   "text": "(5.2) When all outstanding data has been acknowledged, turn off the\n      retransmission timer.",
+   "constraints": [
+    {
+     "id": "d4c021bf725d3fd14e1be1c30e99201d7ab21d5203bb15f9c260486e55daa071:0",
+     "kind": "obligation",
+     "actor": "implementation",
+     "action": "turn off the retransmission timer",
+     "when": {
+      "variable": "all outstanding data acknowledged",
+      "op": "==",
+      "value": "true"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "32a7e9bf7586057d9c6b1d22ba427cf6d410bebb5fd85ea7f8b1483be2342c84",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 126,
+   "end_line": 128,
+   "text": "(5.3) When an ACK is received that acknowledges new data, restart the\n      retransmission timer so that it will expire after RTO seconds\n      (for the current value of RTO).",
+   "constraints": [
+    {
+     "id": "32a7e9bf7586057d9c6b1d22ba427cf6d410bebb5fd85ea7f8b1483be2342c84:0",
+     "kind": "obligation",
+     "actor": "implementation",
+     "action": "restart the retransmission timer so that it will expire after RTO seconds",
+     "when": {
+      "variable": "ack acknowledges new data",
+      "op": "==",
+      "value": "true"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "52f92d7961fb0a47c3902dcea8ff084e26452c4a2b49ceb92d22adedfb83240b",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 130,
+   "end_line": 130,
+   "text": "When the retransmission timer expires, do the following:",
+   "constraints": []
+  },
+  {
+   "hash": "d0b69d4425d6f8335010949b21eaaf890cf6a278744e0681b2599d3ff4f012e3",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 132,
+   "end_line": 133,
+   "text": "(5.4) Retransmit the earliest segment that has not been acknowledged\n      by the TCP receiver.",
+   "constraints": [
+    {
+     "id": "d0b69d4425d6f8335010949b21eaaf890cf6a278744e0681b2599d3ff4f012e3:0",
+     "kind": "timing",
+     "actor": "implementation",
+     "action": "retransmit the earliest segment that has not been acknowledged by the TCP receiver",
+     "timing": {
+      "bound": "after",
+      "trigger": "retransmission timer expires"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "945675c0c820cb2b4ed0aac11064514a3d0786a0670ece19ca26ff3fde6f6435",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 135,
+   "end_line": 137,
+   "text": "(5.5) The host MUST set RTO <- RTO * 2 (\"back off the timer\").  The\n      maximum value discussed in (2.5) above may be used to provide\n      an upper bound to this doubling operation.",
+   "constraints": [
+    {
+     "id": "945675c0c820cb2b4ed0aac11064514a3d0786a0670ece19ca26ff3fde6f6435:0",
+     "kind": "obligation",
+     "actor": "host",
+     "action": "set RTO <- RTO * 2 (back off the timer)"
+    },
+    {
+     "id": "945675c0c820cb2b4ed0aac11064514a3d0786a0670ece19ca26ff3fde6f6435:1",
+     "kind": "permission",
+     "actor": "host",
+     "action": "use the maximum value to provide an upper bound to the doubling operation"
+    }
+   ]
+  },
+  {
+   "hash": "408228b57b0d145655b11af7d5b3da7232bc714fa360bb385e63f0334c7559ef",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 139,
+   "end_line": 141,
+   "text": "(5.6) Start the retransmission timer, such that it expires after RTO\n      seconds (for the value of RTO after the doubling operation\n      outlined in 5.5).",
+   "constraints": [
+    {
+     "id": "408228b57b0d145655b11af7d5b3da7232bc714fa360bb385e63f0334c7559ef:0",
+     "kind": "obligation",
+     "actor": "implementation",
+     "action": "start the retransmission timer such that it expires after RTO seconds"
+    }
+   ]
+  },
+  {
+   "hash": "1bbfa534ec79356f03147675e1143c944ddd4c2131a86b12763cb46197fbd169",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 143,
+   "end_line": 146,
+   "text": "(5.7) If the timer expires awaiting the ACK of a SYN segment and the\n      TCP implementation is using an RTO less than 3 seconds, the RTO\n      MUST be re-initialized to 3 seconds when data transmission\n      begins (i.e., after the three-way handshake completes).",
+   "constraints": [
+    {
+     "id": "1bbfa534ec79356f03147675e1143c944ddd4c2131a86b12763cb46197fbd169:0",
+     "kind": "domain",
+     "bound": {
+      "var": "rto",
+      "op": ">=",
+      "value": "3"
+     }
+    }
+   ]
+  },
+  {
+   "hash": "e2e0ea0bdb76c284e4988fb39e8d52abf9fe665d36a1894e43ceb3285a610580",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 148,
+   "end_line": 149,
+   "text": "      This represents a change from the previous version of this\n      document [PA00] and is discussed in Appendix A.",
+   "constraints": []
+  },
+  {
+   "hash": "b2a9d1cbcaf3aaf73f1e49114ef62d23796ec5496e2f45ff9447f984325646b0",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 151,
+   "end_line": 156,
+   "text": "Note that after retransmitting, once a new RTT measurement is\nobtained (which can only happen when new data has been sent and\nacknowledged), the computations outlined in Section 2 are performed,\nincluding the computation of RTO, which may result in \"collapsing\"\nRTO back down after it has been subject to exponential back off (rule\n5.5).",
+   "constraints": []
+  },
+  {
+   "hash": "28855dadcd4c5074e2bbd05fd9a7a9b0cd9c6b7f5b9def49c5266cb76e4f8d0f",
+   "source_file": "rfc6298-rto-timer.md",
+   "start_line": 158,
+   "end_line": 162,
+   "text": "Note that a TCP implementation MAY clear SRTT and RTTVAR after\nbacking off the timer multiple times as it is likely that the current\nSRTT and RTTVAR are bogus in this situation.  Once SRTT and RTTVAR\nare cleared, they should be initialized with the next RTT sample\ntaken per (2.2) rather than using (2.3).",
+   "constraints": [
+    {
+     "id": "28855dadcd4c5074e2bbd05fd9a7a9b0cd9c6b7f5b9def49c5266cb76e4f8d0f:0",
+     "kind": "permission",
+     "actor": "implementation",
+     "action": "clear SRTT and RTTVAR after backing off the timer multiple times"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "a4a38432fecfb069aaa548516df8b6cab80aa838331b410ca529023c2c117202",
+ "start_line": 97,
+ "end_line": 100,
+ "text": "   The abstract OAuth 2.0 flow illustrated in Figure 1 describes the\n   interaction between the client, resource owner, authorization server,\n   and resource server (described in [RFC6749]).  The following two\n   steps are specified within this document:",
+ "constraints": []
+}

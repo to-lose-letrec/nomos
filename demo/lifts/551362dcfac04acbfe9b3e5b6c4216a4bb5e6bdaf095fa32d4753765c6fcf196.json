@@ -1,0 +1,26 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "551362dcfac04acbfe9b3e5b6c4216a4bb5e6bdaf095fa32d4753765c6fcf196",
+ "start_line": 435,
+ "end_line": 441,
+ "text": "   disclosure via the communication channel.  For those cases where the\n   client is prevented from observing the contents of the token, token\n   encryption MUST be applied in addition to the usage of TLS\n   protection.  As a further defense against token disclosure, the\n   client MUST validate the TLS certificate chain when making requests\n   to protected resources, including checking the Certificate Revocation\n   List (CRL) [RFC5280].",
+ "constraints": [
+  {
+   "kind": "obligation",
+   "actor": "token encryption",
+   "action": "be applied in addition to the usage of TLS protection",
+   "when": {
+    "variable": "client_can_observe_token",
+    "op": "==",
+    "value": "false"
+   },
+   "id": "551362dcfac04acbfe9b3e5b6c4216a4bb5e6bdaf095fa32d4753765c6fcf196:0"
+  },
+  {
+   "kind": "obligation",
+   "actor": "client",
+   "action": "validate the TLS certificate chain when making requests to protected resources",
+   "id": "551362dcfac04acbfe9b3e5b6c4216a4bb5e6bdaf095fa32d4753765c6fcf196:1"
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+  "schema_version": "v1",
+  "source_file": "rfc7232-conditional-requests.md",
+  "paragraphs": [
+    {
+      "hash": "cf1d22c445a52fa2b9a908835f761874eaa92540ca3309d880f6ef346a580762",
+      "source_file": "rfc7232-conditional-requests.md",
+      "start_line": 48,
+      "end_line": 60,
+      "text": "An origin server MUST NOT perform the requested method if a received\nIf-Match condition evaluates to false; instead, the origin server\nMUST respond with either a) the 412 (Precondition Failed) status code\nor b) one of the 2xx (Successful) status codes if the origin server\nhas verified that a state change is being requested and the final\nstate is already reflected in the current state of the target\nresource (i.e., the change requested by the user agent has already\nsucceeded, but the user agent might not be aware of it, perhaps\nbecause the prior response was lost or a compatible change was made\nby some other user agent).  In the latter case, the origin server\nMUST NOT send a validator header field in the response unless it can\nverify that the request is a duplicate of an immediately prior change\nmade by the same user agent.",
+      "constraints": [
+        {
+          "id": "cf1d22c445a52fa2b9a908835f761874eaa92540ca3309d880f6ef346a580762:0",
+          "kind": "prohibition",
+          "actor": "origin server",
+          "action": "perform the requested method",
+          "when": {
+            "variable": "If-Match_condition",
+            "op": "==",
+            "value": "false"
+          }
+        },
+        {
+          "id": "cf1d22c445a52fa2b9a908835f761874eaa92540ca3309d880f6ef346a580762:1",
+          "kind": "obligation",
+          "actor": "origin server",
+          "action": "respond with either the 412 status code or one of the 2xx status codes",
+          "when": {
+            "variable": "If-Match_condition",
+            "op": "==",
+            "value": "false"
+          }
+        },
+        {
+          "id": "cf1d22c445a52fa2b9a908835f761874eaa92540ca3309d880f6ef346a580762:2",
+          "kind": "prohibition",
+          "actor": "origin server",
+          "action": "send a validator header field in the response",
+          "only_if": true,
+          "when": {
+            "variable": "request_verified_duplicate",
+            "op": "==",
+            "value": "true"
+          }
+        }
+      ]
+    },
+    {
+      "hash": "304eec5ea3ee6a6109a5d6bdd68f3347d33e81ef8802dcd66399794f88258977",
+      "source_file": "rfc7232-conditional-requests.md",
+      "start_line": 223,
+      "end_line": 238,
+      "text": "An origin server that receives an If-Unmodified-Since header field\nMUST evaluate the condition prior to performing the method\n(Section 5).  The origin server MUST NOT perform the requested method\nif the selected representation's last modification date is more\nrecent than the date provided in the field-value; instead the origin\nserver MUST respond with either a) the 412 (Precondition Failed)\nstatus code or b) one of the 2xx (Successful) status codes if the\norigin server has verified that a state change is being requested and\nthe final state is already reflected in the current state of the\ntarget resource (i.e., the change requested by the user agent has\nalready succeeded, but the user agent might not be aware of that\nbecause the prior response message was lost or a compatible change\nwas made by some other user agent).  In the latter case, the origin\nserver MUST NOT send a validator header field in the response unless\nit can verify that the request is a duplicate of an immediately prior\nchange made by the same user agent.",
+      "constraints": [
+        {
+          "id": "304eec5ea3ee6a6109a5d6bdd68f3347d33e81ef8802dcd66399794f88258977:0",
+          "kind": "obligation",
+          "actor": "origin server",
+          "action": "evaluate the condition prior to performing the method",
+          "when": {
+            "variable": "header_field",
+            "op": "==",
+            "value": "If-Unmodified-Since"
+          }
+        },
+        {
+          "id": "304eec5ea3ee6a6109a5d6bdd68f3347d33e81ef8802dcd66399794f88258977:1",
+          "kind": "prohibition",
+          "actor": "origin server",
+          "action": "perform the requested method",
+          "when": {
+            "variable": "last_modification_date",
+            "op": ">",
+            "value": "field-value date"
+          }
+        },
+        {
+          "id": "304eec5ea3ee6a6109a5d6bdd68f3347d33e81ef8802dcd66399794f88258977:2",
+          "kind": "obligation",
+          "actor": "origin server",
+          "action": "respond with either the 412 status code or one of the 2xx status codes"
+        },
+        {
+          "id": "304eec5ea3ee6a6109a5d6bdd68f3347d33e81ef8802dcd66399794f88258977:3",
+          "kind": "prohibition",
+          "actor": "origin server",
+          "action": "send a validator header field in the response",
+          "only_if": true,
+          "when": {
+            "variable": "request_is_duplicate_of_prior_change_by_same_user_agent",
+            "op": "==",
+            "value": "false"
+          }
+        }
+      ]
+    }
+  ]
+}

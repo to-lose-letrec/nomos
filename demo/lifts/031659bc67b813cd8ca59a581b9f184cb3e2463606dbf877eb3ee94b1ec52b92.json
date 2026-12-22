@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "031659bc67b813cd8ca59a581b9f184cb3e2463606dbf877eb3ee94b1ec52b92",
+ "start_line": 102,
+ "end_line": 103,
+ "text": "   (E)  The client requests the protected resource from the resource\n        server and authenticates by presenting the access token.",
+ "constraints": []
+}

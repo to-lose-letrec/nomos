@@ -1,0 +1,24 @@
+{
+  "source": "RFC 6265 (HTTP State Management Mechanism) \u00a73 (Overview) and \u00a77.2 (User Controls) \u2014 https://www.rfc-editor.org/rfc/rfc6265 ; conflict confirmed by VERIFIED RFC Errata ID 7604 (Verified 2025-02-12) \u2014 https://errata.rfc-editor.org/eid7604 (verbatim normative sentences)",
+  "provenance": "natural",
+  "dsl_expressible": true,
+  "verification": "HUMAN-VERIFIED 2026-06-02 (provenance confirmed verbatim vs cited spec; classification confirmed by hand). GENUINE un-injected conflict; neither line written by me \u2014 both are verbatim from published RFC 6265 (\u00a73 Overview, \u00a77.2 User Controls). The contradiction is independently confirmed by RFC Editor VERIFIED Erratum 7604 (status 'Verified', 2025-02-12), whose corrected text changes \u00a73's opening to 'Cookie-enabled user agents MAY ignore...' \u2014 i.e. the verifier-accepted fix is precisely to add the cookies-enabled guard that \u00a73 as published LACKS, proving \u00a73's 'MUST process' is unconditional and thus collides with \u00a77.2's 'MUST NOT process' in the disabled state. This is a plain modal MUST vs MUST NOT on the same predicate (process Set-Cookie headers) under a single guard (cookies disabled), so it is DSL-expressible without counting or temporal logic. Not an ambiguity (the conflicting modals are both absolute RFC 2119 keywords) and not a different-actor artifact (both clauses bind 'user agents').",
+  "defects": [
+    {
+      "kind": "contradiction",
+      "source_spans": [
+        {
+          "file": "http-cookies-disabled-setcookie-natural.md",
+          "start_line": 3,
+          "end_line": 3
+        },
+        {
+          "file": "http-cookies-disabled-setcookie-natural.md",
+          "start_line": 5,
+          "end_line": 5
+        }
+      ],
+      "note": "Same actor (user agent), same action (process Set-Cookie headers in non-100-level inbound HTTP responses). \u00a73 imposes an UNCONDITIONAL 'MUST process' on all non-100-level responses with no carve-out for the cookies-disabled state. \u00a77.2 imposes 'MUST NOT process Set-Cookie headers in inbound HTTP responses' under the condition 'cookies are disabled'. In the cookies-disabled state, a 200/400/500-level Set-Cookie header is therefore simultaneously required to be processed (\u00a73) and forbidden to be processed (\u00a77.2) \u2014 forced opposite behavior on the same action under the same condition."
+    }
+  ]
+}

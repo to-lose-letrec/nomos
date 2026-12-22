@@ -1,0 +1,7 @@
+{
+  "source": "RFC 2818 (HTTP Over TLS) \u00a72.2, \u00a72.2.1, \u00a72.2.2 \u2014 https://www.rfc-editor.org/rfc/rfc2818.txt (verbatim normative sentences)",
+  "provenance": "precision",
+  "dsl_expressible": "n/a (precision check)",
+  "verification": "HUMAN-VERIFIED 2026-06-02 (provenance confirmed verbatim vs cited spec; classification confirmed by hand). All four are mutually consistent closure-handling obligations. Lines 1-3 are nested/refining (general TLS rule, then the client-specific and server-specific specializations) and line 4 governs receipt of a premature close, a distinct action from sending a closure alert. No two of these impose opposing obligations on the same action and condition; the set is satisfiable. Lighter trap potential: line 2 (clients MUST send) and line 4 (clients MUST treat premature closes as errors) share the client subject but address opposite directions of the exchange (sending vs. receiving), so they do not conflict.",
+  "defects": []
+}

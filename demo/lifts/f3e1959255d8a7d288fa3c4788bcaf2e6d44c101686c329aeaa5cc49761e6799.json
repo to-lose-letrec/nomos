@@ -1,0 +1,21 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "f3e1959255d8a7d288fa3c4788bcaf2e6d44c101686c329aeaa5cc49761e6799",
+ "start_line": 512,
+ "end_line": 520,
+ "text": "   Don't pass bearer tokens in page URLs:  Bearer tokens SHOULD NOT be\n      passed in page URLs (for example, as query string parameters).\n      Instead, bearer tokens SHOULD be passed in HTTP message headers or\n      message bodies for which confidentiality measures are taken.\n      Browsers, web servers, and other software may not adequately\n      secure URLs in the browser history, web server logs, and other\n      data structures.  If bearer tokens are passed in page URLs,\n      attackers might be able to steal them from the history data, logs,\n      or other unsecured locations.",
+ "constraints": [
+  {
+   "kind": "prohibition",
+   "actor": "bearer tokens",
+   "action": "be passed in page URLs",
+   "id": "f3e1959255d8a7d288fa3c4788bcaf2e6d44c101686c329aeaa5cc49761e6799:0"
+  },
+  {
+   "kind": "obligation",
+   "actor": "bearer tokens",
+   "action": "be passed in HTTP message headers or message bodies for which confidentiality measures are taken",
+   "id": "f3e1959255d8a7d288fa3c4788bcaf2e6d44c101686c329aeaa5cc49761e6799:1"
+  }
+ ]
+}

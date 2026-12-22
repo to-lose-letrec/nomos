@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "5e34133e4a6bb0b8acc72bd4cc7821c0e0c4f110b4c53b603d3bc56b10a07e9c",
+ "start_line": 177,
+ "end_line": 179,
+ "text": "     POST /resource HTTP/1.1\n     Host: server.example.com\n     Content-Type: application/x-www-form-urlencoded",
+ "constraints": []
+}

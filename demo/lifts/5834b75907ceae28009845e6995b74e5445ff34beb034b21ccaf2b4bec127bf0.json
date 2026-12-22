@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "5834b75907ceae28009845e6995b74e5445ff34beb034b21ccaf2b4bec127bf0",
+ "start_line": 266,
+ "end_line": 267,
+ "text": "     scope=\"openid profile email\"\n     scope=\"urn:example:channel=HBO&urn:example:rating=G,PG-13\"",
+ "constraints": []
+}

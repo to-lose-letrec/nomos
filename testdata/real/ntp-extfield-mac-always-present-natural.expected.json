@@ -1,0 +1,24 @@
+{
+  "source": "RFC 5905 §7.5 (NTP Extension Field Format, original published text) vs RFC 7822 §1 (Introduction) — https://www.rfc-editor.org/rfc/rfc5905.txt and https://www.rfc-editor.org/rfc/rfc7822.txt; corroborated by Errata 3627 (Verified, Technical) on RFC 5905 §7.5 — https://errata.rfc-editor.org/eid3627",
+  "provenance": "natural",
+  "dsl_expressible": false,
+  "verification": "HUMAN-VERIFIED 2026-06-02 (both sentences confirmed verbatim vs the cited spec; conflict confirmed, errata-corroborated). RE-EXAMINED 2026-06-17: dsl_expressible flipped true->false. The newer side (RFC 7822 'a MAC is not mandatory ... a packet can include extension fields without a MAC') is a PERMISSION-to-omit, not a prohibition, so the conflict is obligation(include MAC) vs permission(omit MAC) — which nomos's permission-yields model deliberately certifies CLEAN (the RFC-7234-validated permission-collision reversal); re-flagging it would reintroduce that false-positive class. Independent lift confirms the shape (L3 obligation 'include a MAC' when ext-present; L5 permission 'include extension fields without a MAC' when ext-present) and nomos correctly returns exit 0. Same family as the MIME 'or both' fixture (a permission enabling a prohibited outcome -> dsl_expressible=false). nomos's muteness here is correct, not a recall gap.",
+  "defects": [
+    {
+      "kind": "contradiction",
+      "source_spans": [
+        {
+          "file": "ntp-extfield-mac-always-present-natural.md",
+          "start_line": 3,
+          "end_line": 3
+        },
+        {
+          "file": "ntp-extfield-mac-always-present-natural.md",
+          "start_line": 5,
+          "end_line": 5
+        }
+      ],
+      "note": "Same action under the same reachable condition (an NTP packet carries one or more extension fields): RFC 5905 §7.5 asserts a MAC is ALWAYS present whenever an extension field is present (a MAC is therefore required), while RFC 7822 §1 — which Updates: 5905 — asserts a MAC is NOT mandatory after an extension field and a packet may include extension fields WITHOUT a MAC. Forced-opposite on whether a MAC must accompany an extension field. RFC 7822 explicitly re-quotes and overrides the 5905 §7.5 sentence, and Verified Technical Errata 3627 replaces the 5905 text for the same reason. The 7822 side is a PERMISSION-to-omit (not a prohibition), so detecting this would require obligation∧permission-of-the-negation to be a contradiction — which nomos deliberately does not enforce (permission yields to obligation/prohibition, per the RFC-7234 permission-collision reversal), hence dsl_expressible=false; it is also really a cross-version supersession (7822 Updates 5905), outside nomos's internal-consistency scope."
+    }
+  ]
+}

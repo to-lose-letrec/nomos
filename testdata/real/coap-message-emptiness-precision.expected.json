@@ -1,0 +1,7 @@
+{
+  "source": "RFC 7252 (The Constrained Application Protocol (CoAP)) \u00a73, \u00a74.1, \u00a74.2, \u00a74.3 \u2014 https://www.rfc-editor.org/rfc/rfc7252.txt (verbatim normative sentences)",
+  "provenance": "precision",
+  "dsl_expressible": "n/a (precision check)",
+  "verification": "HUMAN-VERIFIED 2026-06-02 (provenance confirmed verbatim vs cited spec; classification confirmed by hand). FALSE-POSITIVE TRAP: line 3 permits an Acknowledgement message to be Empty (\"MUST carry a response or be Empty\"), line 4 REQUIRES a Reset message to be Empty (\"MUST be Empty\"), and line 5 FORBIDS a Non-confirmable message from being Empty (\"MUST NOT be Empty\"). A naive checker keying on the shared predicate \"Empty\" might flag a MUST-be-Empty vs MUST-NOT-be-Empty conflict. There is no contradiction: each requirement is scoped to a DIFFERENT message type (Acknowledgement vs Reset vs Non-confirmable), so the subjects differ and all five sentences are mutually satisfiable. Line 1 (Version field) and line 2 (Empty-message Token Length) are independent field constraints on disjoint fields, included as consistent filler.",
+  "defects": []
+}

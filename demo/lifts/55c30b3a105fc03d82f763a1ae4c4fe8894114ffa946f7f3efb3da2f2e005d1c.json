@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "55c30b3a105fc03d82f763a1ae4c4fe8894114ffa946f7f3efb3da2f2e005d1c",
+ "start_line": 383,
+ "end_line": 384,
+ "text": "   Token disclosure:  Tokens may contain authentication and attribute\n      statements that include sensitive information.",
+ "constraints": []
+}

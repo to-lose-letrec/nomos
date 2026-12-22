@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "cc61c54840b3075439612a117ecf45f58352639e020085b5d1b40cbe5b6e0a64",
+ "start_line": 546,
+ "end_line": 546,
+ "text": "6.2.  OAuth Extensions Error Registration",
+ "constraints": []
+}

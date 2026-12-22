@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "3b62f30ecc1ed8a40653b5e1be7453642f788c94130d6eb5fb3340094fd52478",
+ "start_line": 9,
+ "end_line": 13,
+ "text": "   Tokens are issued to clients by an authorization server with the\n   approval of the resource owner.  The client uses the access token to\n   access the protected resources hosted by the resource server.  This\n   specification describes how to make protected resource requests when\n   the OAuth access token is a bearer token.",
+ "constraints": []
+}

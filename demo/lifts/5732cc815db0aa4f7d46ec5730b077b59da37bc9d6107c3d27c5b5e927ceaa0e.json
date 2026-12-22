@@ -1,0 +1,15 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "5732cc815db0aa4f7d46ec5730b077b59da37bc9d6107c3d27c5b5e927ceaa0e",
+ "start_line": 485,
+ "end_line": 488,
+ "text": "   Validate TLS certificate chains:  The client MUST validate the TLS\n      certificate chain when making requests to protected resources.\n      Failing to do so may enable DNS hijacking attacks to steal the\n      token and gain unintended access.",
+ "constraints": [
+  {
+   "kind": "obligation",
+   "actor": "client",
+   "action": "validate the TLS certificate chain when making requests to protected resources",
+   "id": "5732cc815db0aa4f7d46ec5730b077b59da37bc9d6107c3d27c5b5e927ceaa0e:0"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+  "source": "RFC 8555 §8 (challenge object \"error\" field definition) vs §8.2 (Retrying Challenges) — https://www.rfc-editor.org/rfc/rfc8555.txt; corroborated by Errata 5732 (Verified), whose own notes state the §8 rule conflicts with §8.2 because \"invalid\" is a terminal state that would prevent the retries §8.2 mandates.",
+  "provenance": "natural",
+  "dsl_expressible": true,
+  "verification": "HUMAN-VERIFIED 2026-06-02 (both sentences confirmed verbatim vs the cited spec; conflict confirmed, errata-corroborated). ",
+  "defects": [
+    {
+      "kind": "contradiction",
+      "source_spans": [
+        {
+          "file": "acme-challenge-error-status-natural.md",
+          "start_line": 3,
+          "end_line": 3
+        },
+        {
+          "file": "acme-challenge-error-status-natural.md",
+          "start_line": 5,
+          "end_line": 5
+        }
+      ],
+      "note": "Forced-opposite MUST conflict on the same object (a challenge) under a reachable shared condition: a validation query has failed while the server is still retrying. §8.2 (line 3497-3499) establishes that during retries \"the status of the challenge remains 'processing'; it is only marked 'invalid' once the server has given up,\" and per sentence 1 (§8) any challenge object that HAS an error MUST have status \"invalid\" (a terminal state). But sentence 2 (§8.2) requires the server to add an \"error\" entry after EACH failed validation query — including failures during the retry window when status is still \"processing\". The same challenge is thereby required to be both \"invalid\" (because it now has an error, sentence 1) and \"processing\"/non-terminal (because retries continue, sentence 2), forcing opposite status values for the same action+condition. Verified erratum 5732 resolves the conflict by rewriting sentence 1 to \"...status equal to 'processing' or 'invalid'.\""
+    }
+  ]
+}

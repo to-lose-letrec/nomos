@@ -1,0 +1,24 @@
+{
+  "source": "RFC 5321 (Simple Mail Transfer Protocol) \u00a74.1.1.5 \u2014 https://www.rfc-editor.org/rfc/rfc5321.txt (verbatim normative sentence; one injected contradiction)",
+  "provenance": "mutant",
+  "dsl_expressible": true,
+  "verification": "HUMAN-VERIFIED 2026-06-02 (provenance confirmed verbatim vs cited spec; classification confirmed by hand). Injected line 3 is NOT in the spec; it is a clean inversion of the verbatim \u00a74.1.1.5 prohibition. Line 1 (also verbatim \u00a74.1.1.5, about discarding buffers on RSET) is consistent context establishing that a RSET is being processed; the contradiction is solely between lines 2 and 3 on the close-connection action under the identical receiving-a-RSET condition.",
+  "defects": [
+    {
+      "kind": "contradiction",
+      "source_spans": [
+        {
+          "file": "smtp-rset-close-mutant.md",
+          "start_line": 5,
+          "end_line": 5
+        },
+        {
+          "file": "smtp-rset-close-mutant.md",
+          "start_line": 7,
+          "end_line": 7
+        }
+      ],
+      "note": "Sentence 2 (verbatim RFC 5321 \u00a74.1.1.5) requires the server MUST NOT close the connection upon receiving a RSET, while the injected sentence 3 requires the server MUST close the connection upon receiving a RSET. Same actor (SMTP server), same action (close the connection), same condition (as the result of receiving a RSET) \u2014 a clean MUST vs MUST NOT UNSAT."
+    }
+  ]
+}

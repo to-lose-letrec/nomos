@@ -1,0 +1,7 @@
+{
+  "source": "RFC 7519 (JSON Web Token) \u00a74.1.3, \u00a74.1.4, \u00a74.1.5 \u2014 https://www.rfc-editor.org/rfc/rfc7519.txt (verbatim normative sentences)",
+  "provenance": "precision",
+  "dsl_expressible": "n/a (precision check)",
+  "verification": "HUMAN-VERIFIED 2026-06-02 (provenance confirmed verbatim vs cited spec; classification confirmed by hand). FALSE-POSITIVE TRAP: lines 1 and 2 are the intended trap. They state opposing temporal relations \u2014 the current time MUST be BEFORE one date/time, and MUST be AFTER OR EQUAL TO another date/time \u2014 which a naive checker may flag as a 'before vs after' contradiction. They do NOT conflict: they constrain the current time against two DIFFERENT objects (the \"exp\" expiration date/time vs the \"nbf\" not-before date/time), and the satisfiable window nbf <= now < exp is exactly the valid lifetime of a token. Different objects, so no UNSAT. Lines 3 and 4 are an independent consistent pair about audience handling (the second is just the rejection consequence of the first).",
+  "defects": []
+}

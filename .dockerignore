@@ -1,0 +1,20 @@
+# Keep the build context small and the image reproducible. The binary build
+# (go build ./cmd/nomos) needs cmd/ + internal/ + go.mod + go.sum only;
+# cmd/nomos/demodata (the demo's embedded RFC) is under cmd/ and is INCLUDED.
+# Everything below is irrelevant to the binary.
+.git
+.github
+.nomos
+**/.nomos
+testdata
+docs
+*.md
+!cmd/nomos/demodata/*.md
+# Local artifacts and secrets — never part of the build.
+/nomos
+/dist
+*.tape
+*.gif
+.env
+.claude
+.mcp.json

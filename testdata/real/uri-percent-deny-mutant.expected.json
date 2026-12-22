@@ -1,0 +1,24 @@
+{
+  "source": "RFC 3986 (Uniform Resource Identifier (URI): Generic Syntax) \u00a72.4 \u2014 https://www.rfc-editor.org/rfc/rfc3986.txt (verbatim base sentence; one injected contradiction)",
+  "provenance": "mutant",
+  "dsl_expressible": true,
+  "verification": "HUMAN-VERIFIED 2026-06-02 (provenance confirmed verbatim vs cited spec; classification confirmed by hand). The injected line (line 2) does not appear in RFC 3986. It is a clean polarity flip of the \u00a72.4 base sentence (line 1): MUST percent-encode '%' as \"%25\" vs MUST NOT percent-encode '%' as \"%25\", holding the action and condition (octet used as data within a URI) constant \u2014 an unconditional UNSAT.",
+  "defects": [
+    {
+      "kind": "contradiction",
+      "source_spans": [
+        {
+          "file": "uri-percent-deny-mutant.md",
+          "start_line": 3,
+          "end_line": 3
+        },
+        {
+          "file": "uri-percent-deny-mutant.md",
+          "start_line": 5,
+          "end_line": 5
+        }
+      ],
+      "note": "Direct UNSAT: \u00a72.4 mandates that to use the '%' octet as data within a URI it MUST be percent-encoded as \"%25\"; the injected line states the same '%' character MUST NOT be percent-encoded as \"%25\" for that same purpose. Same action (percent-encode '%' as \"%25\"), same condition (using that octet as data within a URI), opposite polarity."
+    }
+  ]
+}

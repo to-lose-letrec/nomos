@@ -1,0 +1,24 @@
+{
+  "source": "RFC 7519 §7.2 (Validating a JWT, step 5) vs RFC 7515 §4 (JOSE Header) — reached via RFC 7519 §7.2 step 7's delegation to JWS validation. https://www.rfc-editor.org/rfc/rfc7519.txt and https://www.rfc-editor.org/rfc/rfc7515.txt ; corroborated by RFC 7519 Errata 8060 (Verified, verified by Deb Cooley 2025-04-03), which states step 5 contradicts step 7.",
+  "provenance": "natural",
+  "dsl_expressible": true,
+  "verification": "HUMAN-VERIFIED 2026-06-02 (both sentences confirmed verbatim vs the cited spec; conflict confirmed, errata-corroborated). ",
+  "defects": [
+    {
+      "kind": "contradiction",
+      "source_spans": [
+        {
+          "file": "jwt-jose-header-unknown-param-natural.md",
+          "start_line": 3,
+          "end_line": 3
+        },
+        {
+          "file": "jwt-jose-header-unknown-param-natural.md",
+          "start_line": 5,
+          "end_line": 5
+        }
+      ],
+      "note": "Shared reachable condition: a JOSE Header carries an extension Header Parameter that the recipient does not understand/support and that is NOT listed in the 'crit' parameter. RFC 7519 §7.2 step 5 forces the JWT to be REJECTED, because the header does not include 'only' parameters that are understood-and-supported OR specified as being ignored when not understood. RFC 7515 §4 — reached because RFC 7519 §7.2 step 7 directs the validator to 'follow the steps specified in [JWS]' — forces that same unknown non-crit parameter to be IGNORED (the JWT proceeds / is accepted). Reject vs. accept on the same validation action under the same condition. The RFC 7519 Errata 8060 (Verified) exists precisely to resolve this by deferring step 5 to RFC 7515/7516."
+    }
+  ]
+}

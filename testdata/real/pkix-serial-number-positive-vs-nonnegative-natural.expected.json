@@ -1,0 +1,24 @@
+{
+  "source": "RFC 5280 §4.1.2.2 (Serial Number), sentence 1 vs sentence 3 of the first paragraph — https://www.rfc-editor.org/rfc/rfc5280.txt ; corroborated by Errata 3200 (Held for Document Update, Technical), https://errata.rfc-editor.org/eid3200",
+  "provenance": "natural",
+  "dsl_expressible": true,
+  "verification": "HUMAN-VERIFIED 2026-06-02 (both sentences confirmed verbatim vs the cited spec; conflict confirmed, errata-corroborated). ",
+  "defects": [
+    {
+      "kind": "contradiction",
+      "source_spans": [
+        {
+          "file": "pkix-serial-number-positive-vs-nonnegative-natural.md",
+          "start_line": 3,
+          "end_line": 3
+        },
+        {
+          "file": "pkix-serial-number-positive-vs-nonnegative-natural.md",
+          "start_line": 5,
+          "end_line": 5
+        }
+      ],
+      "note": "Both MUSTs constrain the same action — the value a CA assigns to the certificate serialNumber. Under the reachable shared condition serialNumber == 0: sentence 0 ('positive integer', i.e. strictly greater than zero) FORBIDS zero, while sentence 1 ('force the serialNumber to be a non-negative integer', i.e. >= 0) PERMITS zero. A conforming CA that emits serial 0 satisfies sentence 1 but violates sentence 0; one that rejects 0 satisfies sentence 0 but is stricter than sentence 1 requires. Forced-opposite modal conflict on the same field. Errata 3200 (Held for Document Update) explicitly flags that 'positive' and 'non-negative' differ mathematically and rewrites the text to 'positive non-zero integer' / 'positive integer' for consistency — confirming the published text is internally contradictory on whether zero is allowed."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "source": "RFC 7519 (JSON Web Token) \u00a74.1.4 \u2014 https://www.rfc-editor.org/rfc/rfc7519.txt (verbatim base sentence; one injected contradiction)",
+  "provenance": "mutant",
+  "dsl_expressible": true,
+  "verification": "HUMAN-VERIFIED 2026-06-02 (provenance confirmed verbatim vs cited spec; classification confirmed by hand). MUTANT: base line 1 is verbatim from RFC 7519 \u00a74.1.4. The injected line 2 does NOT appear in the spec; it asserts the exact opposite obligation \u2014 MUST be accepted for processing \u2014 for the same action and the same temporal condition (at or after the \"exp\" expiration time), producing a clean MUST-NOT vs MUST contradiction.",
+  "defects": [
+    {
+      "kind": "contradiction",
+      "source_spans": [
+        {
+          "file": "jwt-expiration-reject-mutant.md",
+          "start_line": 3,
+          "end_line": 3
+        },
+        {
+          "file": "jwt-expiration-reject-mutant.md",
+          "start_line": 5,
+          "end_line": 5
+        }
+      ],
+      "note": "Clean UNSAT on the same action (accepting the JWT for processing) under the same condition (current time at or after the \"exp\" expiration time). Line 1 (verbatim, \u00a74.1.4) requires the JWT MUST NOT be accepted for processing on or after that time; the injected line 2 requires it MUST be accepted for processing at or after that same time. Direct MUST-NOT vs MUST on the identical action and condition."
+    }
+  ]
+}

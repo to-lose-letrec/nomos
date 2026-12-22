@@ -1,0 +1,24 @@
+{
+  "source": "RFC 4254 (SSH Connection Protocol) §4 Global Requests — https://www.rfc-editor.org/rfc/rfc4254.txt : sentence 1 (\"The recipient will respond ... if 'want reply' is TRUE.\") vs sentence 2 (\"If the recipient does not recognize or support the request, it simply responds with SSH_MSG_REQUEST_FAILURE.\"); corroborated by Errata 8764 (Verified, Technical), which adds \"If 'want reply' is false, the recipient MUST NOT send a response, even if the request is not recognized or supported.\" — https://errata.rfc-editor.org/eid8764",
+  "provenance": "natural",
+  "dsl_expressible": true,
+  "verification": "HUMAN-VERIFIED 2026-06-02 (both sentences confirmed verbatim vs the cited spec; conflict confirmed, errata-corroborated). ",
+  "defects": [
+    {
+      "kind": "contradiction",
+      "source_spans": [
+        {
+          "file": "ssh-global-request-want-reply-failure-natural.md",
+          "start_line": 3,
+          "end_line": 3
+        },
+        {
+          "file": "ssh-global-request-want-reply-failure-natural.md",
+          "start_line": 5,
+          "end_line": 5
+        }
+      ],
+      "note": "Same action (sending a response to a global request) under the shared, reachable condition want_reply=FALSE AND the request is unrecognized/unsupported. Sentence 0 conditions ANY response (SUCCESS or FAILURE) on 'want reply' being TRUE — so when want_reply is FALSE no response is to be sent. Sentence 1 is unconditional: an unrecognized/unsupported request 'simply responds with SSH_MSG_REQUEST_FAILURE', forcing a response even when want_reply is FALSE. Thus on want_reply=FALSE + unrecognized request, sentence 0 forbids a response while sentence 1 requires SSH_MSG_REQUEST_FAILURE — forced opposite on the same action. RFC Errata 8764 (Verified) confirms and resolves exactly this case by adding 'If \"want reply\" is false, the recipient MUST NOT send a response, even if the request is not recognized or supported.'"
+    }
+  ]
+}

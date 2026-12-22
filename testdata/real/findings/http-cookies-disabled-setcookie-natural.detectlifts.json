@@ -1,0 +1,46 @@
+{
+ "schema_version": "v1",
+ "source_file": "http-cookies-disabled-setcookie-natural.md",
+ "paragraphs": [
+  {
+   "hash": "f572c96a23482e257a625e97a5860a641505329ed7ec30412ca06b067212b3f4",
+   "source_file": "http-cookies-disabled-setcookie-natural.md",
+   "start_line": 3,
+   "end_line": 3,
+   "text": "User agents MAY ignore Set-Cookie headers contained in responses with 100-level status codes but MUST process Set-Cookie headers contained in other responses (including responses with 400- and 500-level status codes).",
+   "constraints": [
+    {
+     "kind": "obligation",
+     "actor": "user agent",
+     "action": "process Set-Cookie headers in inbound HTTP responses",
+     "when": {
+      "variable": "response_status_class",
+      "op": "!=",
+      "value": "100_level"
+     },
+     "id": "f572c96a23482e257a625e97a5860a641505329ed7ec30412ca06b067212b3f4:0"
+    }
+   ]
+  },
+  {
+   "hash": "19b10bfbf2092ad4e3046caa0e477d0dde381b4779578af2855efb91ee484687",
+   "source_file": "http-cookies-disabled-setcookie-natural.md",
+   "start_line": 5,
+   "end_line": 5,
+   "text": "When cookies are disabled, the user agent MUST NOT include a Cookie header in outbound HTTP requests and the user agent MUST NOT process Set-Cookie headers in inbound HTTP responses.",
+   "constraints": [
+    {
+     "kind": "prohibition",
+     "actor": "user agent",
+     "action": "process Set-Cookie headers in inbound HTTP responses",
+     "when": {
+      "variable": "cookies_disabled",
+      "op": "==",
+      "value": "true"
+     },
+     "id": "19b10bfbf2092ad4e3046caa0e477d0dde381b4779578af2855efb91ee484687:0"
+    }
+   ]
+  }
+ ]
+}

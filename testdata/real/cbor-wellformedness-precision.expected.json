@@ -1,0 +1,7 @@
+{
+  "source": "RFC 8949 (Concise Binary Object Representation) \u00a73, \u00a74.2.1 \u2014 https://www.rfc-editor.org/rfc/rfc8949.txt (verbatim normative sentences)",
+  "provenance": "precision",
+  "dsl_expressible": "n/a (precision check)",
+  "verification": "HUMAN-VERIFIED 2026-06-02 (provenance confirmed verbatim vs cited spec; classification confirmed by hand). FALSE-POSITIVE TRAP: lines 1 and 2 form a surface MUST / MUST NOT pair that both turn on 'well-formed encoded data items', which a naive detector may flag as a contradiction. They do not conflict: line 1 obligates the ENCODER to produce well-formed items (control over the producing action), while line 2 forbids the DECODER from returning a decoded item on not-well-formed input (a different actor, a different action, and the opposite-polarity input condition). Different subjects (encoder vs. decoder) and different objects (producing vs. returning) mean both can hold simultaneously \u2014 indeed they are complementary halves of the same well-formedness contract. Lines 3 and 4 are independent deterministic-encoding requirements (map-key ordering; no indefinite-length items) that are mutually consistent with each other and with lines 1-2.",
+  "defects": []
+}

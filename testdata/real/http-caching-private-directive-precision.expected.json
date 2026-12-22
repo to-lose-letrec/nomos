@@ -1,0 +1,7 @@
+{
+  "source": "RFC 9111 (HTTP Caching) \u00a73.5, \u00a75.2.2.2, \u00a75.2.2.7 \u2014 https://www.rfc-editor.org/rfc/rfc9111.txt (verbatim normative sentences)",
+  "provenance": "precision",
+  "dsl_expressible": "n/a (precision check)",
+  "verification": "HUMAN-VERIFIED 2026-06-02 (provenance confirmed verbatim vs cited spec; classification confirmed by hand). FALSE-POSITIVE TRAP between lines 2 and 3 (both from \u00a75.2.2.7). Line 2 says a shared cache MUST NOT store the response; line 3 says a private cache MAY store the response. Same verb (store) and same object (the response), opposite modality (MUST NOT vs MAY) \u2014 this looks like a contradiction but is NOT, because the subjects differ: 'shared cache' vs 'private cache' are distinct cache classes, so the prohibition and the permission apply to disjoint actors. A correct detector must key the store-prohibition on the cache type. Lines 1 and 4 are independent requirements (Authorization reuse gating; must-revalidate stale-reuse gating) that share no action/condition with each other or with the trap pair. All four are mutually consistent.",
+  "defects": []
+}

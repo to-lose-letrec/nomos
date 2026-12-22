@@ -1,0 +1,7 @@
+{
+  "source": "RFC 9110 (HTTP Semantics) \u00a77.2, \u00a79.3.6, \u00a79.3.8 \u2014 https://www.rfc-editor.org/rfc/rfc9110.txt (verbatim normative sentences)",
+  "provenance": "precision",
+  "dsl_expressible": "n/a (precision check)",
+  "verification": "HUMAN-VERIFIED 2026-06-02 (provenance confirmed verbatim vs cited spec; classification confirmed by hand). FALSE-POSITIVE TRAP between line 2 and line 3: both sentences concern Content-Length/Transfer-Encoding header fields on a successful (2xx) CONNECT response, so a shallow matcher sees the same objects (Content-Length, Transfer-Encoding) plus an apparent MUST NOT vs MUST polarity and may flag a contradiction. They do NOT conflict: the subjects/roles differ (server vs client) and the actions differ (server MUST NOT *send* the fields; client MUST *ignore* the fields *if received*). It is a producer-vs-consumer / control-vs-data distinction \u2014 \"ignore\" is precisely the client's defensive behavior for the case where a non-conformant server violates line 2, so the two are complementary, not contradictory. Lines 1 (Host) and 4 (TRACE) are independent unrelated requirements that add realistic noise. All four are mutually consistent.",
+  "defects": []
+}

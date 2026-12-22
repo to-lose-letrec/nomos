@@ -1,0 +1,229 @@
+{
+  "schema_version": "v1",
+  "source_file": "rfc7234-cache-storing-directives.md",
+  "paragraphs": [
+    {
+      "hash": "a7880ec0336f69ea199dd1fa6b30442231fb90408af9a0c2ad41546c1e26f5d8",
+      "source_file": "rfc7234-cache-storing-directives.md",
+      "start_line": 54,
+      "end_line": 64,
+      "text": "   A response message is considered complete when all of the octets\n   indicated by the message framing ([RFC7230]) are received prior to\n   the connection being closed.  If the request method is GET, the\n   response status code is 200 (OK), and the entire response header\n   section has been received, a cache MAY store an incomplete response\n   message body if the cache entry is recorded as incomplete.  Likewise,\n   a 206 (Partial Content) response MAY be stored as if it were an\n   incomplete 200 (OK) cache entry.  However, a cache MUST NOT store\n   incomplete or partial-content responses if it does not support the\n   Range and Content-Range header fields or if it does not understand\n   the range units used in those fields.",
+      "constraints": [
+        {
+          "id": "a7880ec0336f69ea199dd1fa6b30442231fb90408af9a0c2ad41546c1e26f5d8:0",
+          "kind": "permission",
+          "actor": "cache",
+          "action": "store the incomplete response",
+          "when": {
+            "variable": "cache_entry_recorded_incomplete",
+            "op": "==",
+            "value": "true"
+          }
+        },
+        {
+          "id": "a7880ec0336f69ea199dd1fa6b30442231fb90408af9a0c2ad41546c1e26f5d8:1",
+          "kind": "prohibition",
+          "actor": "cache",
+          "action": "store the incomplete response",
+          "when": {
+            "variable": "supports_range_and_content_range",
+            "op": "==",
+            "value": "false"
+          }
+        }
+      ]
+    },
+    {
+      "hash": "46a2c9912a4109f5e269a163ac28fe66479cfe5119db13cd939c22b1cca004bf",
+      "source_file": "rfc7234-cache-storing-directives.md",
+      "start_line": 66,
+      "end_line": 73,
+      "text": "   A cache MAY complete a stored incomplete response by making a\n   subsequent range request ([RFC7233]) and combining the successful\n   response with the stored entry, as defined in Section 3.3.  A cache\n   MUST NOT use an incomplete response to answer requests unless the\n   response has been made complete or the request is partial and\n   specifies a range that is wholly within the incomplete response.  A\n   cache MUST NOT send a partial response to a client without explicitly\n   marking it as such using the 206 (Partial Content) status code.",
+      "constraints": [
+        {
+          "id": "7e02402e4c070c3b65fc29c77e8c2fa2103e0029b05e5f81c907d7c3b81438c3:0",
+          "kind": "permission",
+          "actor": "cache",
+          "action": "serve a stored response to a request",
+          "when": {
+            "variable": "response_directive_no_cache_qualified",
+            "op": "==",
+            "value": "true"
+          }
+        },
+        {
+          "id": "46a2c9912a4109f5e269a163ac28fe66479cfe5119db13cd939c22b1cca004bf:1",
+          "kind": "prohibition",
+          "actor": "cache",
+          "action": "serve a stored response to a request",
+          "when": {
+            "variable": "response_made_complete_or_range_within",
+            "op": "==",
+            "value": "false"
+          }
+        }
+      ]
+    },
+    {
+      "hash": "0782babbce7f4a2150f69636fd96a5575235f3ba513e8efbe0fee3a4993f8a8c",
+      "source_file": "rfc7234-cache-storing-directives.md",
+      "start_line": 204,
+      "end_line": 206,
+      "text": "   The \"no-cache\" request directive indicates that a cache MUST NOT use\n   a stored response to satisfy the request without successful\n   validation on the origin server.",
+      "constraints": [
+        {
+          "id": "7e02402e4c070c3b65fc29c77e8c2fa2103e0029b05e5f81c907d7c3b81438c3:0",
+          "kind": "permission",
+          "actor": "cache",
+          "action": "serve a stored response to a request",
+          "when": {
+            "variable": "response_directive_no_cache_qualified",
+            "op": "==",
+            "value": "true"
+          }
+        },
+        {
+          "id": "0782babbce7f4a2150f69636fd96a5575235f3ba513e8efbe0fee3a4993f8a8c:0",
+          "kind": "prohibition",
+          "actor": "cache",
+          "action": "serve a stored response to a request",
+          "when_all": [
+            {
+              "variable": "request_directive_no_cache",
+              "op": "==",
+              "value": "true"
+            },
+            {
+              "variable": "validated_on_origin",
+              "op": "==",
+              "value": "false"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "hash": "7e02402e4c070c3b65fc29c77e8c2fa2103e0029b05e5f81c907d7c3b81438c3",
+      "source_file": "rfc7234-cache-storing-directives.md",
+      "start_line": 275,
+      "end_line": 282,
+      "text": "   If the no-cache response directive specifies one or more field-names,\n   then a cache MAY use the response to satisfy a subsequent request,\n   subject to any other restrictions on caching.  However, any header\n   fields in the response that have the field-name(s) listed MUST NOT be\n   sent in the response to a subsequent request without successful\n   revalidation with the origin server.  This allows an origin server to\n   prevent the re-use of certain header fields in a response, while\n   still allowing caching of the rest of the response.",
+      "constraints": [
+        {
+          "id": "7e02402e4c070c3b65fc29c77e8c2fa2103e0029b05e5f81c907d7c3b81438c3:0",
+          "kind": "permission",
+          "actor": "cache",
+          "action": "serve a stored response to a request",
+          "when": {
+            "variable": "response_directive_no_cache_qualified",
+            "op": "==",
+            "value": "true"
+          }
+        },
+        {
+          "id": "9e117e7d50b0a06b73e3b75c88e456d7f3f1188ed16f9476961fed74effe7be6:0",
+          "kind": "prohibition",
+          "actor": "cache",
+          "action": "serve a stored response to a request",
+          "when_all": [
+            {
+              "variable": "response_directive_must_revalidate",
+              "op": "==",
+              "value": "true"
+            },
+            {
+              "variable": "stale",
+              "op": "==",
+              "value": "true"
+            },
+            {
+              "variable": "validated_on_origin",
+              "op": "==",
+              "value": "false"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "hash": "52e3ef3b5f816f6df86fe1890b3b203746241be4dccd712aa1ad532985c59d23",
+      "source_file": "rfc7234-cache-storing-directives.md",
+      "start_line": 269,
+      "end_line": 273,
+      "text": "   The \"no-cache\" response directive indicates that the response MUST\n   NOT be used to satisfy a subsequent request without successful\n   validation on the origin server.  This allows an origin server to\n   prevent a cache from using it to satisfy a request without contacting\n   it, even by caches that have been configured to send stale responses.",
+      "constraints": [
+        {
+          "id": "7e02402e4c070c3b65fc29c77e8c2fa2103e0029b05e5f81c907d7c3b81438c3:0",
+          "kind": "permission",
+          "actor": "cache",
+          "action": "serve a stored response to a request",
+          "when": {
+            "variable": "response_directive_no_cache_qualified",
+            "op": "==",
+            "value": "true"
+          }
+        },
+        {
+          "id": "52e3ef3b5f816f6df86fe1890b3b203746241be4dccd712aa1ad532985c59d23:0",
+          "kind": "prohibition",
+          "actor": "cache",
+          "action": "serve a stored response to a request",
+          "when_all": [
+            {
+              "variable": "response_directive_no_cache",
+              "op": "==",
+              "value": "true"
+            },
+            {
+              "variable": "validated_on_origin",
+              "op": "==",
+              "value": "false"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "hash": "5af4df7ec30a44aceaf92ee5317feaf3a8ba6f91cc607e25e0a2ca7ba4fba518",
+      "source_file": "rfc7234-cache-storing-directives.md",
+      "start_line": 321,
+      "end_line": 328,
+      "text": "   The \"public\" response directive indicates that any cache MAY store\n   the response, even if the response would normally be non-cacheable or\n   cacheable only within a private cache.  (See Section 3.2 for\n   additional details related to the use of public in response to a\n   request containing Authorization, and Section 3 for details of how\n   public affects responses that would normally not be stored, due to\n   their status codes not being defined as cacheable by default; see\n   Section 4.2.2.)",
+      "constraints": [
+        {
+          "id": "5af4df7ec30a44aceaf92ee5317feaf3a8ba6f91cc607e25e0a2ca7ba4fba518:0",
+          "kind": "permission",
+          "actor": "cache",
+          "action": "store the response",
+          "when": {
+            "variable": "response_directive_public",
+            "op": "==",
+            "value": "true"
+          }
+        },
+        {
+          "id": "dc86385c693fc682c9ea34e27c56c23148545ed0da1f96c1bc3543a6f7b40043:0",
+          "kind": "prohibition",
+          "actor": "cache",
+          "action": "store the response",
+          "when": {
+            "variable": "request_directive_no_store",
+            "op": "==",
+            "value": "true"
+          }
+        },
+        {
+          "id": "e1e09eade104d1ddee4106297c8cf457e51c61a74511e92f514286bf149db737:0",
+          "kind": "prohibition",
+          "actor": "cache",
+          "action": "store the response",
+          "when": {
+            "variable": "response_directive_no_store",
+            "op": "==",
+            "value": "true"
+          }
+        }
+      ]
+    }
+  ]
+}

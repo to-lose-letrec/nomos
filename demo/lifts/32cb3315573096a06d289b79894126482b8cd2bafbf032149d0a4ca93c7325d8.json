@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "32cb3315573096a06d289b79894126482b8cd2bafbf032149d0a4ca93c7325d8",
+ "start_line": 108,
+ "end_line": 109,
+ "text": "   This document also imposes semantic requirements upon the access\n   token returned in step (D).",
+ "constraints": []
+}

@@ -1,0 +1,21 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "9f9f6329c99a17a73bace327b2d6383e2dfe866415a4c35b0fe30ebb97139e17",
+ "start_line": 142,
+ "end_line": 144,
+ "text": "   Clients SHOULD make authenticated requests with a bearer token using\n   the \"Authorization\" request header field with the \"Bearer\" HTTP\n   authorization scheme.  Resource servers MUST support this method.",
+ "constraints": [
+  {
+   "kind": "obligation",
+   "actor": "clients",
+   "action": "make authenticated requests with a bearer token using the \"Authorization\" request header field",
+   "id": "9f9f6329c99a17a73bace327b2d6383e2dfe866415a4c35b0fe30ebb97139e17:0"
+  },
+  {
+   "kind": "obligation",
+   "actor": "resource servers",
+   "action": "support this method",
+   "id": "9f9f6329c99a17a73bace327b2d6383e2dfe866415a4c35b0fe30ebb97139e17:1"
+  }
+ ]
+}

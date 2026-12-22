@@ -1,0 +1,7 @@
+{
+  "source": "RFC 6749 (OAuth 2.0) \u00a73.2.1, \u00a74.1.2, \u00a75.1 \u2014 https://www.rfc-editor.org/rfc/rfc6749.txt (verbatim normative sentences)",
+  "provenance": "precision",
+  "dsl_expressible": "n/a (precision check)",
+  "verification": "HUMAN-VERIFIED 2026-06-02 (provenance confirmed verbatim vs cited RFC; classification confirmed by hand). Real, internally-consistent OAuth normative prose. Expectation: nomos reports NO contradiction; any defect it reports end-to-end is a candidate FALSE POSITIVE to triage by hand. This is the cleanest external check \u2014 real out-of-distribution prose, no synthetic gold.",
+  "defects": []
+}

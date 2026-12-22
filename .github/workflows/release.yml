@@ -1,0 +1,98 @@
+name: release
+
+# Pushing a version tag (v1.2.3) makes a release. The release is published only
+# if the full suite, the detection-soundness gate and the wire-contract pin all
+# pass on the tagged commit. Then binaries for every platform are built,
+# checksummed and attached to a GitHub release for the tag. A tag with a
+# hyphen (v1.2.3-rc.1) is published as a pre-release.
+#
+# Nothing here weakens the per-push `test` workflow; it re-asserts the
+# load-bearing guarantees at the release boundary as explicit, named steps.
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          check-latest: true
+
+      - name: Install Z3
+        run: sudo apt-get update && sudo apt-get install -y z3
+
+      - name: Vet
+        run: go vet ./...
+
+      # A release must not ship a known vulnerability that nomos's code can reach,
+      # in the Go release it is built with or in a dependency.
+      - name: No known reachable vulnerabilities
+        run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+
+      - name: Full test suite
+        run: go test ./... -count=1 -timeout 20m
+
+      - name: Build
+        run: make nomos VERSION="$TAG"
+
+      # Named, load-bearing gates (also covered by the suite, surfaced here so a
+      # release failure points straight at the guarantee that broke).
+      # count=400 × 15 flavors = 6000 specs, the figure the docs quote.
+      - name: Soundness gate (detection precision 1.0 / recall 1.0)
+        run: ./nomos corpus matrix --gate --count=400 --seed=1
+
+      - name: Contract pin (schema v1)
+        run: go test ./internal/report/ -run TestEnvelopeSchemaContract -count=1
+
+      - name: Demo is reproducible (golden)
+        run: go test ./cmd/nomos/ -run TestDemoMatchesGolden -count=1
+
+      # The self-contained container must build, and the soundness gate must pass
+      # inside it (z3 bundled, zero setup).
+      - name: Container builds and self-verifies
+        run: |
+          docker build --build-arg VERSION="$TAG" -t nomos:release .
+          docker run --rm nomos:release corpus matrix --gate --count=100 --seed=1
+
+  publish:
+    needs: gate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          check-latest: true
+
+      - name: Build every release platform
+        run: make dist VERSION="$TAG"
+
+      - name: The linux build reports the tag as its version
+        run: |
+          tar -C "$RUNNER_TEMP" -xzf "dist/nomos_${TAG}_linux_amd64.tar.gz"
+          test "$("$RUNNER_TEMP/nomos_${TAG}_linux_amd64/nomos" version)" = "nomos $TAG"
+
+      - name: Publish the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          flags=""
+          case "$TAG" in *-*) flags="--prerelease" ;; esac
+          gh release create "$TAG" dist/nomos_* dist/checksums.txt \
+            --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "nomos $TAG" --generate-notes $flags

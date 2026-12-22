@@ -1,0 +1,942 @@
+[
+ {
+  "text": "1.  Introduction",
+  "constraints": []
+ },
+ {
+  "text": "   OAuth enables clients to access protected resources by obtaining an\n   access token, which is defined in \"The OAuth 2.0 Authorization\n   Framework\" [RFC6749] as \"a string representing an access\n   authorization issued to the client\", rather than using the resource\n   owner's credentials directly.",
+  "constraints": []
+ },
+ {
+  "text": "   Tokens are issued to clients by an authorization server with the\n   approval of the resource owner.  The client uses the access token to\n   access the protected resources hosted by the resource server.  This\n   specification describes how to make protected resource requests when\n   the OAuth access token is a bearer token.",
+  "constraints": []
+ },
+ {
+  "text": "   This specification defines the use of bearer tokens over HTTP/1.1\n   [RFC2616] using Transport Layer Security (TLS) [RFC5246] to access\n   protected resources.  TLS is mandatory to implement and use with this\n   specification; other specifications may extend this specification for\n   use with other protocols.  While designed for use with access tokens",
+  "constraints": [
+   {
+    "kind": "obligation",
+    "actor": "implementation",
+    "action": "implement and use TLS"
+   },
+   {
+    "kind": "permission",
+    "actor": "other specifications",
+    "action": "extend this specification for use with other protocols"
+   }
+  ]
+ },
+ {
+  "text": "   resulting from OAuth 2.0 authorization [RFC6749] flows to access\n   OAuth protected resources, this specification actually defines a\n   general HTTP authorization method that can be used with bearer tokens\n   from any source to access any resources protected by those bearer\n   tokens.  The Bearer authentication scheme is intended primarily for\n   server authentication using the WWW-Authenticate and Authorization\n   HTTP headers but does not preclude its use for proxy authentication.",
+  "constraints": []
+ },
+ {
+  "text": "1.1.  Notational Conventions",
+  "constraints": []
+ },
+ {
+  "text": "   The key words \"MUST\", \"MUST NOT\", \"REQUIRED\", \"SHALL\", \"SHALL NOT\",\n   \"SHOULD\", \"SHOULD NOT\", \"RECOMMENDED\", \"MAY\", and \"OPTIONAL\" in this\n   document are to be interpreted as described in \"Key words for use in\n   RFCs to Indicate Requirement Levels\" [RFC2119].",
+  "constraints": []
+ },
+ {
+  "text": "   This document uses the Augmented Backus-Naur Form (ABNF) notation of\n   [RFC5234].  Additionally, the following rules are included from\n   HTTP/1.1 [RFC2617]: auth-param and auth-scheme; and from \"Uniform\n   Resource Identifier (URI): Generic Syntax\" [RFC3986]: URI-reference.",
+  "constraints": []
+ },
+ {
+  "text": "   Unless otherwise noted, all the protocol parameter names and values\n   are case sensitive.",
+  "constraints": []
+ },
+ {
+  "text": "1.2.  Terminology",
+  "constraints": []
+ },
+ {
+  "text": "   Bearer Token\n      A security token with the property that any party in possession of\n      the token (a \"bearer\") can use the token in any way that any other\n      party in possession of it can.  Using a bearer token does not\n      require a bearer to prove possession of cryptographic key material\n      (proof-of-possession).",
+  "constraints": []
+ },
+ {
+  "text": "   All other terms are as defined in \"The OAuth 2.0 Authorization\n   Framework\" [RFC6749].",
+  "constraints": []
+ },
+ {
+  "text": "1.3.  Overview",
+  "constraints": []
+ },
+ {
+  "text": "   OAuth provides a method for clients to access a protected resource on\n   behalf of a resource owner.  In the general case, before a client can\n   access a protected resource, it must first obtain an authorization\n   grant from the resource owner and then exchange the authorization\n   grant for an access token.  The access token represents the grant's\n   scope, duration, and other attributes granted by the authorization\n   grant.  The client accesses the protected resource by presenting the\n   access token to the resource server.  In some cases, a client can\n   directly present its own credentials to an authorization server to\n   obtain an access token without having to first obtain an\n   authorization grant from a resource owner.",
+  "constraints": []
+ },
+ {
+  "text": "   The access token provides an abstraction, replacing different\n   authorization constructs (e.g., username and password, assertion) for\n   a single token understood by the resource server.  This abstraction\n   enables issuing access tokens valid for a short time period, as well\n   as removing the resource server's need to understand a wide range of\n   authentication schemes.",
+  "constraints": []
+ },
+ {
+  "text": "     +--------+                               +---------------+\n     |        |--(A)- Authorization Request ->|   Resource    |\n     |        |                               |     Owner     |\n     |        |<-(B)-- Authorization Grant ---|               |\n     |        |                               +---------------+\n     |        |\n     |        |                               +---------------+\n     |        |--(C)-- Authorization Grant -->| Authorization |\n     | Client |                               |     Server    |\n     |        |<-(D)----- Access Token -------|               |\n     |        |                               +---------------+\n     |        |\n     |        |                               +---------------+\n     |        |--(E)----- Access Token ------>|    Resource   |\n     |        |                               |     Server    |\n     |        |<-(F)--- Protected Resource ---|               |\n     +--------+                               +---------------+",
+  "constraints": []
+ },
+ {
+  "text": "                     Figure 1: Abstract Protocol Flow",
+  "constraints": []
+ },
+ {
+  "text": "   The abstract OAuth 2.0 flow illustrated in Figure 1 describes the\n   interaction between the client, resource owner, authorization server,\n   and resource server (described in [RFC6749]).  The following two\n   steps are specified within this document:",
+  "constraints": []
+ },
+ {
+  "text": "   (E)  The client requests the protected resource from the resource\n        server and authenticates by presenting the access token.",
+  "constraints": []
+ },
+ {
+  "text": "   (F)  The resource server validates the access token, and if valid,\n        serves the request.",
+  "constraints": []
+ },
+ {
+  "text": "   This document also imposes semantic requirements upon the access\n   token returned in step (D).",
+  "constraints": []
+ },
+ {
+  "text": "2.  Authenticated Requests",
+  "constraints": []
+ },
+ {
+  "text": "   This section defines three methods of sending bearer access tokens in\n   resource requests to resource servers.  Clients MUST NOT use more\n   than one method to transmit the token in each request.",
+  "constraints": [
+   {
+    "kind": "prohibition",
+    "actor": "clients",
+    "action": "use more than one method to transmit the token in each request"
+   }
+  ]
+ },
+ {
+  "text": "2.1.  Authorization Request Header Field",
+  "constraints": []
+ },
+ {
+  "text": "   When sending the access token in the \"Authorization\" request header\n   field defined by HTTP/1.1 [RFC2617], the client uses the \"Bearer\"\n   authentication scheme to transmit the access token.",
+  "constraints": []
+ },
+ {
+  "text": "   For example:",
+  "constraints": []
+ },
+ {
+  "text": "     GET /resource HTTP/1.1\n     Host: server.example.com\n     Authorization: Bearer mF_9.B5f-4.1JqM",
+  "constraints": []
+ },
+ {
+  "text": "   The syntax of the \"Authorization\" header field for this scheme\n   follows the usage of the Basic scheme defined in Section 2 of\n   [RFC2617].  Note that, as with Basic, it does not conform to the\n   generic syntax defined in Section 1.2 of [RFC2617] but is compatible\n   with the general authentication framework being developed for\n   HTTP 1.1 [HTTP-AUTH], although it does not follow the preferred\n   practice outlined therein in order to reflect existing deployments.\n   The syntax for Bearer credentials is as follows:",
+  "constraints": []
+ },
+ {
+  "text": "     b64token    = 1*( ALPHA / DIGIT /\n                       \"-\" / \".\" / \"_\" / \"~\" / \"+\" / \"/\" ) *\"=\"\n     credentials = \"Bearer\" 1*SP b64token",
+  "constraints": []
+ },
+ {
+  "text": "   Clients SHOULD make authenticated requests with a bearer token using\n   the \"Authorization\" request header field with the \"Bearer\" HTTP\n   authorization scheme.  Resource servers MUST support this method.",
+  "constraints": [
+   {
+    "kind": "obligation",
+    "actor": "clients",
+    "action": "make authenticated requests with a bearer token using the \"Authorization\" request header field"
+   },
+   {
+    "kind": "obligation",
+    "actor": "resource servers",
+    "action": "support this method"
+   }
+  ]
+ },
+ {
+  "text": "2.2.  Form-Encoded Body Parameter",
+  "constraints": []
+ },
+ {
+  "text": "   When sending the access token in the HTTP request entity-body, the\n   client adds the access token to the request-body using the\n   \"access_token\" parameter.  The client MUST NOT use this method unless\n   all of the following conditions are met:",
+  "constraints": [
+   {
+    "kind": "prohibition",
+    "actor": "client",
+    "action": "use this method",
+    "only_if": true,
+    "when": {
+     "variable": "all_conditions_met",
+     "op": "==",
+     "value": "false"
+    }
+   }
+  ]
+ },
+ {
+  "text": "   o  The HTTP request entity-header includes the \"Content-Type\" header\n      field set to \"application/x-www-form-urlencoded\".",
+  "constraints": []
+ },
+ {
+  "text": "   o  The entity-body follows the encoding requirements of the\n      \"application/x-www-form-urlencoded\" content-type as defined by\n      HTML 4.01 [W3C.REC-html401-19991224].",
+  "constraints": []
+ },
+ {
+  "text": "   o  The HTTP request entity-body is single-part.",
+  "constraints": []
+ },
+ {
+  "text": "   o  The content to be encoded in the entity-body MUST consist entirely\n      of ASCII [USASCII] characters.",
+  "constraints": [
+   {
+    "kind": "obligation",
+    "actor": "content to be encoded in the entity-body",
+    "action": "consist entirely of ASCII characters"
+   }
+  ]
+ },
+ {
+  "text": "   o  The HTTP request method is one for which the request-body has\n      defined semantics.  In particular, this means that the \"GET\"\n      method MUST NOT be used.",
+  "constraints": [
+   {
+    "kind": "prohibition",
+    "actor": "client",
+    "action": "use the \"GET\" method"
+   }
+  ]
+ },
+ {
+  "text": "   The entity-body MAY include other request-specific parameters, in\n   which case the \"access_token\" parameter MUST be properly separated\n   from the request-specific parameters using \"&\" character(s) (ASCII\n   code 38).",
+  "constraints": [
+   {
+    "kind": "permission",
+    "actor": "entity-body",
+    "action": "include other request-specific parameters"
+   },
+   {
+    "kind": "obligation",
+    "actor": "\"access_token\" parameter",
+    "action": "be properly separated from the request-specific parameters using \"&\" characters",
+    "when": {
+     "variable": "other_parameters_included",
+     "op": "==",
+     "value": "true"
+    }
+   }
+  ]
+ },
+ {
+  "text": "   For example, the client makes the following HTTP request using\n   transport-layer security:",
+  "constraints": []
+ },
+ {
+  "text": "     POST /resource HTTP/1.1\n     Host: server.example.com\n     Content-Type: application/x-www-form-urlencoded",
+  "constraints": []
+ },
+ {
+  "text": "     access_token=mF_9.B5f-4.1JqM",
+  "constraints": []
+ },
+ {
+  "text": "   The \"application/x-www-form-urlencoded\" method SHOULD NOT be used\n   except in application contexts where participating browsers do not\n   have access to the \"Authorization\" request header field.  Resource\n   servers MAY support this method.",
+  "constraints": [
+   {
+    "kind": "prohibition",
+    "actor": "client",
+    "action": "use the \"application/x-www-form-urlencoded\" method"
+   },
+   {
+    "kind": "permission",
+    "actor": "resource servers",
+    "action": "support this method"
+   }
+  ]
+ },
+ {
+  "text": "2.3.  URI Query Parameter",
+  "constraints": []
+ },
+ {
+  "text": "   When sending the access token in the HTTP request URI, the client\n   adds the access token to the request URI query component as defined\n   by \"Uniform Resource Identifier (URI): Generic Syntax\" [RFC3986],\n   using the \"access_token\" parameter.",
+  "constraints": []
+ },
+ {
+  "text": "   For example, the client makes the following HTTP request using\n   transport-layer security:",
+  "constraints": []
+ },
+ {
+  "text": "     GET /resource?access_token=mF_9.B5f-4.1JqM HTTP/1.1\n     Host: server.example.com",
+  "constraints": []
+ },
+ {
+  "text": "   The HTTP request URI query can include other request-specific\n   parameters, in which case the \"access_token\" parameter MUST be\n   properly separated from the request-specific parameters using \"&\"\n   character(s) (ASCII code 38).",
+  "constraints": [
+   {
+    "kind": "obligation",
+    "actor": "\"access_token\" parameter",
+    "action": "be properly separated from the request-specific parameters using \"&\" characters",
+    "when": {
+     "variable": "other_parameters_included",
+     "op": "==",
+     "value": "true"
+    }
+   }
+  ]
+ },
+ {
+  "text": "   For example:",
+  "constraints": []
+ },
+ {
+  "text": "    https://server.example.com/resource?access_token=mF_9.B5f-4.1JqM&p=q",
+  "constraints": []
+ },
+ {
+  "text": "   Clients using the URI Query Parameter method SHOULD also send a\n   Cache-Control header containing the \"no-store\" option.  Server\n   success (2XX status) responses to these requests SHOULD contain a\n   Cache-Control header with the \"private\" option.",
+  "constraints": [
+   {
+    "kind": "obligation",
+    "actor": "clients using the URI Query Parameter method",
+    "action": "send a Cache-Control header containing the \"no-store\" option"
+   },
+   {
+    "kind": "obligation",
+    "actor": "server success responses",
+    "action": "contain a Cache-Control header with the \"private\" option"
+   }
+  ]
+ },
+ {
+  "text": "   Because of the security weaknesses associated with the URI method\n   (see Section 5), including the high likelihood that the URL\n   containing the access token will be logged, it SHOULD NOT be used\n   unless it is impossible to transport the access token in the\n   \"Authorization\" request header field or the HTTP request entity-body.\n   Resource servers MAY support this method.",
+  "constraints": [
+   {
+    "kind": "prohibition",
+    "actor": "client",
+    "action": "use the URI method"
+   },
+   {
+    "kind": "permission",
+    "actor": "resource servers",
+    "action": "support this method"
+   }
+  ]
+ },
+ {
+  "text": "   This method is included to document current use; its use is not\n   recommended, due to its security deficiencies (see Section 5) and\n   also because it uses a reserved query parameter name, which is\n   counter to URI namespace best practices, per \"Architecture of the\n   World Wide Web, Volume One\" [W3C.REC-webarch-20041215].",
+  "constraints": []
+ },
+ {
+  "text": "3.  The WWW-Authenticate Response Header Field",
+  "constraints": []
+ },
+ {
+  "text": "   If the protected resource request does not include authentication\n   credentials or does not contain an access token that enables access\n   to the protected resource, the resource server MUST include the HTTP\n   \"WWW-Authenticate\" response header field; it MAY include it in\n   response to other conditions as well.  The \"WWW-Authenticate\" header\n   field uses the framework defined by HTTP/1.1 [RFC2617].",
+  "constraints": [
+   {
+    "kind": "obligation",
+    "actor": "resource server",
+    "action": "include the HTTP \"WWW-Authenticate\" response header field",
+    "when": {
+     "variable": "request_has_valid_credentials",
+     "op": "==",
+     "value": "false"
+    }
+   },
+   {
+    "kind": "permission",
+    "actor": "resource server",
+    "action": "include the \"WWW-Authenticate\" response header field in response to other conditions"
+   }
+  ]
+ },
+ {
+  "text": "   All challenges defined by this specification MUST use the auth-scheme\n   value \"Bearer\".  This scheme MUST be followed by one or more\n   auth-param values.  The auth-param attributes used or defined by this\n   specification are as follows.  Other auth-param attributes MAY be\n   used as well.",
+  "constraints": [
+   {
+    "kind": "obligation",
+    "actor": "challenges",
+    "action": "use the auth-scheme value \"Bearer\""
+   },
+   {
+    "kind": "obligation",
+    "actor": "scheme",
+    "action": "be followed by one or more auth-param values"
+   },
+   {
+    "kind": "permission",
+    "actor": "other auth-param attributes",
+    "action": "be used"
+   }
+  ]
+ },
+ {
+  "text": "   A \"realm\" attribute MAY be included to indicate the scope of\n   protection in the manner described in HTTP/1.1 [RFC2617].  The\n   \"realm\" attribute MUST NOT appear more than once.",
+  "constraints": [
+   {
+    "kind": "permission",
+    "actor": "\"realm\" attribute",
+    "action": "be included"
+   },
+   {
+    "kind": "prohibition",
+    "actor": "\"realm\" attribute",
+    "action": "appear more than once"
+   }
+  ]
+ },
+ {
+  "text": "   The \"scope\" attribute is defined in Section 3.3 of [RFC6749].  The\n   \"scope\" attribute is a space-delimited list of case-sensitive scope\n   values indicating the required scope of the access token for\n   accessing the requested resource. \"scope\" values are implementation\n   defined; there is no centralized registry for them; allowed values\n   are defined by the authorization server.  The order of \"scope\" values\n   is not significant.  In some cases, the \"scope\" value will be used",
+  "constraints": []
+ },
+ {
+  "text": "   when requesting a new access token with sufficient scope of access to\n   utilize the protected resource.  Use of the \"scope\" attribute is\n   OPTIONAL.  The \"scope\" attribute MUST NOT appear more than once.  The\n   \"scope\" value is intended for programmatic use and is not meant to be\n   displayed to end-users.",
+  "constraints": [
+   {
+    "kind": "permission",
+    "actor": "\"scope\" attribute",
+    "action": "be used"
+   },
+   {
+    "kind": "prohibition",
+    "actor": "\"scope\" attribute",
+    "action": "appear more than once"
+   }
+  ]
+ },
+ {
+  "text": "   Two example scope values follow; these are taken from the OpenID\n   Connect [OpenID.Messages] and the Open Authentication Technology\n   Committee (OATC) Online Multimedia Authorization Protocol [OMAP]\n   OAuth 2.0 use cases, respectively:",
+  "constraints": []
+ },
+ {
+  "text": "     scope=\"openid profile email\"\n     scope=\"urn:example:channel=HBO&urn:example:rating=G,PG-13\"",
+  "constraints": []
+ },
+ {
+  "text": "   If the protected resource request included an access token and failed\n   authentication, the resource server SHOULD include the \"error\"\n   attribute to provide the client with the reason why the access\n   request was declined.  The parameter value is described in\n   Section 3.1.  In addition, the resource server MAY include the\n   \"error_description\" attribute to provide developers a human-readable\n   explanation that is not meant to be displayed to end-users.  It also\n   MAY include the \"error_uri\" attribute with an absolute URI\n   identifying a human-readable web page explaining the error.  The\n   \"error\", \"error_description\", and \"error_uri\" attributes MUST NOT\n   appear more than once.",
+  "constraints": [
+   {
+    "kind": "obligation",
+    "actor": "resource server",
+    "action": "include the \"error\" attribute",
+    "when": {
+     "variable": "authentication",
+     "op": "==",
+     "value": "failed"
+    }
+   },
+   {
+    "kind": "permission",
+    "actor": "resource server",
+    "action": "include the \"error_description\" attribute"
+   },
+   {
+    "kind": "permission",
+    "actor": "resource server",
+    "action": "include the \"error_uri\" attribute"
+   },
+   {
+    "kind": "prohibition",
+    "actor": "\"error\", \"error_description\", and \"error_uri\" attributes",
+    "action": "appear more than once"
+   }
+  ]
+ },
+ {
+  "text": "   Values for the \"scope\" attribute (specified in Appendix A.4 of\n   [RFC6749]) MUST NOT include characters outside the set %x21 / %x23-5B\n   / %x5D-7E for representing scope values and %x20 for delimiters\n   between scope values.  Values for the \"error\" and \"error_description\"\n   attributes (specified in Appendixes A.7 and A.8 of [RFC6749]) MUST\n   NOT include characters outside the set %x20-21 / %x23-5B / %x5D-7E.\n   Values for the \"error_uri\" attribute (specified in Appendix A.9 of\n   [RFC6749]) MUST conform to the URI-reference syntax and thus MUST NOT\n   include characters outside the set %x21 / %x23-5B / %x5D-7E.",
+  "constraints": [
+   {
+    "kind": "prohibition",
+    "actor": "values for the \"scope\" attribute",
+    "action": "include characters outside the set %x21 / %x23-5B / %x5D-7E and %x20"
+   },
+   {
+    "kind": "prohibition",
+    "actor": "values for the \"error\" and \"error_description\" attributes",
+    "action": "include characters outside the set %x20-21 / %x23-5B / %x5D-7E"
+   },
+   {
+    "kind": "obligation",
+    "actor": "values for the \"error_uri\" attribute",
+    "action": "conform to the URI-reference syntax"
+   },
+   {
+    "kind": "prohibition",
+    "actor": "values for the \"error_uri\" attribute",
+    "action": "include characters outside the set %x21 / %x23-5B / %x5D-7E"
+   }
+  ]
+ },
+ {
+  "text": "   For example, in response to a protected resource request without\n   authentication:",
+  "constraints": []
+ },
+ {
+  "text": "     HTTP/1.1 401 Unauthorized\n     WWW-Authenticate: Bearer realm=\"example\"",
+  "constraints": []
+ },
+ {
+  "text": "   And in response to a protected resource request with an\n   authentication attempt using an expired access token:",
+  "constraints": []
+ },
+ {
+  "text": "     HTTP/1.1 401 Unauthorized\n     WWW-Authenticate: Bearer realm=\"example\",\n                       error=\"invalid_token\",\n                       error_description=\"The access token expired\"",
+  "constraints": []
+ },
+ {
+  "text": "3.1.  Error Codes",
+  "constraints": []
+ },
+ {
+  "text": "   When a request fails, the resource server responds using the\n   appropriate HTTP status code (typically, 400, 401, 403, or 405) and\n   includes one of the following error codes in the response:",
+  "constraints": []
+ },
+ {
+  "text": "   invalid_request\n         The request is missing a required parameter, includes an\n         unsupported parameter or parameter value, repeats the same\n         parameter, uses more than one method for including an access\n         token, or is otherwise malformed.  The resource server SHOULD\n         respond with the HTTP 400 (Bad Request) status code.",
+  "constraints": [
+   {
+    "kind": "obligation",
+    "actor": "resource server",
+    "action": "respond with the HTTP 400 (Bad Request) status code",
+    "when": {
+     "variable": "error_code",
+     "op": "==",
+     "value": "invalid_request"
+    }
+   }
+  ]
+ },
+ {
+  "text": "   invalid_token\n         The access token provided is expired, revoked, malformed, or\n         invalid for other reasons.  The resource SHOULD respond with\n         the HTTP 401 (Unauthorized) status code.  The client MAY\n         request a new access token and retry the protected resource\n         request.",
+  "constraints": [
+   {
+    "kind": "obligation",
+    "actor": "resource",
+    "action": "respond with the HTTP 401 (Unauthorized) status code",
+    "when": {
+     "variable": "error_code",
+     "op": "==",
+     "value": "invalid_token"
+    }
+   },
+   {
+    "kind": "permission",
+    "actor": "client",
+    "action": "request a new access token and retry the protected resource request"
+   }
+  ]
+ },
+ {
+  "text": "   insufficient_scope\n         The request requires higher privileges than provided by the\n         access token.  The resource server SHOULD respond with the HTTP\n         403 (Forbidden) status code and MAY include the \"scope\"\n         attribute with the scope necessary to access the protected\n         resource.",
+  "constraints": [
+   {
+    "kind": "obligation",
+    "actor": "resource server",
+    "action": "respond with the HTTP 403 (Forbidden) status code",
+    "when": {
+     "variable": "error_code",
+     "op": "==",
+     "value": "insufficient_scope"
+    }
+   },
+   {
+    "kind": "permission",
+    "actor": "resource server",
+    "action": "include the \"scope\" attribute with the scope necessary to access the protected resource"
+   }
+  ]
+ },
+ {
+  "text": "   If the request lacks any authentication information (e.g., the client\n   was unaware that authentication is necessary or attempted using an\n   unsupported authentication method), the resource server SHOULD NOT\n   include an error code or other error information.",
+  "constraints": [
+   {
+    "kind": "prohibition",
+    "actor": "resource server",
+    "action": "include an error code or other error information",
+    "when": {
+     "variable": "authentication_information",
+     "op": "==",
+     "value": "absent"
+    }
+   }
+  ]
+ },
+ {
+  "text": "   For example:",
+  "constraints": []
+ },
+ {
+  "text": "     HTTP/1.1 401 Unauthorized\n     WWW-Authenticate: Bearer realm=\"example\"",
+  "constraints": []
+ },
+ {
+  "text": "4.  Example Access Token Response",
+  "constraints": []
+ },
+ {
+  "text": "   Typically, a bearer token is returned to the client as part of an\n   OAuth 2.0 [RFC6749] access token response.  An example of such a\n   response is:",
+  "constraints": []
+ },
+ {
+  "text": "     HTTP/1.1 200 OK\n     Content-Type: application/json;charset=UTF-8\n     Cache-Control: no-store\n     Pragma: no-cache",
+  "constraints": []
+ },
+ {
+  "text": "     {\n       \"access_token\":\"mF_9.B5f-4.1JqM\",\n       \"token_type\":\"Bearer\",\n       \"expires_in\":3600,\n       \"refresh_token\":\"tGzv3JOkF0XG5Qx2TlKWIA\"\n     }",
+  "constraints": []
+ },
+ {
+  "text": "5.  Security Considerations",
+  "constraints": []
+ },
+ {
+  "text": "   This section describes the relevant security threats regarding token\n   handling when using bearer tokens and describes how to mitigate these\n   threats.",
+  "constraints": []
+ },
+ {
+  "text": "5.1.  Security Threats",
+  "constraints": []
+ },
+ {
+  "text": "   The following list presents several common threats against protocols\n   utilizing some form of tokens.  This list of threats is based on NIST\n   Special Publication 800-63 [NIST800-63].  Since this document builds\n   on the OAuth 2.0 Authorization specification [RFC6749], we exclude a\n   discussion of threats that are described there or in related\n   documents.",
+  "constraints": []
+ },
+ {
+  "text": "   Token manufacture/modification:  An attacker may generate a bogus\n      token or modify the token contents (such as the authentication or\n      attribute statements) of an existing token, causing the resource\n      server to grant inappropriate access to the client.  For example,\n      an attacker may modify the token to extend the validity period; a\n      malicious client may modify the assertion to gain access to\n      information that they should not be able to view.",
+  "constraints": []
+ },
+ {
+  "text": "   Token disclosure:  Tokens may contain authentication and attribute\n      statements that include sensitive information.",
+  "constraints": []
+ },
+ {
+  "text": "   Token redirect:  An attacker uses a token generated for consumption\n      by one resource server to gain access to a different resource\n      server that mistakenly believes the token to be for it.",
+  "constraints": []
+ },
+ {
+  "text": "   Token replay:  An attacker attempts to use a token that has already\n      been used with that resource server in the past.",
+  "constraints": []
+ },
+ {
+  "text": "5.2.  Threat Mitigation",
+  "constraints": []
+ },
+ {
+  "text": "   A large range of threats can be mitigated by protecting the contents\n   of the token by using a digital signature or a Message Authentication\n   Code (MAC).  Alternatively, a bearer token can contain a reference to\n   authorization information, rather than encoding the information\n   directly.  Such references MUST be infeasible for an attacker to\n   guess; using a reference may require an extra interaction between a\n   server and the token issuer to resolve the reference to the\n   authorization information.  The mechanics of such an interaction are\n   not defined by this specification.",
+  "constraints": [
+   {
+    "kind": "obligation",
+    "actor": "references",
+    "action": "be infeasible for an attacker to guess"
+   }
+  ]
+ },
+ {
+  "text": "   This document does not specify the encoding or the contents of the\n   token; hence, detailed recommendations about the means of\n   guaranteeing token integrity protection are outside the scope of this\n   document.  The token integrity protection MUST be sufficient to\n   prevent the token from being modified.",
+  "constraints": [
+   {
+    "kind": "obligation",
+    "actor": "token integrity protection",
+    "action": "be sufficient to prevent the token from being modified"
+   }
+  ]
+ },
+ {
+  "text": "   To deal with token redirect, it is important for the authorization\n   server to include the identity of the intended recipients (the\n   audience), typically a single resource server (or a list of resource\n   servers), in the token.  Restricting the use of the token to a\n   specific scope is also RECOMMENDED.",
+  "constraints": [
+   {
+    "kind": "obligation",
+    "actor": "authorization server",
+    "action": "restrict the use of the token to a specific scope"
+   }
+  ]
+ },
+ {
+  "text": "   The authorization server MUST implement TLS.  Which version(s) ought\n   to be implemented will vary over time and will depend on the\n   widespread deployment and known security vulnerabilities at the time\n   of implementation.  At the time of this writing, TLS version 1.2\n   [RFC5246] is the most recent version, but it has very limited actual\n   deployment and might not be readily available in implementation\n   toolkits.  TLS version 1.0 [RFC2246] is the most widely deployed\n   version and will give the broadest interoperability.",
+  "constraints": [
+   {
+    "kind": "obligation",
+    "actor": "authorization server",
+    "action": "implement TLS"
+   }
+  ]
+ },
+ {
+  "text": "   To protect against token disclosure, confidentiality protection MUST\n   be applied using TLS [RFC5246] with a ciphersuite that provides\n   confidentiality and integrity protection.  This requires that the\n   communication interaction between the client and the authorization\n   server, as well as the interaction between the client and the\n   resource server, utilize confidentiality and integrity protection.\n   Since TLS is mandatory to implement and to use with this\n   specification, it is the preferred approach for preventing token",
+  "constraints": [
+   {
+    "kind": "obligation",
+    "actor": "confidentiality protection",
+    "action": "be applied using TLS with a ciphersuite that provides confidentiality and integrity protection"
+   }
+  ]
+ },
+ {
+  "text": "   disclosure via the communication channel.  For those cases where the\n   client is prevented from observing the contents of the token, token\n   encryption MUST be applied in addition to the usage of TLS\n   protection.  As a further defense against token disclosure, the\n   client MUST validate the TLS certificate chain when making requests\n   to protected resources, including checking the Certificate Revocation\n   List (CRL) [RFC5280].",
+  "constraints": [
+   {
+    "kind": "obligation",
+    "actor": "token encryption",
+    "action": "be applied in addition to the usage of TLS protection",
+    "when": {
+     "variable": "client_can_observe_token",
+     "op": "==",
+     "value": "false"
+    }
+   },
+   {
+    "kind": "obligation",
+    "actor": "client",
+    "action": "validate the TLS certificate chain when making requests to protected resources"
+   }
+  ]
+ },
+ {
+  "text": "   Cookies are typically transmitted in the clear.  Thus, any\n   information contained in them is at risk of disclosure.  Therefore,\n   bearer tokens MUST NOT be stored in cookies that can be sent in the\n   clear.  See \"HTTP State Management Mechanism\" [RFC6265] for security\n   considerations about cookies.",
+  "constraints": [
+   {
+    "kind": "prohibition",
+    "actor": "bearer tokens",
+    "action": "be stored in cookies that can be sent in the clear"
+   }
+  ]
+ },
+ {
+  "text": "   In some deployments, including those utilizing load balancers, the\n   TLS connection to the resource server terminates prior to the actual\n   server that provides the resource.  This could leave the token\n   unprotected between the front-end server where the TLS connection\n   terminates and the back-end server that provides the resource.  In\n   such deployments, sufficient measures MUST be employed to ensure\n   confidentiality of the token between the front-end and back-end\n   servers; encryption of the token is one such possible measure.",
+  "constraints": [
+   {
+    "kind": "obligation",
+    "actor": "sufficient measures",
+    "action": "be employed to ensure confidentiality of the token between the front-end and back-end servers"
+   }
+  ]
+ },
+ {
+  "text": "   To deal with token capture and replay, the following recommendations\n   are made: First, the lifetime of the token MUST be limited; one means\n   of achieving this is by putting a validity time field inside the\n   protected part of the token.  Note that using short-lived (one hour\n   or less) tokens reduces the impact of them being leaked.  Second,\n   confidentiality protection of the exchanges between the client and\n   the authorization server and between the client and the resource\n   server MUST be applied.  As a consequence, no eavesdropper along the\n   communication path is able to observe the token exchange.\n   Consequently, such an on-path adversary cannot replay the token.\n   Furthermore, when presenting the token to a resource server, the\n   client MUST verify the identity of that resource server, as per\n   Section 3.1 of \"HTTP Over TLS\" [RFC2818].  Note that the client MUST\n   validate the TLS certificate chain when making these requests to\n   protected resources.  Presenting the token to an unauthenticated and\n   unauthorized resource server or failing to validate the certificate\n   chain will allow adversaries to steal the token and gain unauthorized\n   access to protected resources.",
+  "constraints": [
+   {
+    "kind": "obligation",
+    "actor": "lifetime of the token",
+    "action": "be limited"
+   },
+   {
+    "kind": "obligation",
+    "actor": "confidentiality protection",
+    "action": "be applied to the exchanges between the client and the authorization server and between the client and the resource server"
+   },
+   {
+    "kind": "obligation",
+    "actor": "client",
+    "action": "verify the identity of that resource server",
+    "when": {
+     "variable": "presenting_token_to_resource_server",
+     "op": "==",
+     "value": "true"
+    }
+   },
+   {
+    "kind": "obligation",
+    "actor": "client",
+    "action": "validate the TLS certificate chain when making these requests to protected resources"
+   }
+  ]
+ },
+ {
+  "text": "5.3.  Summary of Recommendations",
+  "constraints": []
+ },
+ {
+  "text": "   Safeguard bearer tokens:  Client implementations MUST ensure that\n      bearer tokens are not leaked to unintended parties, as they will\n      be able to use them to gain access to protected resources.  This\n      is the primary security consideration when using bearer tokens and\n      underlies all the more specific recommendations that follow.",
+  "constraints": [
+   {
+    "kind": "obligation",
+    "actor": "client implementations",
+    "action": "ensure that bearer tokens are not leaked to unintended parties"
+   }
+  ]
+ },
+ {
+  "text": "   Validate TLS certificate chains:  The client MUST validate the TLS\n      certificate chain when making requests to protected resources.\n      Failing to do so may enable DNS hijacking attacks to steal the\n      token and gain unintended access.",
+  "constraints": [
+   {
+    "kind": "obligation",
+    "actor": "client",
+    "action": "validate the TLS certificate chain when making requests to protected resources"
+   }
+  ]
+ },
+ {
+  "text": "   Always use TLS (https):  Clients MUST always use TLS [RFC5246]\n      (https) or equivalent transport security when making requests with\n      bearer tokens.  Failing to do so exposes the token to numerous\n      attacks that could give attackers unintended access.",
+  "constraints": [
+   {
+    "kind": "obligation",
+    "actor": "clients",
+    "action": "always use TLS (https) or equivalent transport security when making requests with bearer tokens"
+   }
+  ]
+ },
+ {
+  "text": "   Don't store bearer tokens in cookies:  Implementations MUST NOT store\n      bearer tokens within cookies that can be sent in the clear (which\n      is the default transmission mode for cookies).  Implementations\n      that do store bearer tokens in cookies MUST take precautions\n      against cross-site request forgery.",
+  "constraints": [
+   {
+    "kind": "prohibition",
+    "actor": "implementations",
+    "action": "store bearer tokens within cookies that can be sent in the clear"
+   },
+   {
+    "kind": "obligation",
+    "actor": "implementations",
+    "action": "take precautions against cross-site request forgery",
+    "when": {
+     "variable": "stores_bearer_tokens_in_cookies",
+     "op": "==",
+     "value": "true"
+    }
+   }
+  ]
+ },
+ {
+  "text": "   Issue short-lived bearer tokens:  Token servers SHOULD issue\n      short-lived (one hour or less) bearer tokens, particularly when\n      issuing tokens to clients that run within a web browser or other\n      environments where information leakage may occur.  Using\n      short-lived bearer tokens can reduce the impact of them being\n      leaked.",
+  "constraints": [
+   {
+    "kind": "obligation",
+    "actor": "token servers",
+    "action": "issue short-lived (one hour or less) bearer tokens"
+   }
+  ]
+ },
+ {
+  "text": "   Issue scoped bearer tokens:  Token servers SHOULD issue bearer tokens\n      that contain an audience restriction, scoping their use to the\n      intended relying party or set of relying parties.",
+  "constraints": [
+   {
+    "kind": "obligation",
+    "actor": "token servers",
+    "action": "issue bearer tokens that contain an audience restriction"
+   }
+  ]
+ },
+ {
+  "text": "   Don't pass bearer tokens in page URLs:  Bearer tokens SHOULD NOT be\n      passed in page URLs (for example, as query string parameters).\n      Instead, bearer tokens SHOULD be passed in HTTP message headers or\n      message bodies for which confidentiality measures are taken.\n      Browsers, web servers, and other software may not adequately\n      secure URLs in the browser history, web server logs, and other\n      data structures.  If bearer tokens are passed in page URLs,\n      attackers might be able to steal them from the history data, logs,\n      or other unsecured locations.",
+  "constraints": [
+   {
+    "kind": "prohibition",
+    "actor": "bearer tokens",
+    "action": "be passed in page URLs"
+   },
+   {
+    "kind": "obligation",
+    "actor": "bearer tokens",
+    "action": "be passed in HTTP message headers or message bodies for which confidentiality measures are taken"
+   }
+  ]
+ },
+ {
+  "text": "6.  IANA Considerations",
+  "constraints": []
+ },
+ {
+  "text": "6.1.  OAuth Access Token Type Registration",
+  "constraints": []
+ },
+ {
+  "text": "   This specification registers the following access token type in the\n   OAuth Access Token Types registry defined in [RFC6749].",
+  "constraints": []
+ },
+ {
+  "text": "6.1.1.  The \"Bearer\" OAuth Access Token Type",
+  "constraints": []
+ },
+ {
+  "text": "   Type name:\n      Bearer",
+  "constraints": []
+ },
+ {
+  "text": "   Additional Token Endpoint Response Parameters:\n      (none)",
+  "constraints": []
+ },
+ {
+  "text": "   HTTP Authentication Scheme(s):\n      Bearer",
+  "constraints": []
+ },
+ {
+  "text": "   Change controller:\n      IETF",
+  "constraints": []
+ },
+ {
+  "text": "   Specification document(s):\n      RFC 6750",
+  "constraints": []
+ },
+ {
+  "text": "6.2.  OAuth Extensions Error Registration",
+  "constraints": []
+ },
+ {
+  "text": "   This specification registers the following error values in the OAuth\n   Extensions Error registry defined in [RFC6749].",
+  "constraints": []
+ },
+ {
+  "text": "6.2.1.  The \"invalid_request\" Error Value",
+  "constraints": []
+ },
+ {
+  "text": "   Error name:\n      invalid_request",
+  "constraints": []
+ },
+ {
+  "text": "   Error usage location:\n      Resource access error response",
+  "constraints": []
+ },
+ {
+  "text": "   Related protocol extension:\n      Bearer access token type",
+  "constraints": []
+ },
+ {
+  "text": "   Change controller:\n      IETF",
+  "constraints": []
+ },
+ {
+  "text": "   Specification document(s):\n      RFC 6750",
+  "constraints": []
+ },
+ {
+  "text": "6.2.2.  The \"invalid_token\" Error Value",
+  "constraints": []
+ },
+ {
+  "text": "   Error name:\n      invalid_token",
+  "constraints": []
+ },
+ {
+  "text": "   Error usage location:\n      Resource access error response",
+  "constraints": []
+ },
+ {
+  "text": "   Related protocol extension:\n      Bearer access token type",
+  "constraints": []
+ },
+ {
+  "text": "   Change controller:\n      IETF",
+  "constraints": []
+ },
+ {
+  "text": "   Specification document(s):\n      RFC 6750",
+  "constraints": []
+ },
+ {
+  "text": "6.2.3.  The \"insufficient_scope\" Error Value",
+  "constraints": []
+ },
+ {
+  "text": "   Error name:\n      insufficient_scope",
+  "constraints": []
+ },
+ {
+  "text": "   Error usage location:\n      Resource access error response",
+  "constraints": []
+ },
+ {
+  "text": "   Related protocol extension:\n      Bearer access token type",
+  "constraints": []
+ },
+ {
+  "text": "   Change controller:\n      IETF",
+  "constraints": []
+ },
+ {
+  "text": "   Specification document(s):\n      RFC 6750",
+  "constraints": []
+ }
+]

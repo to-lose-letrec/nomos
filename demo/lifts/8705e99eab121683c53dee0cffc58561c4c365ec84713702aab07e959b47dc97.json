@@ -1,0 +1,26 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "8705e99eab121683c53dee0cffc58561c4c365ec84713702aab07e959b47dc97",
+ "start_line": 318,
+ "end_line": 323,
+ "text": "   invalid_token\n         The access token provided is expired, revoked, malformed, or\n         invalid for other reasons.  The resource SHOULD respond with\n         the HTTP 401 (Unauthorized) status code.  The client MAY\n         request a new access token and retry the protected resource\n         request.",
+ "constraints": [
+  {
+   "kind": "obligation",
+   "actor": "resource",
+   "action": "respond with the HTTP 401 (Unauthorized) status code",
+   "when": {
+    "variable": "error_code",
+    "op": "==",
+    "value": "invalid_token"
+   },
+   "id": "8705e99eab121683c53dee0cffc58561c4c365ec84713702aab07e959b47dc97:0"
+  },
+  {
+   "kind": "permission",
+   "actor": "client",
+   "action": "request a new access token and retry the protected resource request",
+   "id": "8705e99eab121683c53dee0cffc58561c4c365ec84713702aab07e959b47dc97:1"
+  }
+ ]
+}

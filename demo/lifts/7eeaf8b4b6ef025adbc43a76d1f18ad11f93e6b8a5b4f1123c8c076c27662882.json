@@ -1,0 +1,15 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "7eeaf8b4b6ef025adbc43a76d1f18ad11f93e6b8a5b4f1123c8c076c27662882",
+ "start_line": 417,
+ "end_line": 424,
+ "text": "   The authorization server MUST implement TLS.  Which version(s) ought\n   to be implemented will vary over time and will depend on the\n   widespread deployment and known security vulnerabilities at the time\n   of implementation.  At the time of this writing, TLS version 1.2\n   [RFC5246] is the most recent version, but it has very limited actual\n   deployment and might not be readily available in implementation\n   toolkits.  TLS version 1.0 [RFC2246] is the most widely deployed\n   version and will give the broadest interoperability.",
+ "constraints": [
+  {
+   "kind": "obligation",
+   "actor": "authorization server",
+   "action": "implement TLS",
+   "id": "7eeaf8b4b6ef025adbc43a76d1f18ad11f93e6b8a5b4f1123c8c076c27662882:0"
+  }
+ ]
+}

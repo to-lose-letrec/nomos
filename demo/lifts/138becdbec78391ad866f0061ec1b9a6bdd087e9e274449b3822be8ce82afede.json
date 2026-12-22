@@ -1,0 +1,15 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "138becdbec78391ad866f0061ec1b9a6bdd087e9e274449b3822be8ce82afede",
+ "start_line": 426,
+ "end_line": 433,
+ "text": "   To protect against token disclosure, confidentiality protection MUST\n   be applied using TLS [RFC5246] with a ciphersuite that provides\n   confidentiality and integrity protection.  This requires that the\n   communication interaction between the client and the authorization\n   server, as well as the interaction between the client and the\n   resource server, utilize confidentiality and integrity protection.\n   Since TLS is mandatory to implement and to use with this\n   specification, it is the preferred approach for preventing token",
+ "constraints": [
+  {
+   "kind": "obligation",
+   "actor": "confidentiality protection",
+   "action": "be applied using TLS with a ciphersuite that provides confidentiality and integrity protection",
+   "id": "138becdbec78391ad866f0061ec1b9a6bdd087e9e274449b3822be8ce82afede:0"
+  }
+ ]
+}

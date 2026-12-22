@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "38d29dd1087a5b3718de0c976c7858ac8fd61f36f7bfc3ba64e063a6d47c3379",
+ "start_line": 342,
+ "end_line": 342,
+ "text": "4.  Example Access Token Response",
+ "constraints": []
+}

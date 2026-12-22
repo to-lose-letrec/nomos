@@ -1,0 +1,24 @@
+{
+  "source": "RFC 6749 \u00a74.1.2 (real base, line 3 verbatim) \u2014 https://www.rfc-editor.org/rfc/rfc6749.txt. Line 5 is an INJECTED mutant, NOT in the RFC.",
+  "provenance": "mutant",
+  "dsl_expressible": true,
+  "verification": "HUMAN-VERIFIED 2026-06-02 (provenance confirmed verbatim vs cited RFC; classification confirmed by hand). Real OAuth base sentence (line 3) plus ONE injected conflicting requirement (line 5): obligation(deny request | code reused) vs prohibition(deny request | code reused) on the same action and condition \u2014 a genuine UNSAT. Expectation: nomos SHOULD detect a contradiction citing lines 3 and 5, IF the lift faithfully formalizes both (end-to-end; a miss here is a lift-fidelity miss, not a detection one).",
+  "defects": [
+    {
+      "kind": "contradiction",
+      "source_spans": [
+        {
+          "file": "oauth-deny-mutant.md",
+          "start_line": 3,
+          "end_line": 3
+        },
+        {
+          "file": "oauth-deny-mutant.md",
+          "start_line": 5,
+          "end_line": 5
+        }
+      ],
+      "note": "MUST deny vs MUST NOT deny the request when the authorization code is reused."
+    }
+  ]
+}

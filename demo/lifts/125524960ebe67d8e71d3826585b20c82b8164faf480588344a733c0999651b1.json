@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "125524960ebe67d8e71d3826585b20c82b8164faf480588344a733c0999651b1",
+ "start_line": 156,
+ "end_line": 158,
+ "text": "   o  The entity-body follows the encoding requirements of the\n      \"application/x-www-form-urlencoded\" content-type as defined by\n      HTML 4.01 [W3C.REC-html401-19991224].",
+ "constraints": []
+}

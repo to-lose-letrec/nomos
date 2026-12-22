@@ -1,0 +1,24 @@
+{
+  "source": "RFC 4861 §6.2.1 (Router Configuration Variables, MinRtrAdvInterval) — the MUST-bound sentence vs the Default-value sentence are in the same definition block; https://www.rfc-editor.org/rfc/rfc4861.txt; corroborated by Errata 3154 (Verified), which states the default did not reflect the ≤0.75*MaxRtrAdvInterval constraint and corrects it.",
+  "provenance": "natural",
+  "dsl_expressible": false,
+  "verification": "HUMAN-VERIFIED 2026-06-02 (both sentences confirmed verbatim vs the cited spec; conflict confirmed, errata-corroborated). ",
+  "defects": [
+    {
+      "kind": "contradiction",
+      "source_spans": [
+        {
+          "file": "ndp-minrtradvinterval-default-natural.md",
+          "start_line": 3,
+          "end_line": 3
+        },
+        {
+          "file": "ndp-minrtradvinterval-default-natural.md",
+          "start_line": 5,
+          "end_line": 5
+        }
+      ],
+      "note": "MinRtrAdvInterval MUST be no greater than 0.75 * MaxRtrAdvInterval, yet the specified default sets MinRtrAdvInterval = MaxRtrAdvInterval whenever MaxRtrAdvInterval < 9 seconds. MaxRtrAdvInterval is reachable in [4,9) (its own bound is MUST be >= 4 and <= 1800). For any such configuration the default (= MaxRtrAdvInterval) exceeds the MUST ceiling (0.75 * MaxRtrAdvInterval), so applying the default violates the constraint on the very same variable. Conflict requires arithmetic/range reasoning, hence dsl_expressible=false. Verified Errata 3154 changes the default to 0.75 * MaxRtrAdvInterval, confirming the original text is self-contradictory."
+    }
+  ]
+}

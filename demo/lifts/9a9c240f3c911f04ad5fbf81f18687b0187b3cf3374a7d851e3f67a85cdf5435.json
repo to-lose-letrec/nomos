@@ -1,0 +1,21 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "9a9c240f3c911f04ad5fbf81f18687b0187b3cf3374a7d851e3f67a85cdf5435",
+ "start_line": 243,
+ "end_line": 245,
+ "text": "   A \"realm\" attribute MAY be included to indicate the scope of\n   protection in the manner described in HTTP/1.1 [RFC2617].  The\n   \"realm\" attribute MUST NOT appear more than once.",
+ "constraints": [
+  {
+   "kind": "permission",
+   "actor": "\"realm\" attribute",
+   "action": "be included",
+   "id": "9a9c240f3c911f04ad5fbf81f18687b0187b3cf3374a7d851e3f67a85cdf5435:0"
+  },
+  {
+   "kind": "prohibition",
+   "actor": "\"realm\" attribute",
+   "action": "appear more than once",
+   "id": "9a9c240f3c911f04ad5fbf81f18687b0187b3cf3374a7d851e3f67a85cdf5435:1"
+  }
+ ]
+}

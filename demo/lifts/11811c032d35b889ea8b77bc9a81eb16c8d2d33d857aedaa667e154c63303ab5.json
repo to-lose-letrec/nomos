@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "11811c032d35b889ea8b77bc9a81eb16c8d2d33d857aedaa667e154c63303ab5",
+ "start_line": 105,
+ "end_line": 106,
+ "text": "   (F)  The resource server validates the access token, and if valid,\n        serves the request.",
+ "constraints": []
+}

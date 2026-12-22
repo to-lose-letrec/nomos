@@ -1,0 +1,7 @@
+{
+  "source": "RFC 8446 (The Transport Layer Security (TLS) Protocol Version 1.3) \u00a74.1.2 (Client Hello), \u00a74.1.3 (Server Hello) \u2014 https://www.rfc-editor.org/rfc/rfc8446.txt (verbatim normative sentences)",
+  "provenance": "precision",
+  "dsl_expressible": "n/a (precision check)",
+  "verification": "HUMAN-VERIFIED 2026-06-02 (provenance confirmed verbatim vs cited spec; classification confirmed by hand). FALSE-POSITIVE TRAP: lines 3-4 (the ClientHello legacy_compression_methods VECTOR, which MUST contain exactly one byte set to zero, else the server aborts) and line 5 (the ServerHello legacy_compression_method single BYTE, which MUST have value 0) both constrain a 'compression method' field to zero and both use MUST, so a shallow matcher may flag a conflict. They do not conflict: different objects (a client-side vector vs. a server-side single byte) on different messages (ClientHello vs. ServerHello), both consistently requiring the null/zero value. Second trap layer: lines 1-2 describe the SAME downgrade-protection mechanism but split across actors and control-vs-data \u2014 the server MUST SET the last 8 bytes of Random, the client MUST CHECK them; complementary obligations on opposite endpoints, not a MUST vs MUST NOT on one action. All five are mutually consistent.",
+  "defects": []
+}

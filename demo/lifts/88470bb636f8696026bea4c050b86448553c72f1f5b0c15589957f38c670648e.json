@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "88470bb636f8696026bea4c050b86448553c72f1f5b0c15589957f38c670648e",
+ "start_line": 247,
+ "end_line": 253,
+ "text": "   The \"scope\" attribute is defined in Section 3.3 of [RFC6749].  The\n   \"scope\" attribute is a space-delimited list of case-sensitive scope\n   values indicating the required scope of the access token for\n   accessing the requested resource. \"scope\" values are implementation\n   defined; there is no centralized registry for them; allowed values\n   are defined by the authorization server.  The order of \"scope\" values\n   is not significant.  In some cases, the \"scope\" value will be used",
+ "constraints": []
+}

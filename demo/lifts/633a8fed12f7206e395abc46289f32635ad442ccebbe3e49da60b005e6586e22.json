@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "633a8fed12f7206e395abc46289f32635ad442ccebbe3e49da60b005e6586e22",
+ "start_line": 41,
+ "end_line": 42,
+ "text": "   Unless otherwise noted, all the protocol parameter names and values\n   are case sensitive.",
+ "constraints": []
+}

@@ -1,0 +1,110 @@
+=== nomos — sound spec-consistency checking (hermetic; stub lift + z3, no model call) ===
+A model lifts prose to structure; z3 decides. Four acts: (1) PRECISION — it does
+not cry wolf on a clean spec; (2) the CATCH — it PROVES a real contradiction and
+names the colliding requirements; (3) the LOOP — near-misses and false greens the
+one-shot lift missed, surfaced as questions/affirms and driven to consistency over
+the wire; (4) why persistence exists. Verdicts stay honest: never "certified sound"
+— "consistent as lifted" (defects==0 on a fully-decided z3 solve).
+
+nomos SURFACES; a HUMAN REVIEWER DECIDES. It never auto-edits a spec: every
+adjudication is the reviewer's choice from options nomos presents — and a defect
+is resolved by a VERIFIED structural repair OR a prose revision, never only by
+deletion. Trusting the agent's reading to auto-decide is opt-in, OFF by default.
+
+--- Act 1: precision — it does not cry wolf (a whole real RFC) ----------------
+The complete text of RFC 6750 (OAuth 2.0 Bearer Token Usage). Every paragraph
+is lifted, lowered to SMT, and decided by z3. A published spec is reviewed into
+consistency, so a sound checker must report ZERO contradictions across the whole
+document. A checker that fires on a clean spec is worthless.
+
+  POST /check  {RFC 6750, whole — 133 paragraphs, default config}
+         consistent as lifted (defects==0 on a decided solve)
+    → no false alarm across a whole real RFC. Precision is the model-robust
+      property: bring any competent model — the lift only gates recall.
+
+--- Act 2: the catch — it PROVES contradictions ------------------------------
+Two rules from different sections of one spec. Under the same reachable
+condition one obliges an act and the other forbids it. z3 finds them jointly
+unsatisfiable — a real contradiction, cold from the lift, naming what collides.
+
+  POST /check  {payment-processor spec, §-vs-§ disagreement}
+         1 defect(s) · contradiction [804cc5b0…:0, 4db31e91…:0]
+    → z3 unsat core: Under the antecedent transaction_flag == fraudulent, the
+      following constraints are jointly unsatisfiable: 804cc5b0…:0 (obligation
+      on the processor::void the transaction); 4db31e91…:0 (prohibition on the
+      processor::void the transaction).
+
+  POST /repairs  {same spec}
+    nomos surfaces a VERIFIED repair menu — each move PROVEN to resolve it,
+    for the reviewer to choose (nomos never picks):
+      • retract — Retract the obligation "void the transaction" (paragraph
+        line 3) — verified to resolve the conflict.
+      • weaken_modal — Weaken the obligation "void the transaction" (paragraph
+        line 3) to a permission (MAY) — verified to resolve the conflict.
+      • retract — Retract the prohibition "void the transaction" (paragraph
+        line 5) — verified to resolve the conflict.
+      • weaken_modal — Weaken the prohibition "void the transaction"
+        (paragraph line 5) to a permission (MAY) — verified to resolve the
+        conflict.
+      • revise — reword the requirement so the rules no longer collide
+        (revise_session)
+    → nomos SURFACES; the reviewer DECIDES. Retraction is not the only fix.
+
+--- Act 3a: the loop — surface → adjudicate → REVISE (the ssh near-miss) ------
+Two plain conditional obligations on the same act. As lifted: NO contradiction —
+but nomos ASKS whether an "if" means "only if" (the near-miss it cannot assume).
+
+  rev 1  POST /sessions (create, interpret on)
+         consistent as lifted · 1 open question(s) (a near-miss to adjudicate)
+    nomos surfaces these for the reviewer to choose (it does not pick):
+      • Yes — only-if (this is a conflict) — contradiction at the would-yield
+        spans
+      • No — plain conditional — no conflict
+      • Reword the requirement — you edit, re-check
+    → the reviewer adjudicates: it IS a conflict, and the fix is to say it
+      clearly — they choose "Reword the requirement", not delete a rule.
+
+  rev 2  POST /sessions/{id}/revisions  {reworded requirement}
+         consistent as lifted (defects==0 on a decided solve)
+    → the reworded requirement certifies clean. Resolution by revision, not deletion.
+
+--- Act 3b: the loop — surface → adjudicate → structural repair (dhcpv6) ------
+Two requirements that UNDER-LIFT to no collision — a SILENT false green (0 defects).
+The reviewer affirms the real conflict reading; z3 RE-PROVES it before it counts.
+
+  rev 1  POST /sessions (create)
+         consistent as lifted (defects==0 on a decided solve)
+    → the reviewer affirms: "under unicast + configured, discard vs accept collide."
+
+  rev 2  POST /sessions/{id}/apply  {affirm}
+         1 defect(s) · contradiction [affirmed:cc6a254f:A, affirmed:ec12df05:B]
+    → z3 confirmed the clash. The reviewer picks retract from the verified menu
+      (weaken-to-MAY was also offered — the reviewer chooses; nomos never picks).
+
+  rev 3  POST /sessions/{id}/apply  {repair: retract}
+         consistent as lifted (defects==0 on a decided solve)
+
+--- Act 4: why persistence exists (the stateless gap) ------------------------
+The same two moves over the STATELESS /apply (re-sending prose each call):
+
+  move 1  POST /apply  {answer}                     → 200 OK (contradiction revealed in-request)
+  move 2  POST /apply  {repair: retract}            → 400 (the re-lift DROPPED move 1's
+          only-if; the cited defect is gone → the move is rejected, not silently lost)
+
+  → over the SESSION path the same move 2 succeeds (Act 3a), because the correction
+    PERSISTED. That is the whole point of structural-revision persistence.
+
+=== summary ===
+  Act 1 — precision: a whole real RFC certified with ZERO false alarms — and
+    precision is model-robust.
+  Act 2 — the catch: a cross-section contradiction PROVEN by z3, then a
+    VERIFIED repair menu surfaced for the reviewer.
+  Act 3 — the loop: a near-miss resolved by REVISION (reworded prose) and a
+    false green by a STRUCTURAL repair — each adjudicated by the reviewer and
+    persisted.
+  Act 4 — persistence: the stateless path forgets the correction; the session
+    path remembers.
+
+  Throughout: the model PROPOSED the reading, z3 DECIDED, and a HUMAN REVIEWER
+  adjudicated from the options nomos surfaced — nomos never auto-edits the
+  spec. That is what makes the verdict trustworthy.

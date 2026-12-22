@@ -1,0 +1,21 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "8d168694073a5dc1b7637c2cb0ebe24ae1c32fc570c441c2b7898532b9684ec6",
+ "start_line": 15,
+ "end_line": 19,
+ "text": "   This specification defines the use of bearer tokens over HTTP/1.1\n   [RFC2616] using Transport Layer Security (TLS) [RFC5246] to access\n   protected resources.  TLS is mandatory to implement and use with this\n   specification; other specifications may extend this specification for\n   use with other protocols.  While designed for use with access tokens",
+ "constraints": [
+  {
+   "kind": "obligation",
+   "actor": "implementation",
+   "action": "implement and use TLS",
+   "id": "8d168694073a5dc1b7637c2cb0ebe24ae1c32fc570c441c2b7898532b9684ec6:0"
+  },
+  {
+   "kind": "permission",
+   "actor": "other specifications",
+   "action": "extend this specification for use with other protocols",
+   "id": "8d168694073a5dc1b7637c2cb0ebe24ae1c32fc570c441c2b7898532b9684ec6:1"
+  }
+ ]
+}

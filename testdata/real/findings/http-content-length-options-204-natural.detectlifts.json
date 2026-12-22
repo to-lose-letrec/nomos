@@ -1,0 +1,46 @@
+{
+ "schema_version": "v1",
+ "source_file": "http-content-length-options-204-natural.md",
+ "paragraphs": [
+  {
+   "hash": "5a9a499c588ccbd3797e2f7065f13d4f23c19501de58ae09afa81f148ca0a953",
+   "source_file": "http-content-length-options-204-natural.md",
+   "start_line": 3,
+   "end_line": 3,
+   "text": "A server MUST generate a Content-Length field with a value of \"0\" if no payload body is to be sent in the response.",
+   "constraints": [
+    {
+     "kind": "obligation",
+     "actor": "server",
+     "action": "send a Content-Length header field in the response",
+     "when": {
+      "variable": "payload_body_present",
+      "op": "==",
+      "value": "false"
+     },
+     "id": "5a9a499c588ccbd3797e2f7065f13d4f23c19501de58ae09afa81f148ca0a953:0"
+    }
+   ]
+  },
+  {
+   "hash": "56bdeb1477db62b343b6ec97c472bca33920c57e245fc20b9a8ef2e26af0886f",
+   "source_file": "http-content-length-options-204-natural.md",
+   "start_line": 5,
+   "end_line": 5,
+   "text": "A server MUST NOT send a Content-Length header field in any response with a status code of 1xx (Informational) or 204 (No Content).",
+   "constraints": [
+    {
+     "kind": "prohibition",
+     "actor": "server",
+     "action": "send a Content-Length header field in the response",
+     "when": {
+      "variable": "status_code",
+      "op": "==",
+      "value": "204"
+     },
+     "id": "56bdeb1477db62b343b6ec97c472bca33920c57e245fc20b9a8ef2e26af0886f:0"
+    }
+   ]
+  }
+ ]
+}

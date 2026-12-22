@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "f47cf29cf7b7f22eaf7805125e4686b43ee55ccf5787bb49ba605fb6c18b7edb",
+ "start_line": 305,
+ "end_line": 305,
+ "text": "3.1.  Error Codes",
+ "constraints": []
+}

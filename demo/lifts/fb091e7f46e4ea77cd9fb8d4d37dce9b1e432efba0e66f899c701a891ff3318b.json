@@ -1,0 +1,21 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "fb091e7f46e4ea77cd9fb8d4d37dce9b1e432efba0e66f899c701a891ff3318b",
+ "start_line": 183,
+ "end_line": 186,
+ "text": "   The \"application/x-www-form-urlencoded\" method SHOULD NOT be used\n   except in application contexts where participating browsers do not\n   have access to the \"Authorization\" request header field.  Resource\n   servers MAY support this method.",
+ "constraints": [
+  {
+   "kind": "prohibition",
+   "actor": "client",
+   "action": "use the \"application/x-www-form-urlencoded\" method",
+   "id": "fb091e7f46e4ea77cd9fb8d4d37dce9b1e432efba0e66f899c701a891ff3318b:0"
+  },
+  {
+   "kind": "permission",
+   "actor": "resource servers",
+   "action": "support this method",
+   "id": "fb091e7f46e4ea77cd9fb8d4d37dce9b1e432efba0e66f899c701a891ff3318b:1"
+  }
+ ]
+}

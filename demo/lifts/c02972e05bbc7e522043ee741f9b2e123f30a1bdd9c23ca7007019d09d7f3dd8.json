@@ -1,0 +1,15 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "c02972e05bbc7e522043ee741f9b2e123f30a1bdd9c23ca7007019d09d7f3dd8",
+ "start_line": 405,
+ "end_line": 409,
+ "text": "   This document does not specify the encoding or the contents of the\n   token; hence, detailed recommendations about the means of\n   guaranteeing token integrity protection are outside the scope of this\n   document.  The token integrity protection MUST be sufficient to\n   prevent the token from being modified.",
+ "constraints": [
+  {
+   "kind": "obligation",
+   "actor": "token integrity protection",
+   "action": "be sufficient to prevent the token from being modified",
+   "id": "c02972e05bbc7e522043ee741f9b2e123f30a1bdd9c23ca7007019d09d7f3dd8:0"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "e02de106b13f1893a360acb2fb9d18dd76c47751209b3eab5c86bc9384d6a760",
+ "start_line": 160,
+ "end_line": 160,
+ "text": "   o  The HTTP request entity-body is single-part.",
+ "constraints": []
+}

@@ -1,0 +1,8 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "8fb998c19d8c8d8d9172b30551bbc608cd1decbb73762eaa10829cbad0a4a181",
+ "start_line": 222,
+ "end_line": 226,
+ "text": "   This method is included to document current use; its use is not\n   recommended, due to its security deficiencies (see Section 5) and\n   also because it uses a reserved query parameter name, which is\n   counter to URI namespace best practices, per \"Architecture of the\n   World Wide Web, Volume One\" [W3C.REC-webarch-20041215].",
+ "constraints": []
+}

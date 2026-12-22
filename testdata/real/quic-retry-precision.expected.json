@@ -1,0 +1,7 @@
+{
+  "source": "RFC 9000 (QUIC: A UDP-Based Multiplexed and Secure Transport) \u00a712.3, \u00a717.2.5.1, \u00a717.2.5.2, \u00a76.1 \u2014 https://www.rfc-editor.org/rfc/rfc9000.txt (verbatim normative sentences)",
+  "provenance": "precision",
+  "dsl_expressible": "n/a (precision check)",
+  "verification": "HUMAN-VERIFIED 2026-06-02 (provenance confirmed verbatim vs cited spec; classification confirmed by hand). FALSE-POSITIVE TRAP = lines 2 and 3. Both constrain the count of Retry packets and superficially look like they conflict over 'how many Retry packets are allowed' (one vs. more-than-one). They do NOT conflict: (a) different subjects \u2014 line 2 governs the SERVER's sending behavior, line 3 governs the CLIENT's acceptance behavior; (b) different scopes \u2014 line 2 bounds Retry packets 'in response to a single UDP datagram' (per-datagram), while line 3 bounds them 'for each connection attempt' (per-connection-attempt). A server may legitimately send multiple Retry packets across multiple datagrams over a connection attempt while never sending more than one per datagram, and the client still accepts at most one per attempt. Line 1 (packet-number non-reuse) and line 4 (no VN-in-response-to-VN) are independent, mutually consistent requirements about unrelated objects. No genuine contradiction; a detector that flags the Retry pair is producing a false positive.",
+  "defects": []
+}

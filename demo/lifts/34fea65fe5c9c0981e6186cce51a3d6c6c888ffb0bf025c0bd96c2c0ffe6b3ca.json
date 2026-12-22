@@ -1,0 +1,33 @@
+{
+ "source_file": "demo/rfc6750-oauth-bearer.md",
+ "hash": "34fea65fe5c9c0981e6186cce51a3d6c6c888ffb0bf025c0bd96c2c0ffe6b3ca",
+ "start_line": 281,
+ "end_line": 289,
+ "text": "   Values for the \"scope\" attribute (specified in Appendix A.4 of\n   [RFC6749]) MUST NOT include characters outside the set %x21 / %x23-5B\n   / %x5D-7E for representing scope values and %x20 for delimiters\n   between scope values.  Values for the \"error\" and \"error_description\"\n   attributes (specified in Appendixes A.7 and A.8 of [RFC6749]) MUST\n   NOT include characters outside the set %x20-21 / %x23-5B / %x5D-7E.\n   Values for the \"error_uri\" attribute (specified in Appendix A.9 of\n   [RFC6749]) MUST conform to the URI-reference syntax and thus MUST NOT\n   include characters outside the set %x21 / %x23-5B / %x5D-7E.",
+ "constraints": [
+  {
+   "kind": "prohibition",
+   "actor": "values for the \"scope\" attribute",
+   "action": "include characters outside the set %x21 / %x23-5B / %x5D-7E and %x20",
+   "id": "34fea65fe5c9c0981e6186cce51a3d6c6c888ffb0bf025c0bd96c2c0ffe6b3ca:0"
+  },
+  {
+   "kind": "prohibition",
+   "actor": "values for the \"error\" and \"error_description\" attributes",
+   "action": "include characters outside the set %x20-21 / %x23-5B / %x5D-7E",
+   "id": "34fea65fe5c9c0981e6186cce51a3d6c6c888ffb0bf025c0bd96c2c0ffe6b3ca:1"
+  },
+  {
+   "kind": "obligation",
+   "actor": "values for the \"error_uri\" attribute",
+   "action": "conform to the URI-reference syntax",
+   "id": "34fea65fe5c9c0981e6186cce51a3d6c6c888ffb0bf025c0bd96c2c0ffe6b3ca:2"
+  },
+  {
+   "kind": "prohibition",
+   "actor": "values for the \"error_uri\" attribute",
+   "action": "include characters outside the set %x21 / %x23-5B / %x5D-7E",
+   "id": "34fea65fe5c9c0981e6186cce51a3d6c6c888ffb0bf025c0bd96c2c0ffe6b3ca:3"
+  }
+ ]
+}
